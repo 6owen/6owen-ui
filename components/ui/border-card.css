@@ -1,0 +1,60 @@
+/* Cult UI Popover Form's inset surface, separated from overlay behavior. */
+.border-card {
+  --border-card-frame: #f5f5f5;
+  --border-card-surface: #fff;
+  --border-card-border: #e5e5e5;
+  --border-card-text: #171717;
+  --border-card-muted: #737373;
+  --border-card-action: #171717;
+  --border-card-action-text: #fafafa;
+  --border-card-focus: #1a94ff;
+  --border-card-radius: 10px;
+  border-radius: var(--border-card-radius);
+  background: var(--border-card-frame);
+  color: var(--border-card-text);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .04);
+}
+.dark .border-card, [data-theme="dark"] .border-card {
+  --border-card-frame: #262626;
+  --border-card-surface: #121212;
+  --border-card-border: #333;
+  --border-card-text: #fafafa;
+  --border-card-muted: #a3a3a3;
+  --border-card-action: #fafafa;
+  --border-card-action-text: #171717;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 1px 2px rgb(0 0 0 / .12);
+}
+.border-card-surface {
+  border: 1px solid var(--border-card-border);
+  border-radius: var(--border-card-radius);
+  background: var(--border-card-surface);
+}
+.border-card-header { border-radius: inherit; }
+.border-card-description { color: var(--border-card-muted); }
+.border-card-divider {
+  position: absolute;
+  top: -1px;
+  right: 6px;
+  left: 6px;
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--border-card-border) 0 4px, transparent 4px 8px);
+  pointer-events: none;
+}
+.border-card-cutout { position: absolute; top: 0; transform: translateY(-50%); pointer-events: none; }
+.border-card-cutout-left { left: -1.5px; }
+.border-card-cutout-right { right: -1.5px; transform: translateY(-50%) rotate(180deg); }
+.border-card-top-detail { position: absolute; top: 3px; left: 50%; width: 22px; height: 11px; transform: translateX(-50%); color: var(--border-card-muted); }
+.border-card-chevron { position: absolute; width: 10px; height: 10px; top: 0; left: 6px; pointer-events: none; }
+.border-card-handle { position: absolute; top: -10px; left: -5px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.border-card-handle > svg { width: 10px; height: 10px; }
+.border-card-handle:hover { color: var(--border-card-text); }
+.border-card-button {
+  color: var(--border-card-action-text);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--border-card-action) 90%, transparent), var(--border-card-action));
+  box-shadow: inset 0 0 1px 1px rgb(255 255 255 / .08), 0 1px 1.5px rgb(0 0 0 / .32), 0 0 0 .5px var(--border-card-focus);
+  cursor: pointer;
+}
+.border-card-button:hover:not(:disabled) { filter: brightness(1.15); }
+.border-card-button:active:not(:disabled) { transform: translateY(1px); }
+.border-card-button:disabled, .border-card-handle:disabled { opacity: .5; cursor: default; }
+.border-card-button:focus-visible, .border-card-handle:focus-visible { outline: 2px solid var(--border-card-focus); outline-offset: 3px; }

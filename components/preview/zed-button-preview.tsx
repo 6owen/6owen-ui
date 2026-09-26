@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { ZedButton, type ZedButtonProps } from "../ui/zed-button"
+import { PreviewSelect } from "./preview-select"
 
 const colorVariants = ["ink", "info", "warning", "danger"] as const
 
@@ -14,13 +15,14 @@ function Arrow() {
 }
 
 export default function ZedButtonPreview({ compact = false }: { compact?: boolean }) {
+  const sizeId = useId()
   const [size, setSize] = useState<ZedButtonProps["size"]>("default")
   const [disabled, setDisabled] = useState(false)
   const [shortcuts, setShortcuts] = useState(true)
   const [lastAction, setLastAction] = useState("")
   return <div className={compact ? "demo compact" : "demo"}>
     <div className="controls">
-      <label>Size <select aria-label="Zed button size" value={size || "default"} onChange={e => setSize(e.target.value as ZedButtonProps["size"])}><option>sm</option><option>default</option></select></label>
+      <label htmlFor={sizeId}>Size <PreviewSelect id={sizeId} aria-label="Zed button size" value={size || "default"} onValueChange={value => setSize(value as ZedButtonProps["size"])} options={["sm", "default"].map(value => ({ value, label: value }))} /></label>
       <label><input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} /> Disabled</label>
       <label><input type="checkbox" checked={shortcuts} onChange={e => setShortcuts(e.target.checked)} /> Key hints</label>
     </div>

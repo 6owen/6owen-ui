@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { TextureButton, type TextureButtonProps } from "../ui/texture-button"
+import { PreviewSelect } from "./preview-select"
 
 const variants = ["primary", "accent", "secondary", "destructive", "minimal", "icon"] as const
 
@@ -8,15 +9,14 @@ function Arrow() {
 }
 
 export default function TextureButtonPreview({ compact = false }: { compact?: boolean }) {
+  const sizeId = useId()
   const [size, setSize] = useState<TextureButtonProps["size"]>("default")
   const [disabled, setDisabled] = useState(false)
   const [count, setCount] = useState(0)
 
   return <div className={compact ? "demo compact" : "demo"}>
     <div className="controls">
-      <label>Size <select aria-label="Texture button size" value={size || "default"} onChange={e => setSize(e.target.value as TextureButtonProps["size"])}>
-        <option>sm</option><option>default</option><option>lg</option><option>icon</option>
-      </select></label>
+      <label htmlFor={sizeId}>Size <PreviewSelect id={sizeId} aria-label="Texture button size" value={size || "default"} onValueChange={value => setSize(value as TextureButtonProps["size"])} options={["sm", "default", "lg", "icon"].map(value => ({ value, label: value }))} /></label>
       <label><input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} /> Disabled</label>
     </div>
     <div className="variants">{variants.map(variant => {

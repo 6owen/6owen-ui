@@ -1,5 +1,83 @@
 [
   {
+    "id": "boai-hero",
+    "title": "BoAI Hero",
+    "category": "Hero",
+    "description": "BoAI landing page · Blue surface · Film grain and smoke",
+    "source": "docs/boai-hero.md",
+    "component": "components/ui/boai-hero.tsx",
+    "stylesheet": "components/ui/boai-hero.css",
+    "preview": "components/preview/boai-hero-preview.tsx",
+    "exportName": "BoaiHero",
+    "usage": "<BoaiHero />",
+    "setup": "Adapted from your BoAI homepage hero. Preserves the blue #113074 surface, original logo, italic serif title, two actions, Canvas Noise and the lower-left ColorBends smoke. Text, links and logo are customizable. Includes the dependent visual components and self-contained assets. See docs/boai-hero.md. The preview includes the matching transparent BoAI header; BoaiHeroHeader is included as a composable helper. See the documentation for the header layout example.",
+    "stack": "React, Canvas 2D, Three.js and scoped CSS",
+    "dependencies": [
+      "three@^0.186.0",
+      "@types/three@^0.186.0",
+      "clsx",
+      "tailwind-merge",
+      "@base-ui/react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/boai-hero.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/boai-hero.tsx"
+      },
+      {
+        "path": "components/ui/boai-hero.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-hero.css"
+      },
+      {
+        "path": "components/ui/noise.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/noise.tsx"
+      },
+      {
+        "path": "components/ui/noise.css",
+        "type": "registry:file",
+        "target": "~/components/ui/noise.css"
+      },
+      {
+        "path": "components/ui/color-bends.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/color-bends.tsx"
+      },
+      {
+        "path": "components/ui/color-bends.css",
+        "type": "registry:file",
+        "target": "~/components/ui/color-bends.css"
+      },
+      {
+        "path": "components/ui/react-bits.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/react-bits.LICENSE.md"
+      },
+      {
+        "path": "components/ui/boai-hero-fonts.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-hero-fonts.LICENSE.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/boai-hero-header.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/boai-hero-header.tsx"
+      },
+      {
+        "path": "components/ui/boai-hero-header.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-hero-header.css"
+      }
+    ]
+  },
+  {
     "id": "cromma-button",
     "title": "Cromma Button",
     "category": "Button",
@@ -111,6 +189,48 @@
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "neumorphic-button",
+    "title": "Neumorphic Button",
+    "category": "Button",
+    "description": "Original three-layer gradient · Base UI",
+    "source": "https://codepen.io/pinky-pig/pen/ZEqQLpd",
+    "component": "components/ui/neumorphic-button.tsx",
+    "stylesheet": "components/ui/neumorphic-button.css",
+    "preview": "components/preview/neumorphic-button-preview.tsx",
+    "exportName": "NeumorphicButton",
+    "usage": "<NeumorphicButton>Button</NeumorphicButton>",
+    "setup": "Original 200px surface with a smaller 104px size. Base UI keyboard, disabled and render props; a pressed state is added. See docs/neumorphic-button.md.",
+    "stack": "React, Base UI and Tailwind CSS",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/neumorphic-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/neumorphic-button.tsx"
+      },
+      {
+        "path": "components/ui/neumorphic-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/neumorphic-button.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/pinky-pig-button.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/pinky-pig-button.LICENSE.txt"
       }
     ]
   },
@@ -298,6 +418,555 @@
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "silk",
+    "title": "Silk",
+    "category": "Background",
+    "description": "Two-color silk animation · React Three Fiber",
+    "source": "https://reactbits.dev/backgrounds/silk",
+    "component": "components/ui/silk.tsx",
+    "stylesheet": "components/ui/silk.css",
+    "preview": "components/preview/silk-preview.tsx",
+    "exportName": "Silk",
+    "usage": "<div style={{ height: 400 }}><Silk color=\"#cacecb\" highlightColor=\"#ffffff\" noiseIntensity={0.4} /></div>",
+    "setup": "Copied from your work-agent Silk component, preserving its two-color shader. Give the parent an explicit height. Props: speed (5), scale (1), color (#7B7481, shadows), highlightColor (#ffffff), noiseIntensity (1.5), rotation (0, radians), paused (false), className. Use full six-digit hex colors. Supports named and default imports. Requires WebGL; no static replacement is provided. Reduced-motion preferences freeze the shader. The preview also includes your Work Agent light preset. TypeScript projects need @types/three. Includes the upstream MIT + Commons Clause license; see silk.LICENSE.md for its component redistribution restriction.",
+    "stack": "React Three Fiber, Three.js and the original two-color Silk GLSL shader",
+    "dependencies": [
+      "@react-three/fiber@^9.7.0",
+      "three@^0.186.0",
+      "@types/three@^0.186.0"
+    ],
+    "files": [
+      {
+        "path": "components/ui/silk.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/silk.tsx"
+      },
+      {
+        "path": "components/ui/silk.css",
+        "type": "registry:file",
+        "target": "~/components/ui/silk.css"
+      },
+      {
+        "path": "components/ui/silk.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/silk.LICENSE.md"
+      }
+    ],
+    "subcategory": "Animated"
+  },
+  {
+    "id": "texture-overlay",
+    "title": "Texture Overlay",
+    "category": "Background",
+    "subcategory": "Pattern",
+    "description": "Cult UI patterns · 12 CSS gradient textures",
+    "source": "https://www.cult-ui.com/docs/components/texture-overlay",
+    "component": "components/ui/texture-overlay.tsx",
+    "stylesheet": "components/ui/texture-overlay.css",
+    "preview": "components/preview/texture-overlay-preview.tsx",
+    "exportName": "TextureOverlay",
+    "usage": "<div style={{ position: \"relative\", minHeight: 240 }}><TextureOverlay texture=\"grid\" opacity={0.25} /><div style={{ position: \"relative\" }}>Your content</div></div>",
+    "setup": "Choose from dots, grid, noise, crosshatch, diagonal, scatteredDots, halftone, triangular, chevron, paperGrain, horizontalLines, verticalLines or none. Place the overlay in a positioned container. opacity accepts 0–1; omitted opacity defaults to 1. The decorative layer does not intercept clicks or enter the accessibility tree. No image downloads are required. See docs/texture-overlay.md.",
+    "stack": "React and scoped CSS; decorative background textures",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/texture-overlay.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/texture-overlay.tsx"
+      },
+      {
+        "path": "components/ui/texture-overlay.css",
+        "type": "registry:file",
+        "target": "~/components/ui/texture-overlay.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "fan-pattern",
+    "title": "Fan Pattern",
+    "category": "Background",
+    "description": "Repeating fan SVG · Original purple surface",
+    "source": "https://codepen.io/editor/pinky-pig/pen/019cfed3-d460-7019-8837-34a2b3bd6316",
+    "component": "components/ui/fan-pattern.tsx",
+    "stylesheet": "components/ui/fan-pattern.css",
+    "preview": "components/preview/fan-pattern-preview.tsx",
+    "exportName": "FanPattern",
+    "usage": "<FanPattern style={{ minHeight: 320 }}>Your content</FanPattern>",
+    "setup": "Original 56×28 SVG tile, 30% path fill and 60% purple surface opacity. Configure opacity, tileSize and backgroundColor. Supports children and normal div props. SVG is embedded locally. See docs/fan-pattern.md.",
+    "stack": "React and an embedded SVG tile",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/fan-pattern.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/fan-pattern.tsx"
+      },
+      {
+        "path": "components/ui/fan-pattern.css",
+        "type": "registry:file",
+        "target": "~/components/ui/fan-pattern.css"
+      }
+    ],
+    "subcategory": "Pattern"
+  },
+  {
+    "id": "bg-image-texture",
+    "title": "Background Image Texture",
+    "category": "Background",
+    "subcategory": "Noise",
+    "description": "Cult UI noise · 5 bundled image textures",
+    "source": "https://www.cult-ui.com/docs/components/bg-image-texture",
+    "component": "components/ui/bg-image-texture.tsx",
+    "stylesheet": "components/ui/bg-image-texture.css",
+    "preview": "components/preview/bg-image-texture-preview.tsx",
+    "exportName": "BackgroundImageTexture",
+    "usage": "<BackgroundImageTexture variant=\"grid-noise\" opacity={0.5} style={{ minHeight: 240, padding: 32 }}>Your content</BackgroundImageTexture>",
+    "setup": "Variants: fabric-of-squares (default), grid-noise, inflicted, debut-light, groovepaper and none. opacity defaults to 0.5 and affects only the decorative image layer. All five original PNG texture tiles are embedded in the stylesheet and installed with the component; no external image host or public folder setup is needed. Use children for content, or give an empty container an explicit height. See docs/bg-image-texture.md.",
+    "stack": "React and scoped CSS; decorative background textures",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/bg-image-texture.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/bg-image-texture.tsx"
+      },
+      {
+        "path": "components/ui/bg-image-texture.css",
+        "type": "registry:file",
+        "target": "~/components/ui/bg-image-texture.css"
+      }
+    ]
+  },
+  {
+    "id": "zed-noise",
+    "title": "Zed Noise",
+    "category": "Background",
+    "subcategory": "Noise",
+    "description": "Zed grain · Repeating image texture",
+    "source": "https://zed.dev/_next/static/media/noise.39crxspbwi88m.webp",
+    "component": "components/ui/zed-noise.tsx",
+    "stylesheet": "components/ui/zed-noise.css",
+    "preview": "components/preview/zed-noise-preview.tsx",
+    "exportName": "ZedNoise",
+    "usage": "<div style={{ position: \"relative\", minHeight: 240, background: \"#f0eee8\" }}><ZedNoise /><div style={{ position: \"relative\", zIndex: 1 }}>Your content</div></div>",
+    "setup": "Original Zed noise image bundled into CSS. Place inside a positioned parent. Defaults: opacity 0.03 in light mode, darkOpacity 0.012 in dark mode, tileSize 180 pixels. The decorative layer ignores pointer events and is hidden from assistive technology. All values are configurable; the preview also has an explicitly labeled 20% grain study. Original WebP download: assets/textures/zed-noise.webp. See docs/zed-noise.md.",
+    "stack": "React and scoped CSS; bundled repeating WebP noise",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/zed-noise.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/zed-noise.tsx"
+      },
+      {
+        "path": "components/ui/zed-noise.css",
+        "type": "registry:file",
+        "target": "~/components/ui/zed-noise.css"
+      }
+    ]
+  },
+  {
+    "id": "noise",
+    "title": "Noise",
+    "category": "Background",
+    "description": "Canvas grain · A reusable component overlay",
+    "source": "https://reactbits.dev/animations/noise",
+    "component": "components/ui/noise.tsx",
+    "stylesheet": "components/ui/noise.css",
+    "preview": "components/preview/noise-preview.tsx",
+    "exportName": "Noise",
+    "usage": "<div style={{ position: \"relative\", overflow: \"hidden\" }}><button>Continue</button><Noise patternAlpha={15} /></div>",
+    "setup": "Canvas grain extracted from your BoAI Noise component. Overlay any positioned component; no background image is needed. Original defaults: patternAlpha 15 (0–255), patternSize 250, patternScaleX/ScaleY 1, patternRefreshInterval 2. Supports paused and reduced motion; animation pauses offscreen and in hidden tabs. See docs/noise.md.",
+    "stack": "React and Canvas 2D; reusable animated grain overlay",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/noise.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/noise.tsx"
+      },
+      {
+        "path": "components/ui/noise.css",
+        "type": "registry:file",
+        "target": "~/components/ui/noise.css"
+      },
+      {
+        "path": "components/ui/react-bits.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/react-bits.LICENSE.md"
+      }
+    ],
+    "subcategory": "Noise"
+  },
+  {
+    "id": "arc-noise",
+    "title": "Arc Noise",
+    "category": "Background",
+    "description": "Arc original image · Repeating noise texture",
+    "source": "https://arc.net/noise-light.png",
+    "component": "components/ui/arc-noise.tsx",
+    "stylesheet": "components/ui/arc-noise.css",
+    "preview": "components/preview/arc-noise-preview.tsx",
+    "exportName": "ArcNoise",
+    "usage": "<div className=\"relative isolate\"><ArcNoise opacity={0.1} /><div className=\"relative z-10\">Content</div></div>",
+    "setup": "Original 220 × 220 PNG, embedded unchanged. The library default is 10% opacity, adjustable from 0 to 1; tileSize defaults to 220. Place in a positioned parent with content above the decorative overlay. See docs/arc-noise.md.",
+    "stack": "React, scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/arc-noise.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/arc-noise.tsx"
+      },
+      {
+        "path": "components/ui/arc-noise.css",
+        "type": "registry:file",
+        "target": "~/components/ui/arc-noise.css"
+      }
+    ],
+    "subcategory": "Noise"
+  },
+  {
+    "id": "svg-paper",
+    "title": "SVG Paper",
+    "category": "Background",
+    "description": "Soft white paper · Original SVG lighting",
+    "source": "https://codepen.io/pinky-pig/pen/bGvydEm",
+    "component": "components/ui/svg-paper.tsx",
+    "stylesheet": "components/ui/svg-paper.css",
+    "preview": "components/preview/svg-paper-preview.tsx",
+    "exportName": "SvgPaper",
+    "usage": "<SvgPaper style={{ minHeight: 320, padding: 32 }}>Your content</SvgPaper>",
+    "setup": "Original fractalNoise frequency 0.025, 5 octaves and white diffuse lighting. opacity defaults to 1. Supports children and DOM props. SVG ids are unique per instance. See docs/paper-backgrounds.md.",
+    "stack": "React and SVG filters",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/svg-paper.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/svg-paper.tsx"
+      },
+      {
+        "path": "components/ui/svg-paper.css",
+        "type": "registry:file",
+        "target": "~/components/ui/svg-paper.css"
+      }
+    ],
+    "subcategory": "Paper"
+  },
+  {
+    "id": "laper-paper",
+    "title": "Laper Paper",
+    "category": "Background",
+    "subcategory": "Paper",
+    "description": "Original paper image · Multiply blend",
+    "source": "https://laper.ai/",
+    "component": "components/ui/laper-paper.tsx",
+    "stylesheet": "components/ui/laper-paper.css",
+    "preview": "components/preview/laper-paper-preview.tsx",
+    "exportName": "LaperPaper",
+    "usage": "<LaperPaper style={{ minHeight: 320, padding: 32 }}>Your content</LaperPaper>",
+    "setup": "Original Laper paper image embedded locally. The temporary blob URL is replaced with the matching public asset from Laper’s homepage. Preserves repeat, multiply blending, contrast(1.2) and opacity 0.35. Supports children, DOM props and adjustable opacity. See docs/paper-backgrounds.md.",
+    "stack": "React and a bundled paper image",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/laper-paper.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/laper-paper.tsx"
+      },
+      {
+        "path": "components/ui/laper-paper.css",
+        "type": "registry:file",
+        "target": "~/components/ui/laper-paper.css"
+      }
+    ]
+  },
+  {
+    "id": "black-paper",
+    "title": "Black Paper",
+    "category": "Background",
+    "description": "Rough black paper · Original SVG lighting",
+    "source": "https://codepen.io/pinky-pig/pen/vYRMdgR",
+    "component": "components/ui/black-paper.tsx",
+    "stylesheet": "components/ui/black-paper.css",
+    "preview": "components/preview/black-paper-preview.tsx",
+    "exportName": "BlackPaper",
+    "usage": "<BlackPaper style={{ minHeight: 320, padding: 32 }}>Your content</BlackPaper>",
+    "setup": "Original #0a0a0a background, #080808 lighting, frequency 0.06, 5 octaves, surfaceScale 5, 75° azimuth and 20° elevation. opacity defaults to 0.18. See docs/paper-backgrounds.md.",
+    "stack": "React and SVG filters",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/black-paper.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/black-paper.tsx"
+      },
+      {
+        "path": "components/ui/black-paper.css",
+        "type": "registry:file",
+        "target": "~/components/ui/black-paper.css"
+      }
+    ],
+    "subcategory": "Paper"
+  },
+  {
+    "id": "border-card",
+    "title": "Border Card",
+    "category": "Card",
+    "description": "Cult UI inset border · Cutout details",
+    "source": "https://www.cult-ui.com/docs/components/popover-form",
+    "component": "components/ui/border-card.tsx",
+    "stylesheet": "components/ui/border-card.css",
+    "preview": "components/preview/border-card-preview.tsx",
+    "exportName": "BorderCard",
+    "usage": "<BorderCard className=\"max-w-sm\"><p className=\"p-3\">Your content</p></BorderCard>",
+    "setup": "A reusable card surface extracted from Cult UI Popover Form: 4px inset frame, inner border, dashed footer and side cutouts. Compose BorderCardHeader, BorderCardTitle, BorderCardDescription, BorderCardContent and BorderCardFooter. Footer separator and cutouts default to true. topDetail adds a decorative top notch; topAction accepts a labeled BorderCardHandle composed with Dialog.Close or Popover.Close. The card forwards its ref and DOM props, so Base UI Dialog.Popup and Popover.Popup can use render={<BorderCard />}; the overlay owns positioning, focus and dismissal. BorderCardButton preserves the original submit-button style. Supports light/dark themes with scoped CSS tokens. See docs/border-card.md for complete examples. MIT notice preserved in source.",
+    "stack": "React, Base UI and Tailwind CSS; reusable card surface",
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/border-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/border-card.tsx"
+      },
+      {
+        "path": "components/ui/border-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/border-card.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "customize-card",
+    "title": "Customize Card",
+    "category": "Card",
+    "description": "Compact header · Inset surface · Rounded xl",
+    "source": "https://www.reactbits.dev/text-animations/tech-text",
+    "component": "components/ui/customize-card.tsx",
+    "stylesheet": "components/ui/customize-card.css",
+    "preview": "components/preview/customize-card-preview.tsx",
+    "exportName": "CustomizeCard",
+    "usage": "<CustomizeCard><div className=\"p-3\">Your content</div></CustomizeCard>",
+    "setup": "The second Card style, extracted from the Silk Customize panel. Compose CustomizeCardHeader, CustomizeCardTitle, CustomizeCardDescription, CustomizeCardContent and CustomizeCardFooter. Header: 14px title, 20px line-height, 8px vertical padding and mb-1 below the header. Outer and inner surfaces use rounded-xl (12px by default). Content is supplied by the host. All parts forward refs and DOM props; they can compose with Base UI overlays. The Silk configuration panel reuses this card. See docs/customize-card.md.",
+    "stack": "React and Tailwind CSS; composable card surface",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/customize-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/customize-card.tsx"
+      },
+      {
+        "path": "components/ui/customize-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/customize-card.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "cromma-card",
+    "title": "Cromma Card",
+    "category": "Card",
+    "description": "Cromma popover surface · Soft layered shadow",
+    "source": "https://cromma.ai/",
+    "component": "components/ui/cromma-card.tsx",
+    "stylesheet": "components/ui/cromma-card.css",
+    "preview": "components/preview/cromma-card-preview.tsx",
+    "exportName": "CrommaCard",
+    "usage": "<CrommaCard><p className=\"p-3\">Your content</p></CrommaCard>",
+    "setup": "The third Card style, extracted from Cromma Composer’s target menu. Keeps its 12px radius, 4px outer padding, fine border, off-white surface and original layered shadow. Compose CrommaCardHeader, CrommaCardTitle, CrommaCardDescription, CrommaCardContent and CrommaCardFooter. All parts forward refs and DOM props for Base UI Popup render composition. Includes light/dark tokens. Content is supplied by the host; the preview uses mock notes and a local flower SVG. No assistant-ui runtime is required. See docs/cromma-card.md.",
+    "stack": "React and Tailwind CSS; composable card surface",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/cromma-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-card.tsx"
+      },
+      {
+        "path": "components/ui/cromma-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-card.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "texture-card",
+    "title": "Texture Card",
+    "category": "Card",
+    "description": "Cult UI layered borders · Soft gradient surface",
+    "source": "https://www.cult-ui.com/docs/components/texture-card",
+    "component": "components/ui/texture-card.tsx",
+    "stylesheet": "components/ui/texture-card.css",
+    "preview": "components/preview/texture-card-preview.tsx",
+    "exportName": "TextureCard",
+    "usage": "<TextureCard><p className=\"p-6\">Your content</p></TextureCard>",
+    "setup": "Adapted from the original Cult UI TextureCardStyled demo surface: five 1px borders with 24/23/22/21/20px corners, a neutral gradient and two-tone separators. Compose TextureCardHeader, TextureCardTitle, TextureCardDescription, TextureCardContent, TextureCardFooter and TextureSeparator. TextureCardStyled is also exported as an alias. The preview uses ordinary mock content with no form. Includes scoped light/dark tokens, refs and DOM props for Base UI overlay composition. The upstream MIT notice is preserved. See docs/texture-card.md.",
+    "stack": "React, Base UI Separator and Tailwind CSS; composable card surface",
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/texture-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/texture-card.tsx"
+      },
+      {
+        "path": "components/ui/texture-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/texture-card.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "curly-cursor",
+    "title": "Curly Cursor",
+    "category": "Cursor",
+    "description": "Spring trail · Original Canvas cursor",
+    "source": "https://codepen.io/pinky-pig/pen/QWoqWXg",
+    "component": "components/ui/curly-cursor.tsx",
+    "stylesheet": "components/ui/curly-cursor.css",
+    "preview": "components/preview/curly-cursor-preview.tsx",
+    "exportName": "CurlyCursor",
+    "usage": "<CurlyCursor />",
+    "setup": "Viewport overlay by default; use scope=\"container\" inside a positioned parent. Original defaults: pointsNumber 40, widthFactor 0.3, spring 0.4 and friction 0.5. Optional color, intro and paused. Stops for reduced motion, hidden tabs and offscreen containers. The native cursor and scrolling remain available. See docs/curly-cursor.md.",
+    "stack": "React and Canvas 2D",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/curly-cursor.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/curly-cursor.tsx"
+      },
+      {
+        "path": "components/ui/curly-cursor.css",
+        "type": "registry:file",
+        "target": "~/components/ui/curly-cursor.css"
+      },
+      {
+        "path": "components/ui/curly-cursor.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/curly-cursor.LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "mouse-tail-gsap",
+    "title": "Mouse Tail GSAP",
+    "category": "Cursor",
+    "description": "White circle · Soft GSAP trail",
+    "source": "docs/mouse-tails.md",
+    "component": "components/ui/mouse-tail-gsap.tsx",
+    "stylesheet": "components/ui/mouse-tail.css",
+    "preview": "components/preview/mouse-tail-gsap-preview.tsx",
+    "exportName": "MouseTailGSAP",
+    "usage": "<MouseTailGSAP />",
+    "setup": "Ported from your my-love MouseTailGSAP.tsx. Preserves the original 200px ring, 50 rounded segments, 0.75 follow factor, 1% opacity per segment and 100ms idle fade. scope defaults to viewport; use scope=\"container\" inside a positioned parent. Supports color, size, opacity and paused. Decorative and click-through; respects reduced motion and clears animation, timers and listeners on cleanup. See docs/mouse-tails.md.",
+    "stack": "React, GSAP and SVG",
+    "dependencies": [
+      "gsap"
+    ],
+    "files": [
+      {
+        "path": "components/ui/mouse-tail-gsap.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/mouse-tail-gsap.tsx"
+      },
+      {
+        "path": "components/ui/mouse-tail-events.ts",
+        "type": "registry:ui",
+        "target": "~/components/ui/mouse-tail-events.ts"
+      },
+      {
+        "path": "components/ui/mouse-tail.css",
+        "type": "registry:file",
+        "target": "~/components/ui/mouse-tail.css"
+      }
+    ]
+  },
+  {
+    "id": "mouse-tail",
+    "title": "Mouse Tail",
+    "category": "Cursor",
+    "description": "Fine freehand trail · React port of MouseTailBackground",
+    "source": "docs/mouse-tails.md",
+    "component": "components/ui/mouse-tail.tsx",
+    "stylesheet": "components/ui/mouse-tail.css",
+    "preview": "components/preview/mouse-tail-preview.tsx",
+    "exportName": "MouseTail",
+    "usage": "<MouseTail />",
+    "setup": "React conversion of your arvin MouseTailBackground.vue: 18px tapered perfect-freehand stroke, currentColor and 10% opacity, without an outline ring. Space toggles visibility; form fields and native controls keep their normal keyboard behavior. scope defaults to viewport; use scope=\"container\" inside a positioned parent. Supports color, size, opacity, toggleOnSpace and paused. See docs/mouse-tails.md.",
+    "stack": "React, perfect-freehand and SVG",
+    "dependencies": [
+      "perfect-freehand"
+    ],
+    "files": [
+      {
+        "path": "components/ui/mouse-tail.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/mouse-tail.tsx"
+      },
+      {
+        "path": "components/ui/mouse-tail-events.ts",
+        "type": "registry:ui",
+        "target": "~/components/ui/mouse-tail-events.ts"
+      },
+      {
+        "path": "components/ui/mouse-tail.css",
+        "type": "registry:file",
+        "target": "~/components/ui/mouse-tail.css"
+      },
+      {
+        "path": "components/ui/mouse-tail.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/mouse-tail.LICENSE.txt"
       }
     ]
   }

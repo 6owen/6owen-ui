@@ -1,0 +1,41 @@
+# Credits
+
+6owen-ui is curated and maintained by [6owen](https://github.com/6owen).
+
+## Documentation framework
+
+The site layout and original documentation interactions are adapted from [Transitions.dev](https://github.com/Jakubantalik/transitions.dev), created by Jakub Antalik. Upstream transition demos, skills, CLI and Refine files remain in this repository as reference material. Their original provenance and notices are preserved; they are not the 6owen-ui component catalog.
+
+## Components
+
+- **Noise and Boai Hero:** ported from the user's BoAI landing-page source. Noise and the Hero's supporting ColorBends shader originate from [React Bits Noise](https://reactbits.dev/animations/noise) and [ColorBends](https://reactbits.dev/backgrounds/color-bends). Their [official license at commit ecdd797](https://raw.githubusercontent.com/DavidHDev/react-bits/ecdd797468fc87f7b463157627d1174b0c36fdf5/LICENSE.md) was independently verified and is included in `components/ui/react-bits.LICENSE.md`; it includes a restriction on redistributing components themselves. The Hero preserves the local project's original logo, copy and layout, including the header adapted from its layout/header.tsx. Bundled Instrument Serif and Inter font notices are in `components/ui/boai-hero-fonts.LICENSE.md`.
+
+- **Select:** shared dropdown composition adapted from the [shadcn Base UI Select](https://ui.shadcn.com/docs/components/base/select), using the existing Base UI dependency and scoped styles for isolated previews.
+- **Zed Noise:** the exact [Zed noise image](https://zed.dev/_next/static/media/noise.39crxspbwi88m.webp) supplied by the user, downloaded unchanged and embedded for portable installation. Source URL and checksum are recorded in [the component documentation](zed-noise.md).
+- **Cromma Button and Composer:** visual reference from [Cromma](https://cromma.ai/). The button uses Base UI; the composer uses assistant-ui primitives.
+- **Cromma Card:** extracted from this project’s Cromma Composer target menu, retaining its original surface tokens and layered shadow. The preview’s mock notes and flower SVG are authored locally.
+- **Texture Card:** adapted from [Cult UI Texture Card](https://www.cult-ui.com/docs/components/texture-card), preserving the original demo’s five border layers, gradient and separator treatment. The upstream MIT notice remains in the source. The preview uses locally authored mock content without the original form.
+- **Texture Button:** adapted from [Cult UI](https://www.cult-ui.com/docs/components/texture-button). Its original MIT notice remains in the component source.
+- **Texture Overlay:** CSS gradient texture patterns adapted from [Cult UI Texture Overlay](https://www.cult-ui.com/docs/components/texture-overlay), with the upstream MIT notice preserved.
+- **Background Image Texture:** adapted from [Cult UI BackgroundImageTexture](https://www.cult-ui.com/docs/components/bg-image-texture). The five original texture images are bundled with the component; source and asset attribution are recorded in [the component documentation](bg-image-texture.md).
+- **Border Card:** surface, cutout SVG paths and button shadow adapted from [Cult UI Popover Form](https://www.cult-ui.com/docs/components/popover-form). The visual surface is extracted from its original animation into composable card parts. The Cult UI MIT notice remains in the component source.
+- **Customize Card:** extracted from this project's Silk configuration panel. Its visual reference is the Customize panel on [React Bits Tech Text](https://www.reactbits.dev/text-animations/tech-text), with the user's compact header and `rounded-xl` adjustments. The card surface and configuration controls are implemented locally.
+- **Zed Button:** visual reference from [Zed](https://zed.dev/). The bundled iA Writer Quattro font retains its SIL Open Font License.
+- **Bookshelf and CD Shelf:** ported from the user's Postly components, originally adapted from Cali Castle's shelves. The upstream MIT license and artwork exceptions remain in `components/ui/shelves/CALI_LICENSE.md`. Cover provenance is recorded alongside the demo assets.
+- **Silk:** copied from the user's work-agent `custom-ui/silk.tsx`, based on [React Bits Silk](https://reactbits.dev/backgrounds/silk) by David Haz. The user's shadow/highlight color mapping is preserved. The upstream MIT + Commons Clause text is included in `components/ui/silk.LICENSE.md`; it restricts redistribution of the components themselves.
+
+Source links, dependencies and installation files are listed per component in `components/catalog.json`. Original references identify the source of a design; they do not imply endorsement.
+
+## Additional CodePen references
+
+- [Neumorphic Button / 拟物风样式](https://codepen.io/pinky-pig/pen/ZEqQLpd), pinky-pig. Original three-layer CSS exported from CodePen. MIT notice: `components/ui/pinky-pig-button.LICENSE.txt`.
+- [Curly Cursor](https://codepen.io/pinky-pig/pen/QWoqWXg), pinky-pig’s fork of [Ksenia Kondrashova](https://codepen.io/ksenia-k/pen/rNoBgbV). Source exported from the requested Pen. MIT notice: `components/ui/curly-cursor.LICENSE.txt`.
+- [Fan Pattern / 扇子 SVG 背景](https://codepen.io/editor/pinky-pig/pen/019cfed3-d460-7019-8837-34a2b3bd6316), pinky-pig. Original embedded SVG path, tile dimensions and purple surface retained.
+- [SVG Paper texture](https://codepen.io/pinky-pig/pen/bGvydEm) and [Rough Paper Texture Black](https://codepen.io/pinky-pig/pen/vYRMdgR), pinky-pig. Original SVG noise and diffuse-lighting parameters retained. The white-paper Pen also references [Codrops’ SVG texture tutorial](https://tympanus.net/codrops/2019/02/19/svg-filter-effects-creating-texture-with-feturbulence/).
+- [Laper Paper](https://laper.ai/): original [paper texture image](https://imagedelivery.net/1W11ZO-eGbuX7N6NEDrE4Q/textures/paper_background/public) and overlay styles from the public homepage. Original JPG is retained in `assets/textures/laper-paper.jpg`; Laper’s artwork is attributed separately from the MIT-licensed CodePen examples.
+
+## Arc and local cursor additions
+
+- **Arc Noise:** the original [noise-light.png](https://arc.net/noise-light.png) is bundled unchanged. Dimensions, checksum and embedding details are recorded in [Arc Noise](arc-noise.md).
+- **Mouse Tail GSAP:** ported from the user’s `my-love/src/components/ui/MouseTailGSAP.tsx`, preserving the white ring and original GSAP follower chain.
+- **Mouse Tail:** converted from the user’s `arvin/src/components/normal/MouseTailBackground.vue` to React. Retains perfect-freehand, the 18px tapered stroke, currentColor at 10% opacity and Space visibility toggle. The source project’s MIT notice is preserved in `components/ui/mouse-tail.LICENSE.txt`.

@@ -1,7 +1,7 @@
 {
-  "name": "Transitions.dev",
-  "short_name": "Transitions.dev",
-  "description": "Collection of the most essential transitions for web apps that you can just copy and paste into any project.",
+  "name": "6owen-ui",
+  "short_name": "6owen-ui",
+  "description": "A personal collection of React components. Explore every variant, preview interactions, and bring the source into your project.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -12,15 +12,9 @@
   "theme_color": "#fdfdfd",
   "icons": [
     {
-      "src": "assets/favicon-light-mode.png",
-      "sizes": "218x218",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/favicon-darkmode.png",
-      "sizes": "218x218",
-      "type": "image/png",
+      "src": "assets/6owen-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://transitions.dev/sitemap.xml
+# Upstream reference pages are not part of the active component library.
+Disallow: /transitions/
+Disallow: /pro.html
+Disallow: /account.html
+Disallow: /activate.html
+Disallow: /success.html
+Disallow: /skill.html
+Disallow: /skill-refine.html
+Disallow: /refine.html
+Disallow: /terms.html
+Disallow: /privacy.html

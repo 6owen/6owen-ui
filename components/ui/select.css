@@ -1,0 +1,106 @@
+/* shadcn/ui Select (Base UI), scoped for standalone registry installs and shadow previews.
+ * Set --select-theme-* on the theme wrapper to customize these semantic colors.
+ * Generic page tokens (especially a brand --accent) are intentionally not inherited.
+ * Apply overrides to both the trigger and portal theme wrappers when using separate roots.
+ */
+.ui-select-trigger, .ui-select-content {
+  --select-background: var(--select-theme-background, #fff);
+  --select-foreground: var(--select-theme-foreground, #18181b);
+  --select-popover: var(--select-theme-popover, #fff);
+  --select-popover-foreground: var(--select-theme-popover-foreground, #18181b);
+  --select-muted-foreground: var(--select-theme-muted-foreground, #71717a);
+  --select-accent: var(--select-theme-accent, #f4f4f5);
+  --select-accent-foreground: var(--select-theme-accent-foreground, #18181b);
+  --select-border: var(--select-theme-border, #e4e4e7);
+  --select-ring: var(--select-theme-ring, #a1a1aa);
+  --select-destructive: var(--select-theme-destructive, #dc2626);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.dark .ui-select-trigger, .dark .ui-select-content,
+[data-theme="dark"] .ui-select-trigger, [data-theme="dark"] .ui-select-content {
+  --select-background: var(--select-theme-background, #18181b);
+  --select-foreground: var(--select-theme-foreground, #fafafa);
+  --select-popover: var(--select-theme-popover, #27272a);
+  --select-popover-foreground: var(--select-theme-popover-foreground, #fafafa);
+  --select-muted-foreground: var(--select-theme-muted-foreground, #a1a1aa);
+  --select-accent: var(--select-theme-accent, #3f3f46);
+  --select-accent-foreground: var(--select-theme-accent-foreground, #fafafa);
+  --select-border: var(--select-theme-border, #3f3f46);
+  --select-ring: var(--select-theme-ring, #71717a);
+  --select-destructive: var(--select-theme-destructive, #f87171);
+}
+.ui-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: fit-content;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--select-border);
+  border-radius: var(--radius-md, 6px);
+  background: var(--select-background);
+  color: var(--select-foreground);
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04);
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ui-select-trigger[data-size="sm"] { height: 28px; }
+.ui-select-trigger:hover:not([data-disabled]) { border-color: var(--select-muted-foreground); }
+.ui-select-trigger:focus-visible { border-color: var(--select-ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--select-ring) 35%, transparent); }
+.ui-select-trigger[aria-invalid="true"] { border-color: var(--select-destructive); box-shadow: 0 0 0 3px color-mix(in srgb, var(--select-destructive) 20%, transparent); }
+.ui-select-trigger[data-placeholder] { color: var(--select-muted-foreground); }
+.ui-select-trigger[data-disabled] { pointer-events: none; opacity: .5; }
+.ui-select-value { display: flex; flex: 1; align-items: center; min-width: 0; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.ui-select-icon { display: inline-flex; flex: none; color: var(--select-muted-foreground); }
+.ui-select-trigger svg, .ui-select-content svg { display: block; width: 16px; height: 16px; flex: none; pointer-events: none; }
+.ui-select-positioner { isolation: isolate; z-index: 50; }
+.ui-select-content {
+  position: relative;
+  width: var(--anchor-width);
+  min-width: 9rem;
+  max-width: var(--available-width);
+  overflow: hidden;
+  border: 1px solid var(--select-border);
+  border-radius: var(--radius-lg, 8px);
+  background: var(--select-popover);
+  color: var(--select-popover-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  transform-origin: var(--transform-origin);
+  outline: none;
+}
+.ui-select-list { max-height: min(20rem, var(--available-height)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 4px; }
+.ui-select-group { padding: 4px; scroll-margin-block: 4px; }
+.ui-select-label { padding: 6px 8px; color: var(--select-muted-foreground); font-size: 12px; font-weight: 500; }
+.ui-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 32px 6px 8px;
+  border-radius: 4px;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+.ui-select-item[data-highlighted] { background: var(--select-accent); color: var(--select-accent-foreground); }
+.ui-select-item[data-disabled] { pointer-events: none; opacity: .5; }
+.ui-select-item-text { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-select-item-indicator { position: absolute; right: 8px; display: inline-flex; align-items: center; justify-content: center; }
+.ui-select-separator { height: 1px; margin: 4px -4px; background: var(--select-border); }
+.ui-select-scroll-button { z-index: 10; display: flex; align-items: center; justify-content: center; height: 24px; width: 100%; background: var(--select-popover); color: var(--select-muted-foreground); cursor: default; }
+.ui-select-scroll-up { top: 0; }
+.ui-select-scroll-down { bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-select-content { transition: opacity .12s ease, transform .12s ease; }
+  .ui-select-content[data-align-trigger="true"] { transition: none; }
+  .ui-select-content[data-starting-style], .ui-select-content[data-ending-style] { opacity: 0; transform: scale(.96); }
+}

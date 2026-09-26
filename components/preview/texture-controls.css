@@ -1,0 +1,37 @@
+.texture-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.texture-controls-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.texture-control {
+  --texture-control-cell: #f2f2f3;
+  --texture-control-ink: #52525b;
+  --texture-control-accent: #737b6c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--texture-control-cell);
+  color: var(--texture-control-ink);
+  font-size: 12px;
+}
+.dark .texture-control {
+  --texture-control-cell: #242427;
+  --texture-control-ink: #bdbdc5;
+  --texture-control-accent: #a4aaa1;
+}
+.texture-control > [data-slot="select-trigger"] { min-width: 0; flex: 1; }
+.texture-control:has(:focus-visible) { outline: 2px solid var(--texture-control-ink); outline-offset: 3px; }
+.texture-opacity-control { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; }
+.texture-opacity-control > span { display: flex; justify-content: space-between; }
+.texture-opacity-control output { font-variant-numeric: tabular-nums; }
+.texture-opacity-control input { display: block; width: 100%; height: 4px; margin: 0; accent-color: var(--texture-control-accent); cursor: pointer; }
+.texture-opacity-control input:focus-visible { outline: none; }
+@container customize-card (max-width: 580px) {
+  .texture-controls-grid, .texture-controls-grid[data-columns="2"] { grid-template-columns: minmax(0, 1fr); }
+}

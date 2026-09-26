@@ -22,7 +22,7 @@ const previews = []
 for (const [index, item] of catalog.entries()) {
   const css = await readFile(item.stylesheet, 'utf8')
   const react = await readFile(item.component, 'utf8')
-  byId[item.id] = { name: item.title, category: item.category, description: item.description, source: item.source, stack: item.stack, css, react, usage: item.usage, vars: [], registry: `r/${item.id}.json` }
+  byId[item.id] = { name: item.title, category: item.category, subcategory: item.subcategory, description: item.description, source: item.source, stack: item.stack, css, react, usage: item.usage, vars: [], registry: `r/${item.id}.json` }
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
@@ -41,21 +41,23 @@ for (const [index, item] of catalog.entries()) {
 await build({
   stdin: { contents: imports.join('\n') + `\nmountPreviews({${previews.join(',')}});`, resolveDir: process.cwd(), loader: 'tsx' },
   outfile: 'assets/components/preview.js', bundle: true, minify: true, jsx: 'automatic', loader: { '.css': 'text' },
+  supported: { 'template-literal': false },
   define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
 })
 await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n')
 await writeFile('r/registry.json', JSON.stringify({
-  $schema: 'https://ui.shadcn.com/schema/registry.json', name: '6owen-ui', homepage: 'http://127.0.0.1:4173',
+  $schema: 'https://ui.shadcn.com/schema/registry.json', name: '6owen-ui', homepage: 'https://github.com/6owen/6owen-ui',
   items: catalog.map(item => ({ name: item.id, type: 'registry:ui', title: item.title, description: item.description, dependencies: item.dependencies, files: item.files })),
 }, null, 2) + '\n')
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const categoryId = value => value.toLowerCase().replace(/\s+/g, '-')
 const assetVersions = Object.fromEntries(await Promise.all(['catalog.js', 'preview.js'].map(async name => [
   name, createHash('sha256').update(await readFile(`assets/components/${name}`)).digest('hex').slice(0, 12),
 ])))
 function renderCard(item, index, compact) {
   return `
-      <article class="card" data-proto-card data-category="${escape(item.category)}" data-cat="essential" data-seq="${index + 1}">
+      <article class="card" data-proto-card data-category="${escape(item.category)}" data-cat="${escape(categoryId(item.category))}"${item.subcategory ? ` data-subcategory="${escape(item.subcategory)}" data-subcat="${escape(categoryId(item.subcategory))}"` : ''} data-seq="${index + 1}">
         <div class="card-stage"><div data-component-preview="${escape(item.id)}"${compact ? ' data-compact' : ''}></div></div>
         <div class="card-meta"><div class="card-title">${escape(item.title)}</div><div class="card-subtitle">${escape(item.description)}</div></div>
         <button type="button" class="card-copy" aria-label="Copy ${escape(item.title)} code" data-copy-key="${escape(item.id)}">
@@ -69,6 +71,14 @@ for (const page of ['index.html', 'detail.html']) {
   const cards = /(<section class="cards"[^>]*>)[\s\S]*?(<\/section>)/
   if (!cards.test(html)) throw new Error(`Missing cards container in ${page}`)
   html = html.replace(cards, (_, open, close) => open + catalog.map((item, index) => renderCard(item, index, page === 'index.html')).join('\n') + '\n    ' + close)
+  if (page === 'index.html') {
+    const categories = ['All', ...new Set(catalog.map(item => item.category))]
+    const filters = categories.map((category, index) => `<button type="button" class="cards-filter" data-filter="${escape(categoryId(category))}" data-active="${index === 0}" role="tab" aria-selected="${index === 0}"><span class="cards-filter-label">${escape(category)}</span></button>`).join('\n        ')
+    html = html.replace(/(<div class="cards-filters"[^>]*>)[\s\S]*?(<\/div>)/, (_, open, close) => open + '\n        ' + filters + '\n      ' + close)
+    const subcategories = [...new Set(catalog.filter(item => item.category === 'Background').map(item => item.subcategory).filter(Boolean))]
+    const subfilters = ['All backgrounds', ...subcategories].map((label, index) => `<button type="button" class="cards-subfilter" data-subfilter="${index === 0 ? 'all' : escape(categoryId(label))}" aria-pressed="${index === 0}">${escape(label)}</button>`).join('\n      ')
+    html = html.replace(/<!-- catalog-subfilters:start -->[\s\S]*?<!-- catalog-subfilters:end -->/, `<!-- catalog-subfilters:start -->\n    <div class="cards-subfilters" id="background-filters" role="group" aria-label="Background type" hidden>\n      ${subfilters}\n    </div>\n    <!-- catalog-subfilters:end -->`)
+  }
   if (page === 'detail.html') {
     html = html.replace(/(<h1 class="detail-title" id="detail-title">)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escape(catalog[0].title) + close)
     html = html.replace(/(<p class="detail-sub" id="detail-sub">)[\s\S]*?(<\/p>)/, (_, open, close) => open + escape(catalog[0].description) + close)

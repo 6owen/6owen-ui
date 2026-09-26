@@ -1,0 +1,49 @@
+/* Cult UI TextureCardStyled: original five borders and surface colors. */
+.texture-card {
+  --texture-card-radius: 24px;
+  --texture-card-border-0: rgb(255 255 255 / .6);
+  --texture-card-border-1: rgb(0 0 0 / .1);
+  --texture-card-border-2: rgb(255 255 255 / .5);
+  --texture-card-border-3: rgb(10 10 10 / .2);
+  --texture-card-border-4: rgb(255 255 255 / .5);
+  --texture-card-from: #f5f5f5;
+  --texture-card-to: rgb(255 255 255 / .7);
+  --texture-card-text: #737373;
+  --texture-card-title: #171717;
+  --texture-card-description: #525252;
+  --texture-card-separator-top: #fafafa;
+  --texture-card-separator-bottom: rgb(212 212 212 / .5);
+  --texture-card-footer-surface: #f5f5f4;
+  --texture-card-icon-bg: #0a0a0a;
+  --texture-card-icon-fg: #e5e5e5;
+  border: 1px solid var(--texture-card-border-0);
+  border-radius: var(--texture-card-radius);
+  background: linear-gradient(to bottom, var(--texture-card-from), var(--texture-card-to));
+  color: var(--texture-card-text);
+}
+
+.dark .texture-card, [data-theme="dark"] .texture-card {
+  --texture-card-border-0: rgb(12 10 9 / .6);
+  --texture-card-border-1: rgb(23 23 23 / .8);
+  --texture-card-border-2: #0a0a0a;
+  --texture-card-border-3: rgb(23 23 23 / .7);
+  --texture-card-border-4: rgb(64 64 64 / .5);
+  --texture-card-from: #262626;
+  --texture-card-to: #171717;
+  --texture-card-text: #a3a3a3;
+  --texture-card-title: #f5f5f5;
+  --texture-card-description: #a3a3a3;
+  --texture-card-separator-top: #0a0a0a;
+  --texture-card-separator-bottom: rgb(64 64 64 / .5);
+  --texture-card-footer-surface: #262626;
+}
+
+.texture-card-rim, .texture-card-surface { border: 1px solid; }
+.texture-card-rim-1 { border-color: var(--texture-card-border-1); border-radius: calc(var(--texture-card-radius) - 1px); }
+.texture-card-rim-2 { border-color: var(--texture-card-border-2); border-radius: calc(var(--texture-card-radius) - 2px); }
+.texture-card-rim-3 { border-color: var(--texture-card-border-3); border-radius: calc(var(--texture-card-radius) - 3px); }
+.texture-card-surface { border-color: var(--texture-card-border-4); border-radius: calc(var(--texture-card-radius) - 4px); }
+.texture-card-title { margin: 0; color: var(--texture-card-title); }
+.texture-card-description { margin: 0; color: var(--texture-card-description); }
+.texture-separator { height: 2px; flex-shrink: 0; border: 1px solid transparent; border-top-color: var(--texture-card-separator-top); border-bottom-color: var(--texture-card-separator-bottom); }
+.texture-separator[data-orientation="vertical"] { width: 2px; height: auto; align-self: stretch; border-color: transparent; border-left-color: var(--texture-card-separator-top); border-right-color: var(--texture-card-separator-bottom); }

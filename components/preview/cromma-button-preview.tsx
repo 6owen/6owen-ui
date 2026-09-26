@@ -1,15 +1,17 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { CrommaButton, type CrommaButtonProps } from "../ui/cromma-button"
+import { PreviewSelect } from "./preview-select"
 
 const variants = ["primary", "ink", "info", "warning", "danger", "secondary", "ghost", "outline", "selected", "icon", "dashed"] as const
 function Arrow() { return <svg data-icon="inline-end" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8h10M8 3l5 5-5 5" /></svg> }
 export default function CrommaButtonPreview({ compact = false }: { compact?: boolean }) {
+  const sizeId = useId()
   const [size, setSize] = useState<CrommaButtonProps["size"]>("medium")
   const [disabled, setDisabled] = useState(false)
   const [pressed, setPressed] = useState(false)
   return <div className={compact ? "demo compact" : "demo"}>
     <div className="controls">
-      <label>Size <select aria-label="Button size" value={size || "medium"} onChange={e => setSize(e.target.value as CrommaButtonProps["size"])}><option>small</option><option>medium</option><option>large</option></select></label>
+      <label htmlFor={sizeId}>Size <PreviewSelect id={sizeId} aria-label="Button size" value={size || "medium"} onValueChange={value => setSize(value as CrommaButtonProps["size"])} options={["small", "medium", "large"].map(value => ({ value, label: value }))} /></label>
       <label><input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} /> Disabled</label>
     </div>
     <div className="variants">{variants.map(variant => <div className="sample" key={variant}>

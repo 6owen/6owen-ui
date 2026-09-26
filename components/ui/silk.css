@@ -1,0 +1,12 @@
+/* Silk fills its parent. Give the containing block an explicit height. */
+.silk-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.silk-background canvas {
+  display: block;
+}

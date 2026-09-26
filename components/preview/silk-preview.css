@@ -1,0 +1,8 @@
+.silk-demo { padding: 20px; }
+.silk-preview-stage { height: 320px; overflow: hidden; border-radius: 16px; }
+.silk-demo.compact { padding: 0; }
+.compact .silk-preview-stage { height: 260px; border-radius: 0; }
+
+.silk-customize { margin-top: 24px; }
+.silk-usage { margin-top: 20px; padding: 12px; border-radius: 8px; background: #8881; overflow-x: auto; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 540px) { .silk-demo { padding: 12px; } .silk-preview-stage { height: 260px; } }

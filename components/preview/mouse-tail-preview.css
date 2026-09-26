@@ -1,0 +1,31 @@
+.mouse-tail-demo { padding: 20px; }
+.mouse-tail-preview-stage { position: relative; isolation: isolate; overflow: hidden; height: 420px; border-radius: 12px; background: #183c37; color: #e6eee7; }
+.mouse-tail-preview-top, .mouse-tail-preview-bottom { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 24px 28px; }
+.mouse-tail-preview-top > span { font-size: 10px; letter-spacing: .13em; }
+.mouse-tail-preview-top button { position: relative; z-index: 2; border: 1px solid #80998e; border-radius: 6px; padding: 6px 11px; font: inherit; font-size: 11px; color: #e6eee7; background: transparent; cursor: pointer; }
+.mouse-tail-preview-top button:hover { background: #ffffff14; }
+.mouse-tail-preview-top button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.mouse-tail-preview-copy { padding: 35px 26px 0; text-align: center; user-select: none; }
+.mouse-tail-preview-copy > span { font-size: 9px; letter-spacing: .17em; color: #a5b7a9; }
+.mouse-tail-preview-copy h3 { margin: 12px 0 13px; font: 400 clamp(38px, 5vw, 52px)/1.06 Georgia, serif; letter-spacing: -.035em; }
+.mouse-tail-preview-copy p { margin: 0; font-size: 11px; color: #a5b7a9; }
+.mouse-tail-preview-bottom { position: absolute; bottom: 0; width: 100%; font-size: 11px; color: #bccbbf; }
+.mouse-tail-preview-bottom > span:last-child { font-size: 22px; }
+.mouse-tail-demo.compact { padding: 0; }
+.compact .mouse-tail-preview-stage { height: 260px; border-radius: 0; }
+.compact .mouse-tail-preview-top { padding: 22px 24px; }
+.compact .mouse-tail-preview-copy { padding: 0 22px; }
+.compact .mouse-tail-preview-copy h3 { font-size: 34px; margin: 9px 0; }
+.compact .mouse-tail-preview-copy > span { font-size: 8px; }
+.compact .mouse-tail-preview-copy p { font-size: 10px; }
+.compact .mouse-tail-preview-bottom { font-size: 9px; padding: 18px 24px; }
+.mouse-tail-touch-hint { display: none; }
+.mouse-tail-demo--fine .mouse-tail-preview-stage { background: #f1efe9; color: #282a25; }
+.mouse-tail-demo--fine .mouse-tail-preview-copy > span, .mouse-tail-demo--fine .mouse-tail-preview-copy p, .mouse-tail-demo--fine .mouse-tail-preview-bottom { color: #75796d; }
+.mouse-tail-demo--fine .mouse-tail-preview-top button { color: #44483e; border-color: #c4c8bc; }
+.mouse-tail-demo--fine .mouse-tail-preview-top button:hover { background: #00000008; }
+.mouse-tail-demo--fine .mouse-tail-preview-top button:focus-visible { outline-color: #44483e; }
+.dark .mouse-tail-demo--fine .mouse-tail-preview-stage, [data-theme="dark"] .mouse-tail-demo--fine .mouse-tail-preview-stage { background: #222720; color: #e8eae1; }
+.dark .mouse-tail-demo--fine .mouse-tail-preview-copy > span, .dark .mouse-tail-demo--fine .mouse-tail-preview-copy p, .dark .mouse-tail-demo--fine .mouse-tail-preview-bottom, .dark .mouse-tail-demo--fine .mouse-tail-preview-top button { color: #b0b8a6; }
+@media (hover: none) and (pointer: coarse) { .mouse-tail-desktop-hint { display: none; } .mouse-tail-touch-hint { display: inline; } }
+@media (max-width: 540px) { .mouse-tail-demo { padding: 12px; } }

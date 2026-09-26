@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "neumorphic-button",
+  "type": "registry:ui",
+  "title": "Neumorphic Button",
+  "description": "Original three-layer gradient · Base UI",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/neumorphic-button.tsx",
+      "type": "registry:ui",
+      "target": "~/components/ui/neumorphic-button.tsx",
+      "content": "\"use client\"\n\nimport { Button as ButtonPrimitive } from \"@base-ui/react/button\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { forwardRef } from \"react\"\nimport { cn } from \"../lib/utils\"\nimport \"./neumorphic-button.css\"\n\n// Original: https://codepen.io/pinky-pig/pen/ZEqQLpd\n// Copyright (c) 2026 pinky-pig. MIT; see pinky-pig-button.LICENSE.txt.\nconst neumorphicButtonVariants = cva(\"neumorphic-button inline-flex shrink-0 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-50\", {\n  variants: { size: { sm: \"neumorphic-button-sm\", default: \"neumorphic-button-default\" } },\n  defaultVariants: { size: \"default\" },\n})\n\nexport type NeumorphicButtonProps = Omit<ButtonPrimitive.Props, \"className\"> &\n  VariantProps<typeof neumorphicButtonVariants> & { className?: string }\n\nconst NeumorphicButton = forwardRef<HTMLButtonElement, NeumorphicButtonProps>(\n  ({ children, className, size = \"default\", ...props }, ref) => (\n    <ButtonPrimitive ref={ref} data-slot=\"neumorphic-button\" data-size={size}\n      className={cn(neumorphicButtonVariants({ size }), className)} {...props}>\n      <span className=\"neumorphic-button-border\">\n        <span className=\"neumorphic-button-content\">{children}</span>\n      </span>\n    </ButtonPrimitive>\n  ),\n)\nNeumorphicButton.displayName = \"NeumorphicButton\"\nexport { NeumorphicButton, neumorphicButtonVariants }\n"
+    },
+    {
+      "path": "components/ui/neumorphic-button.css",
+      "type": "registry:file",
+      "target": "~/components/ui/neumorphic-button.css",
+      "content": "/* Original three surfaces and shadow from pinky-pig / ZEqQLpd. */\n.neumorphic-button {\n  --neumorphic-size: 200px;\n  width: var(--neumorphic-size);\n  height: var(--neumorphic-size);\n  padding: 0;\n  border: 0;\n  border-radius: calc(var(--neumorphic-size) * .15);\n  background: linear-gradient(to bottom, #ececec, #fff);\n  box-shadow: inset 0 0 0 #d5d4d4;\n  color: #171717;\n  font-family: inherit;\n  -webkit-tap-highlight-color: transparent;\n}\n.neumorphic-button-sm { --neumorphic-size: 104px; }\n.neumorphic-button-border {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 86%;\n  width: 87.5%;\n  border-radius: calc(var(--neumorphic-size) * .125);\n  background: linear-gradient(to top, #ececec, #fefefe);\n  box-shadow: 0 0 2px 1px #959595, 0 6px 12px 0 #959595;\n}\n.neumorphic-button-content {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  width: 90.285714%;\n  height: 91.860465%;\n  border-radius: calc(var(--neumorphic-size) * .1);\n  background: linear-gradient(to bottom, #efefef, #fff);\n  font-size: calc(var(--neumorphic-size) * .14);\n  font-weight: 700;\n}\n.neumorphic-button:active:not(:disabled) .neumorphic-button-border {\n  transform: translateY(2px);\n  box-shadow: 0 0 2px 1px #959595, 0 3px 6px 0 #959595;\n}\n"
+    },
+    {
+      "path": "components/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "~/components/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    },
+    {
+      "path": "components/ui/pinky-pig-button.LICENSE.txt",
+      "type": "registry:file",
+      "target": "~/components/ui/pinky-pig-button.LICENSE.txt",
+      "content": "The MIT License (MIT)\n\nCopyright (c) 2026 pinky-pig (https://codepen.io/pinky-pig/pen/ZEqQLpd)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ]
+}

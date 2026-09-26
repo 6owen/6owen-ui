@@ -1,0 +1,25 @@
+/* Extracted from the Silk Customize panel. The host provides its own content. */
+.customize-card {
+  --customize-card-panel: #fafafa;
+  --customize-card-surface: #fff;
+  --customize-card-border: #e4e4e7;
+  --customize-card-text: #52525b;
+  --customize-card-muted: #71717a;
+  container: customize-card / inline-size;
+  border-color: var(--customize-card-border);
+  background: var(--customize-card-panel);
+  color: var(--customize-card-text);
+}
+.dark .customize-card, [data-theme="dark"] .customize-card {
+  --customize-card-panel: #19191c;
+  --customize-card-surface: #131315;
+  --customize-card-border: #333338;
+  --customize-card-text: #bdbdc5;
+  --customize-card-muted: #a1a1aa;
+}
+.customize-card-title, .customize-card-description { margin: 0; }
+.customize-card-description { color: var(--customize-card-muted); }
+.customize-card-content {
+  border-color: var(--customize-card-border);
+  background: var(--customize-card-surface);
+}

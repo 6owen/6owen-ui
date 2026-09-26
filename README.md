@@ -22,6 +22,9 @@ Components
     Zed Button
   Chat Input
     Cromma Composer
+  Shelf
+    Bookshelf
+    CD Shelf
 ```
 
 - `components/ui/cromma-button.tsx` — `CrommaButton`, `crommaButtonVariants`, 11 variants and 3 sizes.
@@ -50,6 +53,12 @@ import { CrommaButton } from "@/components/ui/cromma-button"
 [Cromma Composer](docs/cromma-composer.md) follows assistant-ui composer primitives and uses Cromma’s capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=cromma-composer` for a local interactive demonstration; install via `r/cromma-composer.json`.
 
 Run `npm run test:composer` to check the interaction behavior.
+
+## Shelves
+
+[Bookshelf and CD Shelf](docs/shelves.md) are ported from the original Postly components, preserving the wooden shelves, 3D covers, selection and motion. Both accept collection data through `items`. The previews include the original 11 books, 15 tracks and local cover images.
+
+Open `detail.html?t=bookshelf` or `detail.html?t=vinyl-shelf`; install independently using `r/bookshelf.json` or `r/vinyl-shelf.json`. Run `npm run test:shelves` for keyboard selection, links and collection replacement checks.
 
 ## Add another style
 

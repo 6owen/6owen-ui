@@ -1,0 +1,42 @@
+<!-- input: The upstream Cali license retained by vibe-profile.
+output: Source attribution, MIT terms, and asset exceptions.
+pos: Home shelf provenance; update this header and the folder README when changed. -->
+
+# Cali source notice
+
+Source: https://github.com/CaliCastle/cali.so
+
+Pinned source commit: `9837a2567c85cc9f95bd6290c70871146bb032ad`
+
+The shelf component source is copied under the following upstream license. The upstream content and asset exception is retained verbatim.
+
+MIT License
+
+Copyright (c) 2022-2026 Cali Castle
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Content and asset exception
+
+The MIT License above applies only to original application source code in this
+repository. It does not apply to personal writing or other authored content;
+photographs; illustrations or artwork; Cali Castle's name, identity, likeness,
+logos, branding, or personal data; or third-party assets. Those materials
+remain under their respective rights and may not be copied or reused except as
+separately permitted by their rights holders or applicable law.

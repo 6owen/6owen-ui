@@ -20,7 +20,7 @@ export function mountPreviews(entries: Record<string, PreviewEntry>) {
     }
     const shadow = host.attachShadow({ mode: "open" })
     shadow.addEventListener("click", event => {
-      if (event.composedPath().some(node => node instanceof Element && node.matches("button, input, select, label"))) event.stopPropagation()
+      if (event.composedPath().some(node => node instanceof Element && node.matches("button, input, select, label, a, .postly-shelf"))) event.stopPropagation()
     })
     const style = document.createElement("style")
     // Shadow trees do not register @property; initialize Tailwind's values locally.

@@ -134,6 +134,129 @@
           "target": "~/components/lib/utils.ts"
         }
       ]
+    },
+    {
+      "name": "bookshelf",
+      "type": "registry:ui",
+      "title": "Bookshelf",
+      "description": "Postly 书架 · 3D 展开",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bookshelf.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/bookshelf.tsx"
+        },
+        {
+          "path": "components/ui/shelves/types.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/types.ts"
+        },
+        {
+          "path": "components/ui/shelves/cali-image.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/cali-image.tsx"
+        },
+        {
+          "path": "components/ui/shelves/cali-locale.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/cali-locale.tsx"
+        },
+        {
+          "path": "components/ui/shelves/external-mark.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/external-mark.tsx"
+        },
+        {
+          "path": "components/ui/shelves/shelves.css",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/shelves.css"
+        },
+        {
+          "path": "components/ui/shelves/CALI_LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/CALI_LICENSE.md"
+        },
+        {
+          "path": "components/ui/shelves/README.md",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/README.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        },
+        {
+          "path": "components/ui/shelves/use-reduced-motion.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "vinyl-shelf",
+      "type": "registry:ui",
+      "title": "CD Shelf",
+      "description": "Postly CD 架 · 拖动与切换",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/vinyl-shelf.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/vinyl-shelf.tsx"
+        },
+        {
+          "path": "components/ui/shelves/types.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/types.ts"
+        },
+        {
+          "path": "components/ui/shelves/cali-image.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/cali-image.tsx"
+        },
+        {
+          "path": "components/ui/shelves/cali-locale.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/cali-locale.tsx"
+        },
+        {
+          "path": "components/ui/shelves/external-mark.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/shelves/external-mark.tsx"
+        },
+        {
+          "path": "components/ui/shelves/shelves.css",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/shelves.css"
+        },
+        {
+          "path": "components/ui/shelves/CALI_LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/CALI_LICENSE.md"
+        },
+        {
+          "path": "components/ui/shelves/README.md",
+          "type": "registry:file",
+          "target": "~/components/ui/shelves/README.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
     }
   ]
 }

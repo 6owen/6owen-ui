@@ -10,7 +10,8 @@
     "build:components": "node build/components.mjs",
     "check:components": "tsc -p components/tsconfig.json",
     "build:transitions": "node build/extract.mjs",
-    "test:composer": "node build/test-composer.mjs"
+    "test:composer": "node build/test-composer.mjs",
+    "test:shelves": "node build/test-shelves.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

@@ -161,5 +161,144 @@
         "target": "~/components/lib/utils.ts"
       }
     ]
+  },
+  {
+    "id": "bookshelf",
+    "title": "Bookshelf",
+    "category": "Shelf",
+    "description": "Postly 书架 · 3D 展开",
+    "source": "https://postly.mmeme.me/",
+    "component": "components/ui/bookshelf.tsx",
+    "stylesheet": "components/ui/shelves/shelves.css",
+    "preview": "components/preview/bookshelf-preview.tsx",
+    "exportName": "Bookshelf",
+    "usage": "<Bookshelf items={books} />",
+    "setup": "Pass a Book[] collection with title, author, spineColor and spineInk. art, coverWidth, coverHeight, spine, url and shortened spine labels are optional. Click a spine or use Left/Right, Home/End to select. The selected title opens its external link. locale defaults to zh; en is also supported. Supply your own cover paths. Empty collections render nothing; replacing item contents resets selection. The preview retains the original Postly collection and local covers.",
+    "stack": "React, native accessible controls and scoped CSS",
+    "dependencies": [
+      "react",
+      "react-dom",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/bookshelf.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/bookshelf.tsx"
+      },
+      {
+        "path": "components/ui/shelves/types.ts",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/types.ts"
+      },
+      {
+        "path": "components/ui/shelves/cali-image.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/cali-image.tsx"
+      },
+      {
+        "path": "components/ui/shelves/cali-locale.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/cali-locale.tsx"
+      },
+      {
+        "path": "components/ui/shelves/external-mark.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/external-mark.tsx"
+      },
+      {
+        "path": "components/ui/shelves/shelves.css",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/shelves.css"
+      },
+      {
+        "path": "components/ui/shelves/CALI_LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/CALI_LICENSE.md"
+      },
+      {
+        "path": "components/ui/shelves/README.md",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/README.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/shelves/use-reduced-motion.ts",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/use-reduced-motion.ts"
+      }
+    ]
+  },
+  {
+    "id": "vinyl-shelf",
+    "title": "CD Shelf",
+    "category": "Shelf",
+    "description": "Postly CD 架 · 拖动与切换",
+    "source": "https://postly.mmeme.me/",
+    "component": "components/ui/vinyl-shelf.tsx",
+    "stylesheet": "components/ui/shelves/shelves.css",
+    "preview": "components/preview/vinyl-shelf-preview.tsx",
+    "exportName": "VinylShelf",
+    "usage": "<VinylShelf items={records} />",
+    "setup": "Pass a VinylRecord[] collection with title, artist, album, year, genre, spineColor and spineInk; art and url are optional. Supports click, drag, horizontal wheel and Left/Right, Home/End selection. Vertical scrolling remains with the page. locale defaults to zh; en is also supported. Supply your own cover paths. Empty collections render nothing; replacing item contents resets selection. The preview retains the original Postly collection and local covers.",
+    "stack": "React, native accessible controls and scoped CSS",
+    "dependencies": [
+      "react",
+      "react-dom",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/vinyl-shelf.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/vinyl-shelf.tsx"
+      },
+      {
+        "path": "components/ui/shelves/types.ts",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/types.ts"
+      },
+      {
+        "path": "components/ui/shelves/cali-image.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/cali-image.tsx"
+      },
+      {
+        "path": "components/ui/shelves/cali-locale.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/cali-locale.tsx"
+      },
+      {
+        "path": "components/ui/shelves/external-mark.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shelves/external-mark.tsx"
+      },
+      {
+        "path": "components/ui/shelves/shelves.css",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/shelves.css"
+      },
+      {
+        "path": "components/ui/shelves/CALI_LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/CALI_LICENSE.md"
+      },
+      {
+        "path": "components/ui/shelves/README.md",
+        "type": "registry:file",
+        "target": "~/components/ui/shelves/README.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
   }
 ]

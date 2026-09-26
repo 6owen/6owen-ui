@@ -1,0 +1,797 @@
+/* Scoped original Postly shelf geometry, materials and motion. */
+.postly-shelf {
+  /* input: Imported vibe-profile shelf materials, geometry, and motion rules.
+  output: Centered mobile shelves at their existing sizes, with proportional covers and complete captions.
+  pos: Home-only shelf stylesheet; update this header and folder README when changed. */
+
+  & {
+    width: 100%;
+    max-width: var(--shelf-width, 42rem);
+    margin-inline: auto;
+    color: var(--shelf-foreground, #171717);
+    --ease-swift: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --border-hairline: 1px;
+    --paper: oklch(0.98 0.004 95);
+    --paper-ink: oklch(0.52 0.012 95);
+    --focus-ring: currentColor;
+    --muted-foreground: #6b7280;
+    --font-geist-mono: var(--font-mono, ui-monospace), monospace;
+  }
+
+  @media only screen and (min-resolution: 192dpi) {
+    & {
+      --border-hairline: 0.5px;
+    }
+  }
+
+
+  :is(.dark, [data-theme="dark"]) & {
+    --muted-foreground: #9ca3af;
+    --shelf-foreground: #f4f4f5;
+  }
+
+  /* ── Section tags: index cell + hatch chip + label ────────────────── */
+
+  .section-tag {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0;
+    color: var(--gray-8, var(--muted-foreground));
+    font-family: var(--font-geist-mono), var(--font-frex-gb, ui-monospace), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-normal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-tag-index {
+    display: flex;
+    align-items: center;
+    padding: 0.0625rem 0.375rem;
+    border: var(--border-hairline) solid color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* hazard hatch: fine diagonal strokes in a bordered chip */
+  .section-tag-hatch {
+    width: 0.75rem;
+    border: var(--border-hairline) solid color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+    border-left: none;
+    background: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--muted-foreground) 55%, transparent) 0,
+      color-mix(in oklab, var(--muted-foreground) 55%, transparent) 1px,
+      transparent 1px,
+      transparent 3.5px
+    );
+  }
+
+  .section-tag-label {
+    align-self: center;
+    padding-left: 0.625rem;
+  }
+
+  /* ── External links: inline favicon + preview hover card ──────────── */
+
+  .external-label {
+    display: inline;
+  }
+
+  .external-mark {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: 0.08em;
+    opacity: 0.6;
+    transition: opacity 150ms ease;
+    vertical-align: -0.125em;
+  }
+
+  .external-label-text {
+    min-width: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .external-label .external-mark {
+      transition: opacity 150ms ease, transform 180ms ease;
+    }
+
+    a:hover .external-label .external-mark {
+      opacity: 0.95;
+      transform: translate(1.5px, -1.5px);
+    }
+  }
+
+  a:focus-visible .external-label .external-mark {
+    opacity: 0.95;
+    transition: none;
+  }
+
+  /* ── Room shelves: records and books rest on a real wooden plank ──── */
+
+  .room-shelf {
+    --room-shelf-shadow-rgb: 27 22 17;
+    --room-shelf-wood-front-bottom: oklch(0.61 0.065 64);
+    --room-shelf-wood-front-top: oklch(0.79 0.05 74);
+    --room-shelf-wood-grain: rgb(71 42 17 / 0.08);
+    --room-shelf-wood-top-back: oklch(0.77 0.045 75);
+    --room-shelf-wood-top-front: oklch(0.84 0.04 78);
+
+    position: relative;
+  }
+
+  :is(.dark, [data-theme="dark"]) & .room-shelf {
+    --room-shelf-shadow-rgb: 0 0 0;
+    --room-shelf-wood-front-bottom: oklch(0.29 0.035 49);
+    --room-shelf-wood-front-top: oklch(0.43 0.04 59);
+    --room-shelf-wood-grain: rgb(0 0 0 / 0.15);
+    --room-shelf-wood-top-back: oklch(0.38 0.035 56);
+    --room-shelf-wood-top-front: oklch(0.47 0.035 62);
+  }
+
+  .shelf-annotation {
+    position: relative;
+    display: flex;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    min-height: 1.75rem;
+    padding-block: 0.125rem;
+    margin: 0.375rem auto 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+
+  .shelf-annotation::before {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  .shelf-annotation .external-label {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .shelf-annotation .external-label-text {
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .shelf-annotation .external-mark {
+    flex-shrink: 0;
+  }
+
+  .shelf-annotation:focus-visible {
+    border-radius: 2px;
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* One wooden material and upper-left light source ground both collections. */
+  .room-shelf-plank {
+    display: block;
+    position: relative;
+    z-index: 1;
+    height: 12px;
+    border-radius: 1px 1px 2px 2px;
+    background:
+      radial-gradient(ellipse 22% 38% at 12% 22%, transparent 0 92%, var(--room-shelf-wood-grain) 93% 95%, transparent 96%),
+      radial-gradient(ellipse 32% 42% at 67% 70%, transparent 0 93%, var(--room-shelf-wood-grain) 94% 96%, transparent 97%),
+      linear-gradient(92deg, transparent 0 8%, var(--room-shelf-wood-grain) 14%, transparent 22% 54%, var(--room-shelf-wood-grain) 61%, transparent 72%),
+      linear-gradient(180deg, var(--room-shelf-wood-front-top), var(--room-shelf-wood-front-bottom));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 rgb(51 28 10 / 0.2),
+      1px 3px 3px -2px rgb(var(--room-shelf-shadow-rgb) / 0.24),
+      3px 10px 16px -8px rgb(var(--room-shelf-shadow-rgb) / 0.34),
+      6px 24px 34px -18px rgb(var(--room-shelf-shadow-rgb) / 0.28);
+  }
+
+  .room-shelf-plank::before,
+  .room-shelf-plank::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .room-shelf-plank::before {
+    top: -6px;
+    height: 6px;
+    clip-path: polygon(0.8% 0, 99.2% 0, 100% 100%, 0 100%);
+    background:
+      radial-gradient(ellipse 28% 70% at 23% 45%, transparent 0 90%, var(--room-shelf-wood-grain) 91% 93%, transparent 94%),
+      linear-gradient(91deg, transparent 0 16%, var(--room-shelf-wood-grain) 25%, transparent 34% 67%, var(--room-shelf-wood-grain) 75%, transparent 83%),
+      linear-gradient(180deg, var(--room-shelf-wood-top-front), var(--room-shelf-wood-top-back));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      inset 0 -1px 0 rgb(52 29 11 / 0.18);
+  }
+
+  .room-shelf-plank::after {
+    bottom: -2px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(180deg, rgb(var(--room-shelf-shadow-rgb) / 0.24), rgb(var(--room-shelf-shadow-rgb) / 0.08));
+  }
+
+  :is(.dark, [data-theme="dark"]) & .room-shelf-plank {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      inset 0 -1px 0 rgb(0 0 0 / 0.48),
+      1px 3px 3px -2px rgb(var(--room-shelf-shadow-rgb) / 0.45),
+      3px 10px 16px -8px rgb(var(--room-shelf-shadow-rgb) / 0.62),
+      6px 24px 34px -18px rgb(var(--room-shelf-shadow-rgb) / 0.5);
+  }
+
+  :is(.dark, [data-theme="dark"]) & .room-shelf-plank::before {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      inset 0 -1px 0 rgb(0 0 0 / 0.4);
+  }
+
+  /* ── Vinyl shelf (components/vinyl-shelf.tsx) ─────────────────────── */
+
+  .vinyl-room {
+    --vinyl-depth: 3px;
+    --vinyl-motion-duration: 330ms;
+    --vinyl-shadow-rgb: var(--room-shelf-shadow-rgb);
+
+    left: 50%;
+    width: min(37.5rem, calc(100vw - 2rem));
+    isolation: isolate;
+    transform: translateX(-50%);
+  }
+
+  .vinyl-annotation {
+    z-index: 2;
+  }
+
+  .vinyl-viewport {
+    position: relative;
+    z-index: 2;
+    overflow: clip;
+    cursor: grab;
+  }
+
+  .vinyl-room[data-vinyl-interaction='panning'] .vinyl-viewport {
+    cursor: grabbing;
+  }
+
+  .vinyl-shelf {
+    --vinyl-spread: 48%;
+
+    display: grid;
+    place-items: end center;
+    margin: 0;
+    padding: 2.5rem 0 4px;
+    list-style: none;
+    overflow: visible;
+    isolation: isolate;
+    perspective: 900px;
+    perspective-origin: center bottom;
+  }
+
+  .vinyl {
+    position: relative;
+    grid-area: 1 / 1;
+    width: clamp(7.25rem, 27vw, 9.5rem);
+    z-index: var(--vinyl-stack-order);
+    pointer-events: none;
+  }
+
+  .vinyl-trigger {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+    touch-action: manipulation;
+    transform: translateX(calc(var(--vinyl-offset) * var(--vinyl-spread)))
+      translateY(calc(var(--vinyl-rest-offset) * 1px))
+      translateZ(calc(var(--vinyl-forward) * 1px))
+      rotateZ(calc(var(--vinyl-rest-tilt) * 1deg))
+      rotateY(calc(var(--vinyl-direction) * var(--vinyl-inward-angle) * -1deg))
+      scale(var(--vinyl-scale));
+    transform-origin: var(--vinyl-origin-x) bottom;
+    transform-style: preserve-3d;
+    transition: transform var(--vinyl-motion-duration) var(--ease-spring);
+    will-change: transform;
+  }
+
+  /* Pointer ownership follows the rendered sleeve quadrilateral, not each
+     transformed button's axis-aligned bounding box. The viewport routes hover,
+     drag, wheel, and click through the same selection model. */
+
+  .vinyl-hit-corner {
+    position: absolute;
+    z-index: -1;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .vinyl-hit-corner[data-corner='top-left'] {
+    top: 0;
+    left: 0;
+  }
+
+  .vinyl-hit-corner[data-corner='top-right'] {
+    top: 0;
+    right: 0;
+  }
+
+  .vinyl-hit-corner[data-corner='bottom-right'] {
+    right: 0;
+    bottom: 0;
+  }
+
+  .vinyl-hit-corner[data-corner='bottom-left'] {
+    bottom: 0;
+    left: 0;
+  }
+
+  .vinyl-object {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    transform: translate(0, 0);
+    transform-style: preserve-3d;
+    transition: transform var(--vinyl-motion-duration) var(--ease-spring);
+  }
+
+  .vinyl-contact-shadow {
+    position: absolute;
+    z-index: 0;
+    top: calc(100% - 5px);
+    right: 8%;
+    left: 8%;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(var(--vinyl-shadow-rgb) / 0.4) 0%,
+      rgb(var(--vinyl-shadow-rgb) / 0.18) 46%,
+      transparent 84%
+    );
+    opacity: var(--vinyl-contact-opacity);
+    pointer-events: none;
+    transform: translateZ(-1px)
+      rotateY(calc(var(--vinyl-direction) * var(--vinyl-inward-angle) * 1deg))
+      rotateX(62deg)
+      scaleX(var(--vinyl-contact-scale));
+    transform-origin: center;
+    transition:
+      transform var(--vinyl-motion-duration) var(--ease-spring),
+      opacity var(--vinyl-motion-duration) var(--ease-spring);
+  }
+
+  .vinyl-room[data-vinyl-interaction='panning'] .vinyl-trigger,
+  .vinyl-room[data-vinyl-interaction='panning'] .vinyl-object,
+  .vinyl-room[data-vinyl-interaction='panning'] .vinyl-contact-shadow,
+  .vinyl-room[data-vinyl-interaction='instant'] .vinyl-trigger,
+  .vinyl-room[data-vinyl-interaction='instant'] .vinyl-object,
+  .vinyl-room[data-vinyl-interaction='instant'] .vinyl-contact-shadow {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .vinyl-trigger:not([data-active])[data-pointer-owned] .vinyl-object {
+      transform: translateX(calc(var(--vinyl-direction) * 2px)) translateY(-4px);
+    }
+
+    .vinyl-trigger:not([data-active])[data-pointer-owned] .vinyl-contact-shadow {
+      opacity: calc(var(--vinyl-contact-opacity) * 0.55);
+      transform: translateZ(-1px)
+        rotateY(calc(var(--vinyl-direction) * var(--vinyl-inward-angle) * 1deg))
+        rotateX(62deg)
+        scaleX(calc(var(--vinyl-contact-scale) * 1.08));
+    }
+  }
+
+  .vinyl-trigger:focus-visible {
+    border-radius: 2px;
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+
+  .vinyl-sleeve {
+    position: relative;
+    z-index: 2;
+    display: block;
+    aspect-ratio: 1;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 var(--border-hairline) rgb(0 0 0 / 0.09),
+      1px 2px 3px -1px rgb(var(--vinyl-shadow-rgb) / 0.2),
+      4px 9px 16px -9px rgb(var(--vinyl-shadow-rgb) / 0.3);
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(var(--vinyl-depth));
+  }
+
+  .vinyl-sleeve::after {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background: linear-gradient(118deg, rgb(255 255 255 / 0.12), transparent 28% 70%, rgb(25 16 9 / 0.11));
+    pointer-events: none;
+  }
+
+  /* Real 3D side faces: the cover sits forward and these planes bridge
+     the depth. The face revealed by each inward turn becomes the sleeve spine. */
+  .vinyl-spine {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--vinyl-depth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--vinyl-spine-ink, oklch(0.28 0.012 95));
+    background: var(--vinyl-spine-color, var(--paper));
+    box-shadow:
+      inset 1px 0 rgb(255 255 255 / 0.16),
+      inset -1px 0 rgb(0 0 0 / 0.18);
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .vinyl-spine > span {
+    max-height: calc(100% - 10px);
+    overflow: hidden;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 4px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .vinyl-spine-left {
+    background:
+      linear-gradient(to right, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.16)),
+      var(--vinyl-spine-color, var(--paper));
+    transform: rotateY(-90deg);
+    transform-origin: left center;
+  }
+
+  .vinyl-spine-right {
+    right: 0;
+    left: auto;
+    background:
+      linear-gradient(to right, rgb(0 0 0 / 0.24), transparent 55%, rgb(255 255 255 / 0.08)),
+      var(--vinyl-spine-color, var(--paper));
+    transform: rotateY(90deg);
+    transform-origin: right center;
+  }
+
+  .vinyl-spine-right > span {
+    transform: rotate(180deg);
+  }
+
+  .vinyl-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* seeded crease streaks (inline background) + paper grain overlay */
+  .vinyl-creases {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background-image: var(--vinyl-crease-image);
+    background-position: var(--vinyl-crease-position);
+    background-repeat: no-repeat;
+    background-size: var(--vinyl-crease-size);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .vinyl-paper {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at var(--vinyl-wear-x) var(--vinyl-wear-y), rgb(70 42 20 / 0.24) 0 0.5px, rgb(70 42 20 / 0.08) 1px 4%, transparent 9%),
+      linear-gradient(118deg, rgb(255 255 255 / 0.15), transparent 24% 72%, rgb(30 18 10 / 0.12)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='108'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.46 0.06 0.06 0.06 0 -0.03'/%3E%3C/filter%3E%3Crect width='108' height='108' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-position:
+      center,
+      center,
+      var(--vinyl-paper-x) var(--vinyl-paper-y);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size:
+      100% 100%,
+      100% 100%,
+      var(--vinyl-paper-size) var(--vinyl-paper-size);
+    box-shadow:
+      inset 1px 1px 0 rgb(255 255 255 / 0.22),
+      inset -1px -1px 0 rgb(45 27 13 / 0.14);
+    mix-blend-mode: soft-light;
+    opacity: var(--vinyl-wear-opacity);
+    pointer-events: none;
+  }
+
+  .vinyl-sleeve-raster {
+    position: absolute;
+    inset: -4px;
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    word-break: break-all;
+    color: color-mix(in oklab, var(--paper-ink) 42%, transparent);
+    user-select: none;
+  }
+
+  .vinyl-sleeve-type {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.5rem;
+    background: linear-gradient(to top, color-mix(in oklab, var(--paper) 88%, transparent) 45%, transparent);
+  }
+
+  .vinyl-sleeve-album {
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    color: oklch(0.28 0.012 95);
+  }
+
+  .vinyl-sleeve-artist {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    color: var(--paper-ink);
+  }
+
+  @media (max-width: 30rem) {
+    .vinyl-shelf {
+      --vinyl-spread: 40%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vinyl-trigger,
+    .vinyl-sleeve,
+    .vinyl-object,
+    .vinyl-contact-shadow {
+      transition: none;
+    }
+
+    .vinyl-trigger:not([data-active])[data-pointer-owned] .vinyl-object {
+      transform: none;
+    }
+
+    .vinyl-trigger:not([data-active])[data-pointer-owned] .vinyl-contact-shadow {
+      opacity: var(--vinyl-contact-opacity);
+      transform: translateZ(-1px)
+        rotateY(calc(var(--vinyl-direction) * var(--vinyl-inward-angle) * 1deg))
+        rotateX(62deg)
+        scaleX(var(--vinyl-contact-scale));
+    }
+  }
+
+  /* ── Bookshelf: 3D accordion (components/bookshelf.tsx) ───────────── */
+
+  .bookshelf-viewport {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 216px;
+    overflow: clip;
+  }
+
+  .shelf3 {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    width: var(--bookshelf-layout-width);
+    height: 216px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: scale(var(--bookshelf-scale));
+    transform-origin: left bottom;
+  }
+
+  .book3-frame {
+    position: relative;
+    height: 210px;
+    flex-shrink: 0;
+  }
+
+  .book3-contact-shadow {
+    position: absolute;
+    z-index: 0;
+    bottom: -3px;
+    left: 0;
+    width: var(--book-contact-width);
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(var(--room-shelf-shadow-rgb) / 0.38) 0%,
+      rgb(var(--room-shelf-shadow-rgb) / 0.16) 48%,
+      transparent 84%
+    );
+    opacity: 0.9;
+    pointer-events: none;
+    transform: scaleX(var(--book-contact-scale));
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .book3 {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    text-decoration: none;
+    perspective: 1200px;
+    cursor: default;
+    touch-action: manipulation;
+    transition: transform 180ms var(--ease-swift);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .book3[data-hover] {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* The visual spine stays tightly packed, while its nonvisual hit area meets
+     the 44px touch target. Shelf click capture resolves overlaps by proximity. */
+  .book3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: max(100%, calc(44px / var(--bookshelf-scale)));
+    transform: translateX(-50%);
+  }
+
+  .book3:focus-visible {
+    border-radius: 2px;
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .book3-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 148px;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .book3-cover {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    overflow: hidden;
+    border-radius: 2px 4px 4px 2px;
+    box-shadow:
+      0 0 0 var(--border-hairline) rgb(0 0 0 / 0.09),
+      1px 2px 3px -1px rgb(var(--room-shelf-shadow-rgb) / 0.2),
+      4px 9px 16px -9px rgb(var(--room-shelf-shadow-rgb) / 0.3);
+    user-select: none;
+  }
+
+  .book3-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .book3-cover-blank {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem 0.75rem;
+    background: var(--paper);
+    font-size: 0.75rem;
+    color: var(--paper-ink);
+  }
+
+  .book3-cover-blank b {
+    font-weight: var(--font-weight-semibold);
+    color: oklch(0.28 0.012 95);
+  }
+
+  .book3-spine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: rotateY(-90deg);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem 0;
+    color: var(--book-ink, var(--paper-ink));
+    background:
+      linear-gradient(to right, rgb(0 0 0 / 0.12), transparent 35%, rgb(255 255 255 / 0.12) 75%, rgb(0 0 0 / 0.08)),
+      var(--book-spine, var(--paper));
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    border-radius: 2px;
+  }
+
+  .book3-spine-title {
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+    font-size: 0.625rem;
+    font-weight: var(--font-weight-medium);
+    color: inherit;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .book3-spine-author {
+    flex: none;
+    font-size: 0.5rem;
+    color: inherit;
+    opacity: 0.72;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book3 {
+      transition: none;
+    }
+
+    .book3[data-hover] {
+      transform: none;
+    }
+  }
+
+
+  /* Postly cover dimensions, fitted to the host container. */
+  .vinyl-room { width: 100%; }
+  .vinyl { width: min(70cqw, clamp(9.96875rem, 37.125vw, 13.0625rem)); }
+  & { container-type: inline-size; }
+}

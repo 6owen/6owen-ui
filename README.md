@@ -1,3 +1,71 @@
+# 6owen UI
+
+The original Transitions.dev documentation layout is retained. Components are organized as **category → visual style → variants**.
+
+```sh
+npm install
+npm run build
+npm run dev
+```
+
+Open http://127.0.0.1:4173/detail.html?t=cromma-button. The previous `?t=button` URL resolves to Cromma Button.
+
+## Component catalog
+
+`components/catalog.json` is the source of truth for categories, names, source references, preview modules, component files and registry dependencies. The build generates the homepage cards, grouped documentation navigation data, installation instructions, source panels and one registry item per style.
+
+```text
+Components
+  Button
+    Cromma Button
+    Texture Button
+    Zed Button
+  Chat Input
+    Cromma Composer
+```
+
+- `components/ui/cromma-button.tsx` — `CrommaButton`, `crommaButtonVariants`, 11 variants and 3 sizes.
+- `components/ui/cromma-button.css` — Cromma surface tokens and themes.
+- `components/preview/cromma-button-preview.tsx` — this style's variants, sizes and state controls.
+- `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
+- `build/components.mjs` — catalog-driven build.
+- `r/cromma-button.json` — independent shadcn installation entry.
+
+```tsx
+import { CrommaButton } from "@/components/ui/cromma-button"
+
+<CrommaButton variant="secondary" size="medium">Confirm</CrommaButton>
+```
+
+## Texture Button
+
+[Cult UI Texture Button](https://www.cult-ui.com/docs/components/texture-button) retains its original two-layer gradients, six variants and four sizes. It uses Base UI and Tailwind CSS v4. Preview: `detail.html?t=texture-button`; install: `r/texture-button.json`. The original MIT notice is included in the component source.
+
+## Zed Button
+
+[Zed Button](docs/zed-button.md) uses the primary, secondary and ghost button surfaces extracted from [zed.dev](https://zed.dev/), extended with Cromma-inspired ink, info, warning and danger colors. All seven variants appear together, with 32px/36px sizes, leading/trailing icons and optional key hints. Preview: `detail.html?t=zed-button`; install: `r/zed-button.json`. Includes iA Writer Quattro S Regular and its SIL OFL license.
+
+## Chat input
+
+[Cromma Composer](docs/cromma-composer.md) follows assistant-ui composer primitives and uses Cromma’s capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=cromma-composer` for a local interactive demonstration; install via `r/cromma-composer.json`.
+
+Run `npm run test:composer` to check the interaction behavior.
+
+## Add another style
+
+1. Add its component and stylesheet, such as `components/ui/texture-button.tsx` and `texture-button.css`. Keep CSS selectors and custom tokens scoped to that style.
+2. Add a preview module exporting a default React component accepting `{ compact?: boolean }`. Each preview owns its variant and size options.
+3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Cromma entry as the schema example.
+4. Run `npm run build` and `npm run check:components`.
+
+The new style receives its own `?t=<id>` route, code panels and `r/<id>.json` installation entry. No HTML or shared preview controller changes are needed. `aliases` preserves earlier route names when renaming styles.
+
+The two build aliases `build:button` and `build:components` run the catalog build. `build:transitions` retains the upstream skill extractor separately.
+
+Cromma reference: https://cromma.ai/ (2026-09-24). Its variant definitions and surfaces are adapted onto the Base UI Button primitive, with the original 13/14px sizing. Supply Montserrat in the host application for the original Latin typeface; system font fallbacks are included.
+
+---
+
 # Transitions.dev
 
 Transitions.dev is an interactive collection of reusable CSS transitions. Each card on the index page demonstrates a different interaction pattern and ships a copy-ready, portable CSS snippet for each.
@@ -55,7 +123,7 @@ Skill source lives in [`skills/transitions-dev/`](./skills/transitions-dev) — 
 The skill is generated from `index.html` so the snippets always match what the showcase site demonstrates. Re-run after editing the source site:
 
 ```bash
-npm run build
+npm run build:transitions
 ```
 
 `build/extract.mjs` parses `PROTO_TEMPLATES` and the `:root { --pX-* }` block out of `index.html`, then re-renders every file under `skills/transitions-dev/` from the templates in `build/templates/`.

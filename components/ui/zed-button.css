@@ -1,0 +1,65 @@
+@import "./zed-button-font.css";
+
+/* Zed homepage surface values, 2026-09-26. Scoped to this button family. */
+.zed-button {
+  --zed-accent: #1348dc;
+  /* Cromma palette; retain Zed's flat surface and inset bottom edge. */
+  --zed-ink: oklch(32.11% 0 0);
+  --zed-ink-foreground: oklch(95.51% 0 0);
+  --zed-info: oklch(62.3% .188 260);
+  --zed-warning: oklch(76.9% .17 70);
+  --zed-danger: oklch(55.94% .19 25.8625);
+  --zed-tone-hover: color-mix(in oklch, var(--zed-tone), black 20%);
+  --zed-tone-glow: color-mix(in oklch, var(--zed-tone), white 92%);
+  --zed-tone-shadow: inset 0 -2px 0 0 color-mix(in oklch, var(--zed-tone), black 30%), 0 1px 3px 0 var(--zed-tone-glow);
+  --zed-offgray: #727a89;
+  --zed-offgray-50: color-mix(in oklch, var(--zed-offgray), white 80%);
+  --zed-offgray-100: color-mix(in oklch, var(--zed-offgray), white 65%);
+  --zed-offgray-200: color-mix(in oklch, var(--zed-offgray), white 55%);
+  --zed-offgray-300: color-mix(in oklch, var(--zed-offgray), white 40%);
+  --zed-offgray-400: color-mix(in oklch, var(--zed-offgray), white 15%);
+  --zed-offgray-600: color-mix(in oklch, var(--zed-offgray), black 14%);
+  --zed-foreground: #000;
+  --zed-border: color-mix(in oklab, var(--zed-offgray-200) 50%, transparent);
+  --zed-secondary-bg: #ffffff80;
+  --zed-secondary-hover: color-mix(in oklab, var(--zed-offgray-50) 50%, transparent);
+  --zed-ghost-hover: color-mix(in oklab, var(--zed-offgray-50) 80%, transparent);
+  --zed-primary-shadow: inset 0 -2px 0 0 hsl(219 93% 30%), 0 1px 3px 0 hsl(219 93% 95%);
+  --zed-secondary-shadow: inset 0 -2px 0 0 hsl(218 13% 50% / .1);
+  --zed-kbd-fg: var(--zed-offgray-600);
+  --zed-kbd-bg: color-mix(in oklab, #f9fafb 50%, transparent);
+  --zed-kbd-border: color-mix(in oklab, #6b7280 20%, transparent);
+  font-family: var(--zed-button-font, "iA Writer Quattro S"), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .zed-button, [data-theme="dark"] .zed-button {
+  --zed-ink: oklch(88.53% 0 0);
+  --zed-ink-foreground: oklch(21.78% 0 0);
+  --zed-danger: oklch(65.91% .153 22.1703);
+  --zed-tone-glow: #0006;
+  --zed-foreground: var(--zed-offgray-50);
+  --zed-border: color-mix(in oklab, var(--zed-offgray-400) 20%, transparent);
+  --zed-secondary-bg: color-mix(in oklab, var(--zed-offgray-300) 5%, transparent);
+  --zed-secondary-hover: color-mix(in oklab, var(--zed-offgray-200) 10%, transparent);
+  --zed-ghost-hover: color-mix(in oklab, var(--zed-offgray) 10%, transparent);
+  --zed-primary-shadow: inset 0 -2px 0 0 hsl(219 93% 30%), 0 1px 3px 0 #0006;
+  --zed-secondary-shadow: inset 0 -2px 0 0 hsl(218 13% 70% / .08);
+  --zed-kbd-fg: var(--zed-offgray-100);
+  --zed-kbd-bg: color-mix(in oklab, #38352d 20%, transparent);
+  --zed-kbd-border: color-mix(in oklab, var(--zed-offgray-400) 10%, transparent);
+}
+
+.zed-button:focus { outline: none; }
+.zed-button:focus-visible { outline: 3px solid #094ece80; outline-offset: 2px; }
+.zed-button-kbd { color: var(--zed-kbd-fg); background: var(--zed-kbd-bg); border-color: var(--zed-kbd-border); }
+.zed-button[data-variant="primary"] .zed-button-kbd,
+.zed-button-tone .zed-button-kbd {
+  color: inherit;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  border-color: color-mix(in oklab, currentColor 20%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zed-button:active { translate: none; scale: none; }
+}

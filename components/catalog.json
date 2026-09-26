@@ -1,0 +1,165 @@
+[
+  {
+    "id": "cromma-button",
+    "title": "Cromma Button",
+    "category": "Button",
+    "description": "Cromma variants · Base UI · Tailwind CSS",
+    "source": "https://cromma.ai/",
+    "aliases": [
+      "button"
+    ],
+    "component": "components/ui/cromma-button.tsx",
+    "stylesheet": "components/ui/cromma-button.css",
+    "preview": "components/preview/cromma-button-preview.tsx",
+    "exportName": "CrommaButton",
+    "usage": "<CrommaButton variant=\"secondary\" size=\"medium\">Button</CrommaButton>",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/cromma-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-button.tsx"
+      },
+      {
+        "path": "components/ui/cromma-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-button.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "texture-button",
+    "title": "Texture Button",
+    "category": "Button",
+    "description": "Cult UI variants · Base UI · Tailwind CSS",
+    "source": "https://www.cult-ui.com/docs/components/texture-button",
+    "component": "components/ui/texture-button.tsx",
+    "stylesheet": "components/ui/texture-button.css",
+    "preview": "components/preview/texture-button-preview.tsx",
+    "exportName": "TextureButton",
+    "usage": "<TextureButton variant=\"accent\" size=\"default\">Button</TextureButton>",
+    "setup": "Variants: primary, accent, secondary, destructive, minimal, icon. Sizes: sm, default, lg, icon. Adapted from Cult UI to the Base UI Button primitive; use Base UI render instead of Radix asChild.",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/texture-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/texture-button.tsx"
+      },
+      {
+        "path": "components/ui/texture-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/texture-button.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "zed-button",
+    "title": "Zed Button",
+    "category": "Button",
+    "description": "Zed style · Cromma colors · Base UI · Tailwind CSS",
+    "source": "https://zed.dev/",
+    "component": "components/ui/zed-button.tsx",
+    "stylesheet": "components/ui/zed-button.css",
+    "preview": "components/preview/zed-button-preview.tsx",
+    "exportName": "ZedButton",
+    "usage": "<ZedButton variant=\"primary\" shortcut=\"D\">Download now</ZedButton>",
+    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost. The four extra tones use the Cromma palette with Zed surfaces; all variants appear together in the preview. Sizes: sm (32px), default (36px). icon and iconPosition support leading or trailing icons. shortcut displays a key hint at widths of 640px and above; the host application owns shortcut handling. Bundles iA Writer Quattro S Regular under SIL OFL; override --zed-button-font to use your own font.",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/zed-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/zed-button.tsx"
+      },
+      {
+        "path": "components/ui/zed-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/zed-button.css"
+      },
+      {
+        "path": "components/ui/zed-button-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/zed-button-font.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "cromma-composer",
+    "title": "Cromma Composer",
+    "category": "Chat Input",
+    "description": "Cromma capsule composer · assistant-ui",
+    "source": "https://cromma.ai/",
+    "component": "components/ui/cromma-composer.tsx",
+    "stylesheet": "components/ui/cromma-composer.css",
+    "preview": "components/preview/cromma-composer-preview.tsx",
+    "exportName": "CrommaComposer",
+    "usage": "<AssistantRuntimeProvider runtime={runtime}><CrommaComposer /></AssistantRuntimeProvider>",
+    "setup": "Wrap CrommaComposer in AssistantRuntimeProvider from @assistant-ui/react and pass your existing runtime. Configure an attachment adapter to enable file upload. modes, mode and onModeChange connect the target selector to your application; the host decides how that value affects its model request. The preview uses a local demonstration adapter and does not call an AI service.",
+    "stack": "assistant-ui primitives, Base UI controls and Tailwind CSS v4",
+    "dependencies": [
+      "@assistant-ui/react",
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/cromma-composer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-composer.tsx"
+      },
+      {
+        "path": "components/ui/cromma-composer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-composer.css"
+      },
+      {
+        "path": "components/ui/cromma-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-button.tsx"
+      },
+      {
+        "path": "components/ui/cromma-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-button.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  }
+]

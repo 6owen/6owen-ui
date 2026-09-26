@@ -1,0 +1,80 @@
+import { build } from 'esbuild'
+import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+
+const catalog = JSON.parse(await readFile('components/catalog.json', 'utf8'))
+const identifiers = new Set()
+for (const item of catalog) {
+  if (!/^[a-z][a-z0-9-]*$/.test(item.id) || !item.category || !item.title) throw new Error(`Invalid catalog entry: ${item.id}`)
+  for (const key of [item.id, ...(item.aliases || [])]) {
+    if (identifiers.has(key)) throw new Error(`Duplicate component id or alias: ${key}`)
+    identifiers.add(key)
+  }
+}
+if (!catalog.length) throw new Error('The component catalog is empty.')
+await mkdir('assets/components', { recursive: true })
+await mkdir('r', { recursive: true })
+const byId = {}
+const aliases = {}
+const imports = ['import { mountPreviews } from "./components/preview/mount";']
+const previews = []
+for (const [index, item] of catalog.entries()) {
+  const css = await readFile(item.stylesheet, 'utf8')
+  const react = await readFile(item.component, 'utf8')
+  byId[item.id] = { name: item.title, category: item.category, description: item.description, source: item.source, stack: item.stack, css, react, usage: item.usage, vars: [], registry: `r/${item.id}.json` }
+  for (const alias of item.aliases || []) aliases[alias] = item.id
+  const cssPath = `assets/components/${item.id}.css`
+  execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
+    input: `@import "tailwindcss" source("./components");\n@import "./${item.stylesheet}";\n`,
+    stdio: ['pipe', 'inherit', 'inherit'],
+  })
+  imports.push(`import Preview${index} from ${JSON.stringify('./' + item.preview)};`)
+  imports.push(`import css${index} from ${JSON.stringify('./' + cssPath)};`)
+  previews.push(`${JSON.stringify(item.id)}: { Preview: Preview${index}, css: css${index} }`)
+  const files = await Promise.all(item.files.map(async file => ({ ...file, content: await readFile(file.path, 'utf8') })))
+  await writeFile(`r/${item.id}.json`, JSON.stringify({
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: item.id, type: 'registry:ui', title: item.title,
+    description: item.description, dependencies: item.dependencies, files,
+  }, null, 2) + '\n')
+}
+await build({
+  stdin: { contents: imports.join('\n') + `\nmountPreviews({${previews.join(',')}});`, resolveDir: process.cwd(), loader: 'tsx' },
+  outfile: 'assets/components/preview.js', bundle: true, minify: true, jsx: 'automatic', loader: { '.css': 'text' },
+  define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
+})
+await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n')
+await writeFile('r/registry.json', JSON.stringify({
+  $schema: 'https://ui.shadcn.com/schema/registry.json', name: '6owen-ui', homepage: 'http://127.0.0.1:4173',
+  items: catalog.map(item => ({ name: item.id, type: 'registry:ui', title: item.title, description: item.description, dependencies: item.dependencies, files: item.files })),
+}, null, 2) + '\n')
+
+const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const assetVersions = Object.fromEntries(await Promise.all(['catalog.js', 'preview.js'].map(async name => [
+  name, createHash('sha256').update(await readFile(`assets/components/${name}`)).digest('hex').slice(0, 12),
+])))
+function renderCard(item, index, compact) {
+  return `
+      <article class="card" data-proto-card data-category="${escape(item.category)}" data-cat="essential" data-seq="${index + 1}">
+        <div class="card-stage"><div data-component-preview="${escape(item.id)}"${compact ? ' data-compact' : ''}></div></div>
+        <div class="card-meta"><div class="card-title">${escape(item.title)}</div><div class="card-subtitle">${escape(item.description)}</div></div>
+        <button type="button" class="card-copy" aria-label="Copy ${escape(item.title)} code" data-copy-key="${escape(item.id)}">
+          <svg class="icon-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </article>`
+}
+for (const page of ['index.html', 'detail.html']) {
+  let html = await readFile(page, 'utf8')
+  html = html.replace(/assets\/components\/(catalog\.js|preview\.js)(?:\?v=[a-z0-9]+)?/g, (_, name) => `assets/components/${name}?v=${assetVersions[name]}`)
+  const cards = /(<section class="cards"[^>]*>)[\s\S]*?(<\/section>)/
+  if (!cards.test(html)) throw new Error(`Missing cards container in ${page}`)
+  html = html.replace(cards, (_, open, close) => open + catalog.map((item, index) => renderCard(item, index, page === 'index.html')).join('\n') + '\n    ' + close)
+  if (page === 'detail.html') {
+    html = html.replace(/(<h1 class="detail-title" id="detail-title">)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escape(catalog[0].title) + close)
+    html = html.replace(/(<p class="detail-sub" id="detail-sub">)[\s\S]*?(<\/p>)/, (_, open, close) => open + escape(catalog[0].description) + close)
+    const docs = catalog.map(item => `<div class="skill-section"><h2 class="skill-section-title">${escape(item.title)}</h2><div class="skill-command"><div class="skill-code-row"><code data-registry-install="${escape(item.id)}">npx shadcn@latest add http://127.0.0.1:4173/r/${escape(item.id)}.json</code></div></div><p class="skill-section-note"><code>import { ${escape(item.exportName)} } from "@/components/ui/${escape(item.id)}"</code></p><p class="skill-section-note"><code>${escape(item.usage)}</code></p>${item.setup ? `<p class="skill-section-note">${escape(item.setup)}</p>` : ""}<p class="skill-section-note"><a href="?t=${escape(item.id)}">Preview and source code</a> · <a href="${escape(item.source)}" target="_blank" rel="noreferrer">Original reference</a></p></div>`).join('\n')
+    html = html.replace(/<!-- catalog-install:start -->[\s\S]*?<!-- catalog-install:end -->/, '<!-- catalog-install:start -->\n' + docs + '\n<!-- catalog-install:end -->')
+  }
+  await writeFile(page, html)
+}
+console.log(`Built ${catalog.length} component styles from components/catalog.json.`)

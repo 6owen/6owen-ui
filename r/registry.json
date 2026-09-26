@@ -1,0 +1,139 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "6owen-ui",
+  "homepage": "http://127.0.0.1:4173",
+  "items": [
+    {
+      "name": "cromma-button",
+      "type": "registry:ui",
+      "title": "Cromma Button",
+      "description": "Cromma variants · Base UI · Tailwind CSS",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cromma-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/cromma-button.tsx"
+        },
+        {
+          "path": "components/ui/cromma-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-button.css"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "texture-button",
+      "type": "registry:ui",
+      "title": "Texture Button",
+      "description": "Cult UI variants · Base UI · Tailwind CSS",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/texture-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/texture-button.tsx"
+        },
+        {
+          "path": "components/ui/texture-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/texture-button.css"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "zed-button",
+      "type": "registry:ui",
+      "title": "Zed Button",
+      "description": "Zed style · Cromma colors · Base UI · Tailwind CSS",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/zed-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/zed-button.tsx"
+        },
+        {
+          "path": "components/ui/zed-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/zed-button.css"
+        },
+        {
+          "path": "components/ui/zed-button-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/zed-button-font.css"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "cromma-composer",
+      "type": "registry:ui",
+      "title": "Cromma Composer",
+      "description": "Cromma capsule composer · assistant-ui",
+      "dependencies": [
+        "@assistant-ui/react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/cromma-composer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/cromma-composer.tsx"
+        },
+        {
+          "path": "components/ui/cromma-composer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-composer.css"
+        },
+        {
+          "path": "components/ui/cromma-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/cromma-button.tsx"
+        },
+        {
+          "path": "components/ui/cromma-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-button.css"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    }
+  ]
+}

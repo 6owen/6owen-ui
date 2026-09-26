@@ -1,0 +1,14 @@
+/* Cult UI Texture Button theme, scoped independently from other button styles. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+.texture-button {
+  --texture-muted-foreground: hsl(0 0% 45.1%);
+}
+
+.dark .texture-button, [data-theme="dark"] .texture-button {
+  --texture-muted-foreground: hsl(0 0% 63.9%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texture-button, .texture-button > span { transition: none; }
+}

@@ -1,6 +1,8 @@
 @import "./capsule-button.css";
 
-.grid-hero-header { --grid-mat-background: #3a5f4a; --grid-mat-line: #568368; --grid-gutter: 32px; position: relative; z-index: 3; flex: none; color: #f6fff4; background: var(--grid-mat-background); font-family: "Paper Craft Sans", sans-serif; container: grid-header / inline-size; }
+.grid-hero-header { --grid-mat-background: #3a5f4a; --grid-mat-line: #568368; --grid-gutter: 32px; position: relative; flex: none; color: #f6fff4; background: var(--grid-mat-background); font-family: "Paper Craft Sans", sans-serif; container: grid-header / inline-size; }
+/* Keep the source's normal frame stacking; raise the header only while its menu is open. */
+.grid-hero-header:has([data-popup-open]) { z-index: 3; }
 .grid-header-margin { height: 24px; padding-inline: var(--grid-gutter); }
 .grid-header-margin > div, .grid-header-inner { width: 100%; width: round(down, 100%, 20px); margin-inline: auto; border-inline: 1px solid var(--grid-mat-line); }
 .grid-header-margin > div { height: 100%; }

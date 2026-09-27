@@ -2,7 +2,7 @@ import { GridHero, GridHeroItem } from "../ui/grid-hero"
 
 const styles = `
 .grid-hero-demo { width:100%; min-width:0; overflow:hidden; }
-.grid-hero-demo .grid-hero-items { padding:48px 28px; gap:24px; }
+.grid-hero-demo .grid-hero-items { padding-block:48px; gap:24px; }
 .grid-hero-mock { height:100%; padding:24px; border:1px solid #ffffff80; border-radius:12px; background:#faf9f5; color:#333c36; box-shadow:0 4px 12px #173a2926; }
 .grid-hero-mock small { display:block; margin-bottom:28px; font:11px/1.4 "Paper Craft Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:#7c857e; }
 .grid-hero-mock h2 { font-size:21px; font-weight:500; line-height:1.3; margin:0 0 12px; }

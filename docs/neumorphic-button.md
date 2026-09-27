@@ -16,7 +16,7 @@ import { NeumorphicButton } from "@/components/ui/neumorphic-button"
 | `variant` | `primary`, `ink`, `info`, `warning`, `danger`, `secondary`, `ghost`, `outline`, `selected`, `icon`, `dashed` |
 | `size` | `sm` — 28px; `md` — 32px; `lg` — 40px; `icon-sm`, `icon`, `icon-lg` — square equivalents |
 
-Default: `primary` / `md`. The preview displays all variants together, with the same size selector and disabled control as Cromma Button. The bottom row compares all three sizes. Colors and standard sizes are additions to the original design; secondary retains its neutral gray/white surfaces. Ghost, outline, dashed and icon use lighter treatments.
+Default: `primary` / `md`. The preview displays all variants together, with the same size selector and disabled control as Soft Button. The bottom row compares all three sizes. Colors and standard sizes are additions to the original design; secondary retains its neutral gray/white surfaces. Ghost, outline, dashed and icon use lighter treatments.
 
 The Base UI primitive provides disabled state, keyboard behavior, ref forwarding and `render` composition. Icon-only controls need an accessible label. Scoped CSS supports light/dark themes and reduced-motion preferences. CVA and `neumorphicButtonVariants` are exported; the three inner surfaces must be present to preserve the full raised appearance.
 

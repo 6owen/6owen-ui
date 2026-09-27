@@ -15,6 +15,7 @@ Design, portfolio content and artwork: the original site author and respective r
 The career ticket’s Student icon is from Phosphor Icons; its MIT notice is retained in `PHOSPHOR.LICENSE.txt`.
 
 - `GridHero` / `GridHeroHeader`: original #3a5f4a background, #568368 grid at 20px, frame dots, 24px top gutter and 56px header. Source functions `En`, `On`, `ar`; adapted to an embedded, accessible desktop with composable children.
+- The Grid Hero background/frame DOM and `.cutting-mat` CSS are directly ported from `pages-DbOu2mCq.js` and `pages-vJ_xmgct.css`: zero-offset grid, right/bottom borders, cell-rounded dimensions, outward 48px corner rules, lower vertical rules and 8px dots. The content layer is separate from the background, matching the source structure. The source's effective background is solid green with CSS grid lines; its earlier noise declaration is overridden by its solid background declaration.
 - `CapsuleButton`: original `un` header capsule and `$` floating-control surfaces, inset shadows, 4px blur, 32px/40px heights. Base UI and CVA supply the reusable button API.
 
 The 6owen-ui Button extension adds Cromma-style semantic color/surface variants and sm/md/lg sizes (28/32/40px). Those are library additions, not upstream variants. `glass` preserves the original header surface; the Hero header selects it explicitly. The Hero preview now uses only three simple mock cards, without receipts or book artwork.

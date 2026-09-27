@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "../lib/utils"
 import "./cromma-card.css"
 
-/** The raised surface of Cromma Composer's target menu, without menu behavior. */
+/** The raised surface of Chat Composer's target menu, without menu behavior. */
 export const CrommaCard = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, ...props }, ref) => <div ref={ref} data-slot="cromma-card" className={cn("cromma-card w-full rounded-xl border p-1 text-sm", className)} {...props} />
 )

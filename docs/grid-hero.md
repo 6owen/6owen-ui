@@ -6,6 +6,8 @@ Adapted from the original reference portfolio. Preview `detail.html?t=grid-hero`
 
 The original green cutting mat uses a 20px grid, corner registration dots and a framed 56px header. Header controls retain their original translucent capsule surface. The desktop supports horizontal scrolling; the header arrows pan it, and Organize resets dragged items and scroll position.
 
+The background DOM and CSS are ported directly from the reference: `#3a5f4a` stock, `#568368` one-pixel lines, `background-position: 0 0`, dimensions rounded down to complete 20px cells, and right/bottom borders. Four 8px dots join the frame to outward 48px rules; the bottom rules also extend downward. The 24px top gutter and 56px header retain the original frame geometry. Content occupies a separate layer starting at 80px, so scrolling and dragging do not move or clip the background frame.
+
 ```tsx
 import { GridHero, GridHeroItem } from "@/components/ui/grid-hero"
 

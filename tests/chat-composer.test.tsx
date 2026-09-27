@@ -4,12 +4,12 @@ import { useMemo } from "react"
 import { render, screen, cleanup, fireEvent, waitFor, act, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { AssistantRuntimeProvider, useLocalRuntime, SimpleImageAttachmentAdapter, type ChatModelAdapter } from "@assistant-ui/react"
-import { CrommaComposer } from "../components/ui/cromma-composer"
+import { ChatComposer } from "../components/ui/chat-composer"
 
 function Harness({ adapter, onModeChange }: {adapter: ChatModelAdapter; onModeChange?: (mode: string) => void}) {
   const attachments = useMemo(() => new SimpleImageAttachmentAdapter(), [])
   const runtime = useLocalRuntime(adapter, { adapters: { attachments } })
-  return <AssistantRuntimeProvider runtime={runtime}><CrommaComposer onModeChange={onModeChange} /></AssistantRuntimeProvider>
+  return <AssistantRuntimeProvider runtime={runtime}><ChatComposer onModeChange={onModeChange} /></AssistantRuntimeProvider>
 }
 afterEach(cleanup)
 

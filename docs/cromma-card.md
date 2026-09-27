@@ -1,6 +1,6 @@
 # Cromma Card
 
-The third **Card** style, extracted from Cromma Composer's “为我制作” target menu. The surface retains the original off-white background, 12px radius, fine border, outer highlight and layered shadow. It also carries over the composer's dark-theme surface values.
+The third **Card** style, extracted from Chat Composer's “为我制作” target menu. The surface retains the original off-white background, 12px radius, fine border, outer highlight and layered shadow. It also carries over the composer's dark-theme surface values.
 
 Preview: `detail.html?t=cromma-card`. Installation entry: `r/cromma-card.json`.
 
@@ -36,4 +36,4 @@ All parts forward DOM props and refs. Use `render={<CrommaCard className="w-80" 
 
 The component imports its stylesheet and uses Tailwind CSS v4 utilities. Override `--cromma-card-*` tokens to customize the surface. Dark mode accepts `.dark` or `[data-theme="dark"]` ancestors. To retain inherited tokens in a portal, place the theme class on an ancestor of the portal content.
 
-Source: this project's `cromma-composer.css`, originally adapted from [Cromma](https://cromma.ai/). The composer keeps its existing menu implementation.
+Source: this project's `chat-composer.css`, originally adapted from [Cromma](https://cromma.ai/). The composer keeps its existing menu implementation.

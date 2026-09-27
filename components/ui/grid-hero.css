@@ -2,26 +2,33 @@
 
 .grid-hero { --grid-mat-background: #3a5f4a; --grid-mat-line: #568368; position: relative; display: flex; flex-direction: column; width: 100%; min-height: 320px; overflow: hidden; background: var(--grid-mat-background); color: #f6fff4; font-family: "Paper Craft Sans", sans-serif; container: grid-hero / inline-size; }
 .grid-hero *, .grid-hero *::before, .grid-hero *::after { box-sizing: border-box; }
-.grid-hero-mat-wrap { flex: 1; min-height: 0; padding: 0 32px 16px; }
-.grid-hero-mat { position: relative; width: 100%; width: round(down, 100%, 20px); height: 100%; height: round(down, 100%, 20px); margin-inline: auto; border: 1px solid var(--grid-mat-line); background-image: linear-gradient(to right, var(--grid-mat-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-mat-line) 1px, transparent 1px); background-size: 20px 20px; background-position: -1px -1px; }
-.grid-hero-desktop { position: absolute; inset: 0; overflow: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+/* Directly ported from the reference .cutting-mat and its surrounding frame.
+   The grid supplies the top/left lines; only the right/bottom edges have borders. */
+.grid-hero-mat-wrap { flex: 1; min-height: 0; padding: 0 32px 16px; pointer-events: none; }
+.grid-hero-mat { position: relative; width: 100%; width: round(down, 100%, 20px); height: 100%; height: round(down, 100%, 20px); margin-inline: auto; border-right: 1px solid var(--grid-mat-line); border-bottom: 1px solid var(--grid-mat-line); background-image: linear-gradient(to right, var(--grid-mat-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-mat-line) 1px, transparent 1px); background-position: 0 0; background-size: 20px 20px; }
+/* The source places its draggable content above the mat, outside the background frame. */
+.grid-hero-desktop { position: absolute; inset: 80px 0 0; overflow: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .grid-hero-desktop::-webkit-scrollbar { display: none; }
 .grid-hero-desktop:focus-visible { outline: 2px solid #f6fff4; outline-offset: -3px; }
-.grid-hero-items { display: flex; align-items: flex-start; gap: 24px; width: max-content; min-width: 100%; min-height: 100%; padding: 64px 28px 40px; }
+.grid-hero-items { display: flex; align-items: flex-start; gap: 24px; width: max-content; min-width: 100%; min-height: 100%; padding: 64px 60px 40px; }
 .grid-hero-item { position: relative; flex: none; cursor: grab; }
 .grid-hero-item:active { cursor: grabbing; }
 .grid-hero-item[data-draggable=false] { cursor: auto; }
 .grid-hero-item:focus-visible { outline: 2px dashed #f6fff4; outline-offset: 6px; }
 .grid-hero-item-content { position: absolute; top: 0; left: 0; transform-origin: top left; }
-.grid-hero-registration { position: absolute; width: 0; height: 0; pointer-events: none; }
-.grid-hero-registration::before { content: ""; position: absolute; width: 48px; height: 1px; background: var(--grid-mat-line); top: -1px; left: -24px; }
-.grid-hero-registration .grid-frame-dot { top: -4px; left: -4px; }
-.grid-hero-top-left { top: 0; left: 0; }
-.grid-hero-top-right { top: 0; right: 0; }
-.grid-hero-bottom-left { bottom: 0; left: 0; }
-.grid-hero-bottom-right { bottom: 0; right: 0; }
-.grid-hero-bottom-left::after, .grid-hero-bottom-right::after { content: ""; position: absolute; height: 48px; width: 1px; left: -1px; top: -24px; background: var(--grid-mat-line); }
-.grid-hero-registration .grid-frame-dot { z-index: 1; }
+.grid-frame-rule-horizontal { position: absolute; width: 48px; height: 1px; background: var(--grid-mat-line); }
+.grid-frame-top { top: 0; }
+.grid-frame-bottom { top: 100%; }
+.grid-frame-out-left { left: -48px; }
+.grid-frame-out-right { right: -48px; }
+.grid-frame-rule-vertical { position: absolute; top: 100%; width: 1px; height: 48px; background: var(--grid-mat-line); }
+.grid-frame-left { left: 0; }
+.grid-frame-right { right: 0; }
+.grid-frame-dot-top { top: -4px; }
+.grid-frame-dot-bottom { bottom: -4px; }
+.grid-frame-dot-left { left: -4px; }
+.grid-frame-dot-right { right: -4px; }
+.grid-frame-dot-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .grid-hero-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@container grid-hero (max-width: 1023px) { .grid-hero-mat-wrap { padding-inline: 16px; } }
-@container grid-hero (max-width: 639px) { .grid-hero-items { padding-top: 40px; padding-inline: 20px; gap: 20px; } }
+@container grid-hero (max-width: 1023px) { .grid-hero-mat-wrap { padding-inline: 16px; } .grid-hero-items { padding-inline: 44px; } }
+@container grid-hero (max-width: 639px) { .grid-hero-items { padding-top: 40px; padding-inline: 36px; gap: 20px; } }

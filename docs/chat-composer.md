@@ -1,16 +1,16 @@
-# Cromma Composer
+# Chat Composer
 
-An assistant-ui composer using the capsule surface from the Cromma homepage. The existing site framework is unchanged; this component is registered under **Chat Input → Cromma Composer**.
+An assistant-ui composer using the capsule surface from the Cromma homepage. The existing site framework is unchanged; this component is registered under **Chat Input → Chat Composer**.
 
 ## Install
 
 With the component library running locally:
 
 ```sh
-npx shadcn@latest add http://127.0.0.1:4173/r/cromma-composer.json
+npx shadcn@latest add http://127.0.0.1:4173/r/chat-composer.json
 ```
 
-The registry includes the composer, the Cromma Button it composes, their styles and utility function. A React application with Tailwind CSS v4 is required.
+The registry includes the composer, the Soft Button it composes, their styles and utility function. A React application with Tailwind CSS v4 is required.
 
 ## Runtime integration
 
@@ -28,7 +28,7 @@ import {
   useLocalRuntime,
   type ChatModelAdapter,
 } from "@assistant-ui/react"
-import { CrommaComposer } from "@/components/ui/cromma-composer"
+import { ChatComposer } from "@/components/ui/chat-composer"
 
 export function ChatInput({ adapter }: { adapter: ChatModelAdapter }) {
   const attachments = useMemo(() => new CompositeAttachmentAdapter([
@@ -38,7 +38,7 @@ export function ChatInput({ adapter }: { adapter: ChatModelAdapter }) {
   const runtime = useLocalRuntime(adapter, { adapters: { attachments } })
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <CrommaComposer />
+      <ChatComposer />
     </AssistantRuntimeProvider>
   )
 }

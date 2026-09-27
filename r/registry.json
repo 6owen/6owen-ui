@@ -139,10 +139,10 @@
       ]
     },
     {
-      "name": "cromma-button",
+      "name": "soft-button",
       "type": "registry:ui",
-      "title": "Cromma Button",
-      "description": "Cromma variants · Base UI · Tailwind CSS",
+      "title": "Soft Button",
+      "description": "Soft surfaces · Base UI · Tailwind CSS",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -151,14 +151,14 @@
       ],
       "files": [
         {
-          "path": "components/ui/cromma-button.tsx",
+          "path": "components/ui/soft-button.tsx",
           "type": "registry:ui",
-          "target": "~/components/ui/cromma-button.tsx"
+          "target": "~/components/ui/soft-button.tsx"
         },
         {
-          "path": "components/ui/cromma-button.css",
+          "path": "components/ui/soft-button.css",
           "type": "registry:file",
-          "target": "~/components/ui/cromma-button.css"
+          "target": "~/components/ui/soft-button.css"
         },
         {
           "path": "components/lib/utils.ts",
@@ -309,10 +309,10 @@
       ]
     },
     {
-      "name": "cromma-composer",
+      "name": "chat-composer",
       "type": "registry:ui",
-      "title": "Cromma Composer",
-      "description": "Cromma capsule composer · assistant-ui",
+      "title": "Chat Composer",
+      "description": "Capsule chat input · assistant-ui",
       "dependencies": [
         "@assistant-ui/react",
         "@base-ui/react",
@@ -322,24 +322,24 @@
       ],
       "files": [
         {
-          "path": "components/ui/cromma-composer.tsx",
+          "path": "components/ui/chat-composer.tsx",
           "type": "registry:ui",
-          "target": "~/components/ui/cromma-composer.tsx"
+          "target": "~/components/ui/chat-composer.tsx"
         },
         {
-          "path": "components/ui/cromma-composer.css",
+          "path": "components/ui/chat-composer.css",
           "type": "registry:file",
-          "target": "~/components/ui/cromma-composer.css"
+          "target": "~/components/ui/chat-composer.css"
         },
         {
-          "path": "components/ui/cromma-button.tsx",
+          "path": "components/ui/soft-button.tsx",
           "type": "registry:ui",
-          "target": "~/components/ui/cromma-button.tsx"
+          "target": "~/components/ui/soft-button.tsx"
         },
         {
-          "path": "components/ui/cromma-button.css",
+          "path": "components/ui/soft-button.css",
           "type": "registry:file",
-          "target": "~/components/ui/cromma-button.css"
+          "target": "~/components/ui/soft-button.css"
         },
         {
           "path": "components/lib/utils.ts",

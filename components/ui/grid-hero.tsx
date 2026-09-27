@@ -7,6 +7,20 @@ import { GridHeroHeader, type GridHeroHeaderProps } from "./grid-hero-header"
 import "./grid-hero.css"
 
 const DesktopReset = React.createContext(0)
+
+/** The reference site's frame: outward horizontal rules, downward bottom rules, and four dots. */
+function GridFrameCorner({ position }: { position: "top-left" | "top-right" | "bottom-left" | "bottom-right" }) {
+  const top = position.startsWith("top")
+  const left = position.endsWith("left")
+  return <>
+    <div className={cn("grid-frame-rule-horizontal", top ? "grid-frame-top" : "grid-frame-bottom", left ? "grid-frame-out-left" : "grid-frame-out-right")} />
+    {!top && <div className={cn("grid-frame-rule-vertical", left ? "grid-frame-left" : "grid-frame-right")} />}
+    <div className={cn("grid-frame-dot", top ? "grid-frame-dot-top" : "grid-frame-dot-bottom", left ? "grid-frame-dot-left" : "grid-frame-dot-right")}>
+      <div className="grid-frame-dot-center" />
+    </div>
+  </>
+}
+
 export interface GridHeroProps extends React.ComponentPropsWithoutRef<"section"> {
   header?: Omit<GridHeroHeaderProps, "onPanLeft" | "onPanRight" | "onOrganize">
   height?: number | string
@@ -32,14 +46,16 @@ export function GridHero({ header, height = 680, desktopLabel = "Portfolio deskt
   }
   return <section className={cn("grid-hero", className)} style={{ height, ...style }} {...props}>
     <GridHeroHeader {...header} onPanLeft={() => pan(-1)} onPanRight={() => pan(1)} onOrganize={organize} />
-    <div className="grid-hero-mat-wrap">
+    <div className="grid-hero-mat-wrap" aria-hidden="true">
       <div className="grid-hero-mat">
-        <div className="grid-hero-desktop" ref={desktop} role="region" aria-label={desktopLabel} tabIndex={0}>
-          <DesktopReset.Provider value={reset}><div className="grid-hero-items">{children}</div></DesktopReset.Provider>
+        <div>
+          {(["top-left", "top-right", "bottom-left", "bottom-right"] as const).map(position =>
+            <GridFrameCorner key={position} position={position} />)}
         </div>
-        {(["top-left", "top-right", "bottom-left", "bottom-right"] as const).map(corner =>
-          <span key={corner} className={`grid-hero-registration grid-hero-${corner}`} aria-hidden="true"><span className="grid-frame-dot" /></span>)}
       </div>
+    </div>
+    <div className="grid-hero-desktop" ref={desktop} role="region" aria-label={desktopLabel} tabIndex={0}>
+      <DesktopReset.Provider value={reset}><div className="grid-hero-items">{children}</div></DesktopReset.Provider>
     </div>
   </section>
 }

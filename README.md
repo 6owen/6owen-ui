@@ -8,7 +8,7 @@ npm run build
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/detail.html?t=cromma-button. The previous `?t=button` URL resolves to Cromma Button.
+Open http://127.0.0.1:4173/detail.html?t=soft-button. The previous `?t=button` URL resolves to Soft Button.
 
 ## Component catalog
 
@@ -20,13 +20,13 @@ Components
     Boai Hero
     Grid Hero
   Button
-    Cromma Button
+    Soft Button
     Capsule Button
     Texture Button
     Zed Button
     Neumorphic Button
   Chat Input
-    Cromma Composer
+    Chat Composer
   Shelf
     Bookshelf
     CD Shelf
@@ -63,17 +63,17 @@ Components
     Mouse Tail
 ```
 
-- `components/ui/cromma-button.tsx` — `CrommaButton`, `crommaButtonVariants`, 11 variants and 3 sizes.
-- `components/ui/cromma-button.css` — Cromma surface tokens and themes.
-- `components/preview/cromma-button-preview.tsx` — this style's variants, sizes and state controls.
+- `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
+- `components/ui/soft-button.css` — Soft Button surface tokens and themes.
+- `components/preview/soft-button-preview.tsx` — this style's variants, sizes and state controls.
 - `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
 - `build/components.mjs` — catalog-driven build.
-- `r/cromma-button.json` — independent shadcn installation entry.
+- `r/soft-button.json` — independent shadcn installation entry.
 
 ```tsx
-import { CrommaButton } from "@/components/ui/cromma-button"
+import { SoftButton } from "@/components/ui/soft-button"
 
-<CrommaButton variant="secondary" size="medium">Confirm</CrommaButton>
+<SoftButton variant="secondary" size="medium">Confirm</SoftButton>
 ```
 
 ## Texture Button
@@ -86,7 +86,7 @@ import { CrommaButton } from "@/components/ui/cromma-button"
 
 ## Chat input
 
-[Cromma Composer](docs/cromma-composer.md) follows assistant-ui composer primitives and uses Cromma’s capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=cromma-composer` for a local interactive demonstration; install via `r/cromma-composer.json`.
+[Chat Composer](docs/chat-composer.md) follows assistant-ui composer primitives and uses Cromma’s capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=chat-composer` for a local interactive demonstration; install via `r/chat-composer.json`.
 
 Run `npm run test:composer` to check the interaction behavior.
 
@@ -120,7 +120,7 @@ Texture controls and galleries live inside Customize Card. Their opacity control
 
 [Customize Card](docs/customize-card.md) is the second Card style, extracted from the Silk settings panel. It uses a compact 14px header and `rounded-xl` surfaces, with composable header/content/footer parts. Preview: `detail.html?t=customize-card`; installation entry: `r/customize-card.json`. Silk uses the same card component.
 
-[Cromma Card](docs/cromma-card.md) extracts the “为我制作” menu surface from Cromma Composer: 12px corners, a fine border, an off-white background and the original layered shadow. Header, content and footer are composable, with ordinary mock notes in the preview. Preview: `detail.html?t=cromma-card`; installation entry: `r/cromma-card.json`.
+[Cromma Card](docs/cromma-card.md) extracts the “为我制作” menu surface from Chat Composer: 12px corners, a fine border, an off-white background and the original layered shadow. Header, content and footer are composable, with ordinary mock notes in the preview. Preview: `detail.html?t=cromma-card`; installation entry: `r/cromma-card.json`.
 
 [Texture Card](docs/texture-card.md) preserves Cult UI’s five concentric border layers, neutral gradient and two-tone separators. Its preview uses ordinary mock notes without a form. Preview: `detail.html?t=texture-card`; installation entry: `r/texture-card.json`.
 
@@ -142,7 +142,7 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 
 1. Add its component and stylesheet, such as `components/ui/texture-button.tsx` and `texture-button.css`. Keep CSS selectors and custom tokens scoped to that style.
 2. Add a preview module exporting a default React component accepting `{ compact?: boolean }`. Each preview owns its variant and size options.
-3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Cromma entry as the schema example.
+3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Soft Button entry as the schema example.
 4. Run `npm run build` and `npm run check:components`.
 
 The new style receives its own `?t=<id>` route, code panels and `r/<id>.json` installation entry. No HTML or shared preview controller changes are needed. `aliases` preserves earlier route names when renaming styles.

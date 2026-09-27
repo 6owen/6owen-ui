@@ -14,8 +14,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 - **Select:** shared dropdown composition adapted from the [shadcn Base UI Select](https://ui.shadcn.com/docs/components/base/select), using the existing Base UI dependency and scoped styles for isolated previews.
 - **Zed Noise:** the exact [Zed noise image](https://zed.dev/_next/static/media/noise.39crxspbwi88m.webp) supplied by the user, downloaded unchanged and embedded for portable installation. Source URL and checksum are recorded in [the component documentation](zed-noise.md).
-- **Cromma Button and Composer:** visual reference from [Cromma](https://cromma.ai/). The button uses Base UI; the composer uses assistant-ui primitives.
-- **Cromma Card:** extracted from this project’s Cromma Composer target menu, retaining its original surface tokens and layered shadow. The preview’s mock notes and flower SVG are authored locally.
+- **Soft Button and Composer:** visual reference from [Cromma](https://cromma.ai/). The button uses Base UI; the composer uses assistant-ui primitives.
+- **Cromma Card:** extracted from this project’s Chat Composer target menu, retaining its original surface tokens and layered shadow. The preview’s mock notes and flower SVG are authored locally.
 - **Texture Card:** adapted from [Cult UI Texture Card](https://www.cult-ui.com/docs/components/texture-card), preserving the original demo’s five border layers, gradient and separator treatment. The upstream MIT notice remains in the source. The preview uses locally authored mock content without the original form.
 - **Texture Button:** adapted from [Cult UI](https://www.cult-ui.com/docs/components/texture-button). Its original MIT notice remains in the component source.
 - **Texture Overlay:** CSS gradient texture patterns adapted from [Cult UI Texture Overlay](https://www.cult-ui.com/docs/components/texture-overlay), with the upstream MIT notice preserved.

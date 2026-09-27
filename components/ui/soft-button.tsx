@@ -4,12 +4,12 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../lib/utils"
-import "./cromma-button.css"
+import "./soft-button.css"
 
 // Variants, dimensions and surface treatments extracted from cromma.ai.
 const emphasis = "group relative overflow-hidden bg-(--btn-emphasis-bg) ring ring-(--btn-emphasis-ring) shadow-xs border-0 enabled:hover:scale-[1.01] enabled:active:scale-[.98] ease-[cubic-bezier(.22,.8,.36,1)]"
-const crommaButtonVariants = cva(
-  "cromma-button isolate inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-2xl transition-[background-color,box-shadow,transform,color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:shrink-0",
+const softButtonVariants = cva(
+  "soft-button isolate inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-2xl transition-[background-color,box-shadow,transform,color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const crommaButtonVariants = cva(
         info: `${emphasis} text-info-foreground`,
         warning: `${emphasis} text-warning-foreground`,
         danger: `${emphasis} text-destructive-foreground`,
-        secondary: "cromma-tag border-0 relative overflow-hidden",
+        secondary: "soft-button-tag border-0 relative overflow-hidden",
         ghost: "bg-transparent shadow-none! border-0 text-foreground hover:bg-accent",
         outline: "bg-transparent text-foreground border border-border hover:border-primary hover:text-primary shadow-none!",
         selected: "bg-sidebar-accent text-foreground border-0 shadow-none!",
@@ -50,10 +50,10 @@ const tones = {
   danger: ["var(--destructive)", 30, 15],
 } as const
 
-type CrommaButtonProps = Omit<ButtonPrimitive.Props, "className"> &
-  VariantProps<typeof crommaButtonVariants> & { className?: string }
+type SoftButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+  VariantProps<typeof softButtonVariants> & { className?: string }
 
-function CrommaButton({ className, variant = "primary", size = "small", round = false, style, children, ...props }: CrommaButtonProps) {
+function SoftButton({ className, variant = "primary", size = "small", round = false, style, children, ...props }: SoftButtonProps) {
   const tone = variant && variant in tones ? tones[variant as keyof typeof tones] : undefined
   const surface = tone ? {
     "--btn-emphasis-ring": `color-mix(in oklch, ${tone[0]}, black 10%)`,
@@ -67,7 +67,7 @@ function CrommaButton({ className, variant = "primary", size = "small", round = 
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(crommaButtonVariants({ variant, size, round }), className)}
+      className={cn(softButtonVariants({ variant, size, round }), className)}
       style={{ ...surface, ...style }}
       {...props}
     >
@@ -77,4 +77,4 @@ function CrommaButton({ className, variant = "primary", size = "small", round = 
   )
 }
 
-export { CrommaButton, crommaButtonVariants, type CrommaButtonProps }
+export { SoftButton, softButtonVariants, type SoftButtonProps }

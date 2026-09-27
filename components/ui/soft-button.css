@@ -1,6 +1,6 @@
 /* Surface values extracted from https://cromma.ai/ on 2026-09-24. */
 
-.cromma-button {
+.soft-button {
   --background: oklch(95.51% 0 0);
   --foreground: oklch(32.11% 0 0);
   --primary: oklch(58% .2 262);
@@ -34,7 +34,7 @@
   --tag-drop: 0 2px 2px -1px #0000000a, 0 4px 4px -2px #00000005;
 }
 
-.dark .cromma-button, [data-theme="dark"] .cromma-button {
+.dark .soft-button, [data-theme="dark"] .soft-button {
   --background: oklch(21.78% 0 0);
   --foreground: oklch(88.53% 0 0);
   --primary: oklch(74% .16 262);
@@ -63,7 +63,7 @@
   --tag-drop: 0 2px 2px -1px #0000004d, 0 4px 4px -2px #0003;
 }
 
-.cromma-tag {
+.soft-button-tag {
   --tag-hover-layer:transparent;
   --tag-edge:0 0 0 .5px var(--tag-hairline);
   --tag-glow:0 0 0 0 transparent;
@@ -73,21 +73,21 @@
   box-shadow:inset var(--tag-edge), inset 0 .5px 0 0 var(--tag-edge-top), inset 0 -.5px 0 0 var(--tag-edge-bottom), inset 0 2px 0 -1px var(--tag-highlight-top), inset 0 -2px 0 -1px var(--tag-highlight-bottom), var(--tag-drop), var(--tag-glow);
 }
 
-.cromma-tag:hover {
+.soft-button-tag:hover {
   --tag-hover-layer:var(--tag-hover);
 }
 
-.cromma-tag[aria-pressed=true] {
+.soft-button-tag[aria-pressed=true] {
   color:var(--tag-on-fg);
   background-color:var(--tag-on-base);
   background-image:linear-gradient(var(--tag-hover-layer), var(--tag-hover-layer)), linear-gradient(to bottom, transparent, var(--tag-on-shade));
   box-shadow:inset 0 0 0 .5px var(--tag-on-hairline), inset 0 2px 0 -1px var(--tag-on-highlight-top), inset 0 -2px 0 -1px var(--tag-on-highlight-bottom), var(--tag-drop);
 }
 
-.cromma-button { font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif; corner-shape: squircle; }
-.cromma-button.rounded-full { corner-shape: round; }
-@supports not (corner-shape: squircle) { .cromma-button.rounded-2xl { border-radius: .5rem; } }
-@media (prefers-reduced-motion: reduce) { .cromma-button, .cromma-button * { transition: none !important; animation: none !important; } }
+.soft-button { font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif; corner-shape: squircle; }
+.soft-button.rounded-full { corner-shape: round; }
+@supports not (corner-shape: squircle) { .soft-button.rounded-2xl { border-radius: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .soft-button, .soft-button * { transition: none !important; animation: none !important; } }
 
 @theme inline {
   --color-primary: var(--primary);

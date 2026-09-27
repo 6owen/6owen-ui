@@ -151,19 +151,20 @@
     ]
   },
   {
-    "id": "cromma-button",
-    "title": "Cromma Button",
+    "id": "soft-button",
+    "title": "Soft Button",
     "category": "Button",
-    "description": "Cromma variants · Base UI · Tailwind CSS",
+    "description": "Soft surfaces · Base UI · Tailwind CSS",
     "source": "https://cromma.ai/",
     "aliases": [
-      "button"
+      "button",
+      "cromma-button"
     ],
-    "component": "components/ui/cromma-button.tsx",
-    "stylesheet": "components/ui/cromma-button.css",
-    "preview": "components/preview/cromma-button-preview.tsx",
-    "exportName": "CrommaButton",
-    "usage": "<CrommaButton variant=\"secondary\" size=\"medium\">Button</CrommaButton>",
+    "component": "components/ui/soft-button.tsx",
+    "stylesheet": "components/ui/soft-button.css",
+    "preview": "components/preview/soft-button-preview.tsx",
+    "exportName": "SoftButton",
+    "usage": "<SoftButton variant=\"secondary\" size=\"medium\">Button</SoftButton>",
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
@@ -172,14 +173,14 @@
     ],
     "files": [
       {
-        "path": "components/ui/cromma-button.tsx",
+        "path": "components/ui/soft-button.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-button.tsx"
+        "target": "~/components/ui/soft-button.tsx"
       },
       {
-        "path": "components/ui/cromma-button.css",
+        "path": "components/ui/soft-button.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-button.css"
+        "target": "~/components/ui/soft-button.css"
       },
       {
         "path": "components/lib/utils.ts",
@@ -360,17 +361,17 @@
     ]
   },
   {
-    "id": "cromma-composer",
-    "title": "Cromma Composer",
+    "id": "chat-composer",
+    "title": "Chat Composer",
     "category": "Chat Input",
-    "description": "Cromma capsule composer · assistant-ui",
+    "description": "Capsule chat input · assistant-ui",
     "source": "https://cromma.ai/",
-    "component": "components/ui/cromma-composer.tsx",
-    "stylesheet": "components/ui/cromma-composer.css",
-    "preview": "components/preview/cromma-composer-preview.tsx",
-    "exportName": "CrommaComposer",
-    "usage": "<AssistantRuntimeProvider runtime={runtime}><CrommaComposer /></AssistantRuntimeProvider>",
-    "setup": "Wrap CrommaComposer in AssistantRuntimeProvider from @assistant-ui/react and pass your existing runtime. Configure an attachment adapter to enable file upload. modes, mode and onModeChange connect the target selector to your application; the host decides how that value affects its model request. The preview uses a local demonstration adapter and does not call an AI service.",
+    "component": "components/ui/chat-composer.tsx",
+    "stylesheet": "components/ui/chat-composer.css",
+    "preview": "components/preview/chat-composer-preview.tsx",
+    "exportName": "ChatComposer",
+    "usage": "<AssistantRuntimeProvider runtime={runtime}><ChatComposer /></AssistantRuntimeProvider>",
+    "setup": "Wrap ChatComposer in AssistantRuntimeProvider from @assistant-ui/react and pass your existing runtime. Configure an attachment adapter to enable file upload. modes, mode and onModeChange connect the target selector to your application; the host decides how that value affects its model request. The preview uses a local demonstration adapter and does not call an AI service.",
     "stack": "assistant-ui primitives, Base UI controls and Tailwind CSS v4",
     "dependencies": [
       "@assistant-ui/react",
@@ -381,30 +382,33 @@
     ],
     "files": [
       {
-        "path": "components/ui/cromma-composer.tsx",
+        "path": "components/ui/chat-composer.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-composer.tsx"
+        "target": "~/components/ui/chat-composer.tsx"
       },
       {
-        "path": "components/ui/cromma-composer.css",
+        "path": "components/ui/chat-composer.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-composer.css"
+        "target": "~/components/ui/chat-composer.css"
       },
       {
-        "path": "components/ui/cromma-button.tsx",
+        "path": "components/ui/soft-button.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-button.tsx"
+        "target": "~/components/ui/soft-button.tsx"
       },
       {
-        "path": "components/ui/cromma-button.css",
+        "path": "components/ui/soft-button.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-button.css"
+        "target": "~/components/ui/soft-button.css"
       },
       {
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
       }
+    ],
+    "aliases": [
+      "cromma-composer"
     ]
   },
   {
@@ -1126,7 +1130,7 @@
     "preview": "components/preview/cromma-card-preview.tsx",
     "exportName": "CrommaCard",
     "usage": "<CrommaCard><p className=\"p-3\">Your content</p></CrommaCard>",
-    "setup": "The third Card style, extracted from Cromma Composer’s target menu. Keeps its 12px radius, 4px outer padding, fine border, off-white surface and original layered shadow. Compose CrommaCardHeader, CrommaCardTitle, CrommaCardDescription, CrommaCardContent and CrommaCardFooter. All parts forward refs and DOM props for Base UI Popup render composition. Includes light/dark tokens. Content is supplied by the host; the preview uses mock notes and a local flower SVG. No assistant-ui runtime is required. See docs/cromma-card.md.",
+    "setup": "The third Card style, extracted from Chat Composer’s target menu. Keeps its 12px radius, 4px outer padding, fine border, off-white surface and original layered shadow. Compose CrommaCardHeader, CrommaCardTitle, CrommaCardDescription, CrommaCardContent and CrommaCardFooter. All parts forward refs and DOM props for Base UI Popup render composition. Includes light/dark tokens. Content is supplied by the host; the preview uses mock notes and a local flower SVG. No assistant-ui runtime is required. See docs/cromma-card.md.",
     "stack": "React and Tailwind CSS; composable card surface",
     "dependencies": [
       "clsx",

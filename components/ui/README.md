@@ -2,6 +2,8 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `fluted-glass.tsx`, `fluted-glass.css`: Background → Glass. React port of anegelya's Vue FlutedGlass, with original fluted/cross/romb/circle masks and layered backdrop blur. Accepts `type`, `angle`, `children`, div props and ref. Foreground stays clear and interactive; provide a sized parent with artwork behind the glass. React-only dependency; upstream MIT notice in `fluted-glass.LICENSE.md`. See `../../docs/fluted-glass.md`.
+
 - `select.tsx`, `select.css`: shared shadcn Base UI Select parts used by all active preview dropdowns. `SelectContent` accepts a portal `container` for isolated previews; standalone consumers use the normal body portal. Uses the existing Base UI and class utilities.
 - `zed-noise.tsx`, `zed-noise.css`: Background → Noise. Original Zed WebP grain with `opacity` (0.03), `darkOpacity` (0.012), and `tileSize` (180px). CSS embeds the downloaded asset; use inside a positioned parent, with content above the decorative overlay. See `../../docs/zed-noise.md`.
 
@@ -22,7 +24,7 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 
 - `boai-hero-header.tsx`, `boai-hero-header.css`: matching BoAI header helper for the Hero example. Preserves the transparent navigation over the blue surface, with responsive links and shared preview locale. Included in the BoAI Hero registry item.
 
-- `neumorphic-button.tsx`, `neumorphic-button.css`: pinky-pig’s three-layer 200px button, wrapped in Base UI. `size="sm"` uses 104px; default keeps original geometry. Supports disabled, ref and render composition. MIT notice in `pinky-pig-button.LICENSE.txt`.
+- `neumorphic-button.tsx`, `neumorphic-button.css`: pinky-pig’s three-layer surface, wrapped in Base UI and CVA. Eleven Cromma-style semantic variants, `sm` / `md` / `lg` (28/32/40px) and icon sizes. Default is primary/md. The 200px source geometry is available as `variant="secondary" size="original"`. Supports disabled, ref and render composition. MIT notice in `pinky-pig-button.LICENSE.txt`.
 - `curly-cursor.tsx`, `curly-cursor.css`: Cursor category. Canvas spring trail from pinky-pig’s fork of Ksenia Kondrashova. `scope="viewport"` (default) or `container`; color, pointsNumber, widthFactor, spring, friction, intro and paused. Decorative, click-through, reduced-motion aware, pauses hidden/offscreen and cleans up listeners and animation frames. MIT notice included.
 - `fan-pattern.tsx`, `fan-pattern.css`: Background → Pattern. Exact 56×28 fan SVG and original purple/60% opacity. Configure tileSize, opacity and backgroundColor; children and div props supported.
 - `svg-paper.tsx`, `svg-paper.css`: Background → Paper. White SVG fractal texture (0.025 frequency, 5 octaves) with original lighting. `opacity` defaults to 1. Children and div props supported; unique SVG filter ids.
@@ -33,3 +35,14 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 - `mouse-tail-gsap.tsx`: Cursor. Original my-love GSAP trail with a 200px white ring, 50 round followers, 0.75 interpolation and 1% alpha per segment. Supports scope, color, size, opacity and paused. Uses a scoped GSAP context and pauses when idle.
 - `mouse-tail.tsx`: Cursor. React conversion of arvin’s `MouseTailBackground.vue`: 18px tapered perfect-freehand stroke, currentColor, 10% opacity, no ring. Space toggles visibility; form fields and controls retain their normal keyboard behavior. Supports scope, color, size, opacity, toggleOnSpace and paused. Keeps the original immediate redraw and 32ms / 10% point decay; the loop stops at the final point. Source project MIT notice in `mouse-tail.LICENSE.txt`.
 - `mouse-tail-events.ts`, `mouse-tail.css`: helpers bundled with both mouse-tail registry entries. Viewport/container coordinates, isolated pointer listeners, reduced-motion/visibility/offscreen handling and cleanup. Neither effect hides the native cursor or intercepts clicks. See `../../docs/mouse-tails.md`.
+
+## Paper Craft components
+
+- `profile-receipt.tsx/css` → Receipt: composable perforated profile receipt; image, bio, metadata, links and email props.
+- `career-receipt.tsx/css` → Receipt: punched yellow timeline ticket; typed work/study/hatch rows and decimal-year positioning.
+- `paper-book.tsx/css` → Book: single-book preview, three optional original cover variants, paper textures and interactive 3D spreads. Desktop geometry stays fixed during open/close; closing follows actual page animation completion, and onOpenChange(false) fires after the cover shuts. Exports `PaperBook` and `PaperBookContents`. Uses Base UI and Motion.
+- `paper-craft/` holds original embedded artwork, shared fonts, checksums and source notices. See `docs/paper-craft.md` for API, page numbering and provenance.
+
+- `grid-hero.tsx/css`, `grid-hero-header.tsx/css` → Hero: framed 20px cutting mat, responsive header, local Base UI language menu, pan and Organize. `GridHero` takes header options, height, children and onOrganize; `GridHeroItem` adds optional dragging and keyboard movement. Includes Motion and the independent button component. See `../../docs/grid-hero.md`.
+- `capsule-button.tsx/css` → Button: Base UI + CVA, Cromma-style semantic colors/surfaces plus original `glass`; sizes `sm` / `md` / `lg` and icon sizes. Default is primary/md; default/dark variant aliases retain the original surfaces. Exports `CapsuleButton` and `capsuleButtonVariants` for semantic link styling. 28px/32px/40px heights with the original capsule outline, blur and inset shadows.
+- `../preview/paper-craft-demo-data.ts`: fictional receipt content, reserved example.com contacts, generated rabbit illustration and abstract company marks; used by Receipt previews. The Hero preview contains only three simple mock cards.

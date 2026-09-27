@@ -74,6 +74,71 @@
       ]
     },
     {
+      "name": "grid-hero",
+      "type": "registry:ui",
+      "title": "Grid Hero",
+      "description": "Framed cutting mat · Glass navigation",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "motion@^13.4.4"
+      ],
+      "files": [
+        {
+          "path": "components/ui/grid-hero.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/grid-hero.tsx"
+        },
+        {
+          "path": "components/ui/grid-hero.css",
+          "type": "registry:file",
+          "target": "~/components/ui/grid-hero.css"
+        },
+        {
+          "path": "components/ui/grid-hero-header.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/grid-hero-header.tsx"
+        },
+        {
+          "path": "components/ui/grid-hero-header.css",
+          "type": "registry:file",
+          "target": "~/components/ui/grid-hero-header.css"
+        },
+        {
+          "path": "components/ui/capsule-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/capsule-button.tsx"
+        },
+        {
+          "path": "components/ui/capsule-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/capsule-button.css"
+        },
+        {
+          "path": "components/ui/paper-craft/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/fonts.css"
+        },
+        {
+          "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/paper-craft/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/SOURCES.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "cromma-button",
       "type": "registry:ui",
       "title": "Cromma Button",
@@ -94,6 +159,50 @@
           "path": "components/ui/cromma-button.css",
           "type": "registry:file",
           "target": "~/components/ui/cromma-button.css"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "capsule-button",
+      "type": "registry:ui",
+      "title": "Capsule Button",
+      "description": "Glass capsule · Color variants · Base UI",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/capsule-button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/capsule-button.tsx"
+        },
+        {
+          "path": "components/ui/capsule-button.css",
+          "type": "registry:file",
+          "target": "~/components/ui/capsule-button.css"
+        },
+        {
+          "path": "components/ui/paper-craft/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/fonts.css"
+        },
+        {
+          "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/paper-craft/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/SOURCES.md"
         },
         {
           "path": "components/lib/utils.ts",
@@ -169,7 +278,7 @@
       "name": "neumorphic-button",
       "type": "registry:ui",
       "title": "Neumorphic Button",
-      "description": "Original three-layer gradient · Base UI",
+      "description": "Three-layer surface · Color variants · Base UI",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -359,6 +468,145 @@
           "path": "components/lib/utils.ts",
           "type": "registry:lib",
           "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "profile-receipt",
+      "type": "registry:ui",
+      "title": "Profile Receipt",
+      "description": "Perforated profile receipt",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/profile-receipt.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/profile-receipt.tsx"
+        },
+        {
+          "path": "components/ui/profile-receipt.css",
+          "type": "registry:file",
+          "target": "~/components/ui/profile-receipt.css"
+        },
+        {
+          "path": "components/ui/paper-craft/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/fonts.css"
+        },
+        {
+          "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/paper-craft/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/SOURCES.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "career-receipt",
+      "type": "registry:ui",
+      "title": "Career Receipt",
+      "description": "Punched career timeline",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/career-receipt.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/career-receipt.tsx"
+        },
+        {
+          "path": "components/ui/career-receipt.css",
+          "type": "registry:file",
+          "target": "~/components/ui/career-receipt.css"
+        },
+        {
+          "path": "components/ui/paper-craft/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/fonts.css"
+        },
+        {
+          "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/paper-craft/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/SOURCES.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        },
+        {
+          "path": "components/ui/paper-craft/PHOSPHOR.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/PHOSPHOR.LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "paper-book",
+      "type": "registry:ui",
+      "title": "Paper Book",
+      "description": "Single book · Smooth 3D page turns",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/ui/paper-book.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/paper-book.tsx"
+        },
+        {
+          "path": "components/ui/paper-book.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-book.css"
+        },
+        {
+          "path": "components/ui/paper-craft/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/fonts.css"
+        },
+        {
+          "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/paper-craft/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/SOURCES.md"
+        },
+        {
+          "path": "components/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "~/components/lib/utils.ts"
+        },
+        {
+          "path": "components/ui/paper-craft/book-assets.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-craft/book-assets.ts"
         }
       ]
     },
@@ -571,6 +819,30 @@
           "path": "components/ui/black-paper.css",
           "type": "registry:file",
           "target": "~/components/ui/black-paper.css"
+        }
+      ]
+    },
+    {
+      "name": "fluted-glass",
+      "type": "registry:ui",
+      "title": "Fluted Glass",
+      "description": "Frosted glass · Fluted, cross, diamond and rings",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/fluted-glass.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/fluted-glass.tsx"
+        },
+        {
+          "path": "components/ui/fluted-glass.css",
+          "type": "registry:file",
+          "target": "~/components/ui/fluted-glass.css"
+        },
+        {
+          "path": "components/ui/fluted-glass.LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/fluted-glass.LICENSE.md"
         }
       ]
     },

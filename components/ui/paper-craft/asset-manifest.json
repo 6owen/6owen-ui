@@ -1,0 +1,62 @@
+[
+  {
+    "bytes": 186672,
+    "sha256": "7dc3e3c21ca4be10b8bdf0c79974124616298390755c87ecd02389a6f4130b82",
+    "sourcePath": "/home/book/paper.png"
+  },
+  {
+    "bytes": 259531,
+    "sha256": "39c626068541dba5bb2b2d25494f53bbc0a666753547871b8b459647905b9556",
+    "sourcePath": "/home/book/highlighted-projects.png"
+  },
+  {
+    "bytes": 255348,
+    "sha256": "15f7628f5158a11b4f7cc6961cb936c89dbe151aee0777bb925ec4060833d001",
+    "sourcePath": "/home/book/highlighted-projects-inside.png"
+  },
+  {
+    "bytes": 272988,
+    "sha256": "f6da809aa925f4e98464d04916469c01f6637e0cd35bcf5a6c4f122207b7ea4c",
+    "sourcePath": "/home/book/side-projects.png"
+  },
+  {
+    "bytes": 972522,
+    "sha256": "a95bd40069954b5c753b974726c4419ea1cc622a9a740cf39e1cd4ee91619f30",
+    "sourcePath": "/home/book/side-projects-inside.png"
+  },
+  {
+    "bytes": 130798,
+    "sha256": "05a2d838c737a25ed5ef4585efd5013d3180d1f912e8b319b5b0fc8b105b6163",
+    "sourcePath": "/home/book/speech-writing.png"
+  },
+  {
+    "bytes": 249489,
+    "sha256": "513a7503d52602d846592e8a7895c0640d79ab6b6345e393eb2a9ccd356d4553",
+    "sourcePath": "/home/book/speech-writing-inside.png"
+  },
+  {
+    "bytes": 238984,
+    "sha256": "dd1563c3bb43e0a5163db0d0dfe3ef4b9cd698ed4166d23ba3031e6eff00e9f5",
+    "sourcePath": "/DM_Sans/DMSans-VariableFont_opsz,wght.ttf"
+  },
+  {
+    "bytes": 264848,
+    "sha256": "9aa64379d603ca27dab59c3e57813682793035f56ce4682fb9d81328477fd144",
+    "sourcePath": "/Fira_Code/FiraCode-VariableFont_wght.ttf"
+  },
+  {
+    "bytes": 538846,
+    "sha256": "9ad84cd498fa1541824f1c9e55398eec5f8ddad016237aeaeaed7dcf150c7660",
+    "sourcePath": "/home/book/highlighted-projects/gru/hero.png"
+  },
+  {
+    "bytes": 515112,
+    "sha256": "2d9fe4cd690fa3717ca8fcd00aa6d8b65a2fe517a4eb1f59a2bf63f87dc825f9",
+    "sourcePath": "/home/book/side-projects/heron-handoff-hero.png"
+  },
+  {
+    "bytes": 347914,
+    "sha256": "965ac37e80dadba2f9ddcb16915dbb33963dea3ec59a612f141be0900d598390",
+    "sourcePath": "/home/book/speech-and-writing/design-engineering.png"
+  }
+]

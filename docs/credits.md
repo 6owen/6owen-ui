@@ -8,6 +8,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Fluted Glass:** converted from [anegelya's FlutedGlass.vue](https://github.com/anegelya/fluted-glass/blob/a4133410d42d3193c9aa4266bd0c61908835f624/src/components/FlutedGlass.vue). The React port keeps all four original mask types, layered backdrop blur, colors and 6px texture period. The upstream MIT license is bundled in `components/ui/fluted-glass.LICENSE.md`. Preview artwork is authored locally.
+
 - **Noise and Boai Hero:** ported from the user's BoAI landing-page source. Noise and the Hero's supporting ColorBends shader originate from [React Bits Noise](https://reactbits.dev/animations/noise) and [ColorBends](https://reactbits.dev/backgrounds/color-bends). Their [official license at commit ecdd797](https://raw.githubusercontent.com/DavidHDev/react-bits/ecdd797468fc87f7b463157627d1174b0c36fdf5/LICENSE.md) was independently verified and is included in `components/ui/react-bits.LICENSE.md`; it includes a restriction on redistributing components themselves. The Hero preserves the local project's original logo, copy and layout, including the header adapted from its layout/header.tsx. Bundled Instrument Serif and Inter font notices are in `components/ui/boai-hero-fonts.LICENSE.md`.
 
 - **Select:** shared dropdown composition adapted from the [shadcn Base UI Select](https://ui.shadcn.com/docs/components/base/select), using the existing Base UI dependency and scoped styles for isolated previews.
@@ -39,3 +41,7 @@ Source links, dependencies and installation files are listed per component in `c
 - **Arc Noise:** the original [noise-light.png](https://arc.net/noise-light.png) is bundled unchanged. Dimensions, checksum and embedding details are recorded in [Arc Noise](arc-noise.md).
 - **Mouse Tail GSAP:** ported from the user’s `my-love/src/components/ui/MouseTailGSAP.tsx`, preserving the white ring and original GSAP follower chain.
 - **Mouse Tail:** converted from the user’s `arvin/src/components/normal/MouseTailBackground.vue` to React. Retains perfect-freehand, the 18px tapered stroke, currentColor at 10% opacity and Space visibility toggle. The source project’s MIT notice is preserved in `components/ui/mouse-tail.LICENSE.txt`.
+
+## Paper receipts and books
+
+**Profile Receipt, Career Receipt and Paper Book** are extracted from the original reference portfolio, including its original CSS measurements, perforations, paper texture and three cover/inside-cover image pairs. Book page geometry comes from the public React bundle, with opening and closing motion refined for this library. Original book artwork bytes are embedded unchanged. Receipt previews use fictional data and locally drawn illustrations; the book preview displays one cover and a short set of demonstration pages. Source bundles and license scope are recorded in `components/ui/paper-craft/SOURCES.md`; upstream-relative asset paths and hashes are in `asset-manifest.json`. DM Sans and Fira Code retain their SIL OFL notices.

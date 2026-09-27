@@ -18,8 +18,10 @@ Open http://127.0.0.1:4173/detail.html?t=cromma-button. The previous `?t=button`
 Components
   Hero
     Boai Hero
+    Grid Hero
   Button
     Cromma Button
+    Capsule Button
     Texture Button
     Zed Button
     Neumorphic Button
@@ -28,6 +30,11 @@ Components
   Shelf
     Bookshelf
     CD Shelf
+  Receipt
+    Profile Receipt
+    Career Receipt
+  Book
+    Paper Book
   Background
     Animated
       Silk
@@ -43,6 +50,8 @@ Components
       SVG Paper
       Laper Paper
       Black Paper
+    Glass
+      Fluted Glass
   Card
     Border Card
     Customize Card
@@ -89,9 +98,11 @@ Open `detail.html?t=bookshelf` or `detail.html?t=vinyl-shelf`; install independe
 
 ## Backgrounds
 
-Backgrounds are grouped by rendering type. **Animated** contains motion backgrounds, **Pattern** contains CSS / SVG patterns, **Noise** contains Canvas grain and image-based textures, and **Paper** contains paper surfaces. Choose Background on the homepage to filter these types; the documentation sidebar uses the same groups. The optional `subcategory` field in the catalog controls this grouping.
+Backgrounds are grouped by rendering type. **Animated** contains motion backgrounds, **Pattern** contains CSS / SVG patterns, **Noise** contains Canvas grain and image-based textures, **Paper** contains paper surfaces, and **Glass** contains frosted glass surfaces. Choose Background on the homepage to filter these types; the documentation sidebar uses the same groups. The optional `subcategory` field in the catalog controls this grouping.
 
 Run `npm run test:backgrounds` to check layering, custom class names, opacity, DOM props and accessibility.
+
+[Fluted Glass](docs/fluted-glass.md) converts [anegelya's Vue component](https://github.com/anegelya/fluted-glass/blob/main/src/components/FlutedGlass.vue) to React, preserving its fluted, cross, diamond and ring masks, layered backdrop blur and clear foreground content. Choose a finish and angle in Customize Card. Preview: `detail.html?t=fluted-glass`; installation entry: `r/fluted-glass.json`. Scoped CSS and the original MIT license are bundled; Vue is not required.
 
 [Texture Overlay](docs/texture-overlay.md) adapts [Cult UI Texture Overlay](https://www.cult-ui.com/docs/components/texture-overlay): dots, grids, diagonal lines, halftone and other CSS gradient textures. Its decorative layer supports adjustable opacity without blocking content interactions. Preview: `detail.html?t=texture-overlay`; installation entry: `r/texture-overlay.json`.
 
@@ -156,3 +167,11 @@ The documentation framework is adapted from [Transitions.dev](https://github.com
 [Arc Noise](docs/arc-noise.md) uses the unchanged 220×220 PNG from Arc, embedded for portable installation with adjustable opacity. Preview: `detail.html?t=arc-noise`; install: `r/arc-noise.json`.
 
 [Mouse Tail GSAP and Mouse Tail](docs/mouse-tails.md) contain the white GSAP ring/trail from my-love and the fine 18px freehand trail converted from arvin’s Vue `MouseTailBackground.vue`. Mouse Tail inherits the text color, uses 10% opacity, and toggles visibility with Space. Each supports viewport or container scope, pause, reduced motion and complete cleanup. Previews: `detail.html?t=mouse-tail-gsap` and `detail.html?t=mouse-tail`. Run `npm run test:cursor` for pointer, isolation and lifecycle checks.
+
+## Paper receipts and book
+
+[Profile Receipt, Career Receipt and Paper Book](docs/paper-craft.md) extract the two original paper tickets and three book covers from the reference portfolio. Receipt and Book are separate categories. The book supports opening, page turns, contents navigation and keyboard controls; the preview displays one book, with three cover variants available through its API.
+
+## Grid Hero and Capsule Button
+
+[Grid Hero and Capsule Button](docs/grid-hero.md) retain the original green cutting mat, framed navigation and translucent capsule surfaces. The Hero accepts your own cards; its preview shows three simple mock cards, which return home with Organize. Capsule Button and Neumorphic Button show Cromma-style color/surface variants together, with sm/md/lg sizes and disabled controls. Receipt examples use fictional text, contacts and locally drawn SVG illustrations.

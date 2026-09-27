@@ -1,0 +1,24 @@
+@import "./paper-craft/fonts.css";
+
+.career-receipt { width: 300px; max-width: 100%; color: #171717; font-family: "Paper Craft Sans", sans-serif; filter: drop-shadow(4px 4px 8px #00000026); }
+.career-receipt *, .career-receipt *::before, .career-receipt *::after { box-sizing: border-box; }
+.career-receipt header { position: relative; min-height: 82px; padding: 16px 16px 16px 48px; border-bottom: 1px solid #000; background: #f7f39d; clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%); mask-image: radial-gradient(circle at 26px 28px, transparent 10px, black 11px); }
+.career-receipt h2 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; }
+.career-receipt header p { max-width: 210px; margin: 0; color: #525252; font-size: 12px; line-height: 14px; }
+.career-receipt-timeline { display: grid; grid-template-columns: 47px 1fr; background: #f7f39d; }
+.career-receipt aside { position: relative; border-right: 1px solid #000b; }
+.career-receipt aside > span { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding-left: 8px; transform: translateY(-50%); font-size: 12px; line-height: 14px; color: #737347; }
+.career-receipt aside i { width: 6px; height: 1px; background: #000; }
+.career-receipt-rows { position: relative; overflow: hidden; }
+.career-receipt-row { position: absolute; inset-inline: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; overflow: hidden; border-bottom: 1px solid #000; padding: 8px 12px; }
+.career-receipt-row img { position: absolute; right: 8px; top: 8px; height: 48px; width: auto; max-width: calc(100% - 16px); opacity: .1; pointer-events: none; }
+.career-receipt h3 { position: relative; margin: 0; font-size: 14px; line-height: 16px; font-weight: 600; }
+.career-receipt-row p { position: relative; display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 12px; line-height: 14px; color: #737347; }
+.career-receipt-row a { color: inherit; font-weight: 500; text-decoration: none; }
+.career-receipt-row a:hover { text-decoration: underline; }
+.career-receipt-row a:focus-visible { outline: 2px solid #3a5f4a; outline-offset: 2px; }
+.career-receipt-slash { color: #888; }
+.career-receipt-hatch { background: repeating-linear-gradient(-45deg, #00000024 0 1px, transparent 1px 4px); }
+.career-receipt-study { justify-content: center; padding-inline: 16px; border: 0; }
+.career-receipt-study h3 { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; }
+.career-receipt-study svg { flex-shrink: 0; }

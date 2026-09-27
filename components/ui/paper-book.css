@@ -1,0 +1,39 @@
+@import "./paper-craft/fonts.css";
+
+.paper-book { width: 100%; max-width: 960px; color: #171717; font-family: "Paper Craft Sans", sans-serif; }
+.paper-book *, .paper-book *::before, .paper-book *::after { box-sizing: border-box; }
+.paper-book-viewport { position: relative; width: 100%; perspective: 2000px; }
+.paper-book-volume { position: absolute; top: 50%; left: 50%; margin: -320px 0 0 -240px; width: 480px; height: 640px; perspective: 2000px; filter: drop-shadow(1px 1px 3px #0004); }
+.paper-book-sheet, .paper-book-cover { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: left; transform-style: preserve-3d; cursor: pointer; }
+.paper-book-back-cover { position: absolute; inset: 0; z-index: 1; }
+.paper-book-face { position: absolute; inset: 0; padding: 12px 12px 12px 0; overflow: hidden; border-radius: 12px 20px 20px 12px; background-size: cover; backface-visibility: hidden; transform: rotateY(0deg); }
+.paper-book-face-back { padding: 12px 0 12px 12px; border-radius: 20px 12px 12px 20px; transform: rotateY(180deg); }
+.paper-book-paper { position: relative; width: 100%; height: 100%; overflow: hidden; border: .5px solid #0003; border-radius: 4px 8px 8px 4px; background-color: #faf9f6; background-size: cover; }
+.paper-book-face-back .paper-book-paper { border-radius: 8px 4px 4px 8px; }
+.paper-book-paper::after { content: ""; position: absolute; inset-block: 0; left: 0; width: 8px; pointer-events: none; background: linear-gradient(to right, #fff, transparent); }
+.paper-book-face-back .paper-book-paper::after { left: auto; right: 0; width: 24px; background: linear-gradient(to left, #00000018, transparent); }
+.paper-book-page-content { height: 100%; overflow: auto; padding: 38px 32px; scrollbar-width: thin; cursor: auto; }
+.paper-book-page-number { position: absolute; bottom: 8px; right: 8px; font-size: 12px; line-height: 12px; color: #737373; }
+.paper-book-face-back .paper-book-page-number { right: auto; left: 8px; }
+.paper-book-cover-button { position: absolute; inset: 0; display: block; padding: 0; border: 0; background: transparent; border-radius: 12px 20px 20px 12px; backface-visibility: hidden; transform: translateZ(.1px); cursor: pointer; }
+.paper-book-turn-shade { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, #0009, #0002 65%, #fff2); }
+.paper-book-cover-button img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; pointer-events: none; }
+.paper-book :is(button,a):focus-visible { outline: 3px solid #ddad67; outline-offset: 4px; }
+.paper-book[data-open=false] .paper-book-controls { visibility: hidden; pointer-events: none; }
+.paper-book-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; font-size: 12px; }
+.paper-book-controls button { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 8px 12px; border: 0; border-radius: 999px; color: #fff; background: #0009; font: 500 12px/1 "Paper Craft Sans", sans-serif; box-shadow: inset 0 1px 2px #ffffff52; cursor: pointer; }
+.paper-book-controls button:disabled { opacity: .45; cursor: default; }
+.paper-book-controls > span { color: inherit; font-variant-numeric: tabular-nums; }
+.paper-book-contents h2 { margin: 0 0 32px; font-size: 20px; font-weight: 500; }
+.paper-book-contents button { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 10px 0; border: 0; background: transparent; color: inherit; font: 16px/1.5 "Paper Craft Sans", sans-serif; text-align: left; cursor: pointer; }
+.paper-book-contents button:hover { color: #8060b2; }
+.paper-book-contents i { flex: 1; border-bottom: 1px dotted #aaa; }
+.paper-book[data-mobile-reader=true] { display: flex; flex-direction: column; }
+.paper-book-mobile-pages { display: flex; flex-direction: column; gap: 10px; padding: 8px; border-radius: 12px; background-size: cover; }
+.paper-book-mobile-page { position: relative; min-height: 360px; padding: 28px 20px 36px; border: .5px solid #0003; border-radius: 6px; background-size: cover; background-color: #faf9f6; scroll-margin-top: 130px; }
+.paper-book-mobile-page img { max-width: 100%; height: auto; }
+.paper-book-mobile-page h2 { font-size: 22px; }
+.paper-book-mobile-page p, .paper-book-mobile-page button { font-size: 14px; }
+.paper-book[data-mobile-reader=true] .paper-book[data-open=false] .paper-book-controls { visibility: hidden; pointer-events: none; }
+.paper-book-controls { order: -1; margin: 0 0 18px; position: sticky; top: 70px; z-index: 250; }
+@media (prefers-reduced-motion: reduce) { .paper-book * { scroll-behavior: auto; } }

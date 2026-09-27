@@ -14,7 +14,8 @@
     "test:shelves": "node build/test-shelves.mjs",
     "test:backgrounds": "node build/test-backgrounds.mjs",
     "test:noise": "node build/test-noise.mjs",
-    "test:cursor": "node build/test-cursor.mjs"
+    "test:cursor": "node build/test-cursor.mjs",
+    "test:paper-craft": "node build/test-paper-craft.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",
@@ -23,6 +24,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
+    "motion": "^13.4.4",
     "perfect-freehand": "^1.2.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

@@ -1,41 +1,66 @@
-/* Original three surfaces and shadow from pinky-pig / ZEqQLpd. */
+/* Original three nested surfaces, adapted to practical button sizes and semantic colors. */
 .neumorphic-button {
-  --neumorphic-size: 200px;
-  width: var(--neumorphic-size);
-  height: var(--neumorphic-size);
-  padding: 0;
-  border: 0;
-  border-radius: calc(var(--neumorphic-size) * .15);
-  background: linear-gradient(to bottom, #ececec, #fff);
-  box-shadow: inset 0 0 0 #d5d4d4;
-  color: #171717;
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
+  --neumorphic-tone: oklch(58% .2 262);
+  --neumorphic-foreground: #fff;
+  --neumorphic-neutral: #343438;
+  --neumorphic-line: #d4d4d8;
+  --neumorphic-shell-top: color-mix(in oklch, var(--neumorphic-tone), white 85%);
+  --neumorphic-shell-bottom: color-mix(in oklch, var(--neumorphic-tone), white 95%);
+  --neumorphic-edge-top: color-mix(in oklch, var(--neumorphic-tone), white 30%);
+  --neumorphic-edge-bottom: color-mix(in oklch, var(--neumorphic-tone), black 8%);
+  --neumorphic-face-top: color-mix(in oklch, var(--neumorphic-tone), white 16%);
+  --neumorphic-face-bottom: var(--neumorphic-tone);
+  --neumorphic-shadow: color-mix(in srgb, var(--neumorphic-tone) 35%, transparent);
+  --neumorphic-inset: 3px;
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  min-width: var(--neumorphic-height); height: var(--neumorphic-height); padding: var(--neumorphic-inset);
+  border: 0; border-radius: var(--neumorphic-radius); background: linear-gradient(to bottom, var(--neumorphic-shell-top), var(--neumorphic-shell-bottom));
+  color: var(--neumorphic-foreground); font-family: inherit; font-size: var(--neumorphic-font); font-weight: 600;
+  line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.neumorphic-button-sm { --neumorphic-size: 104px; }
+.neumorphic-button *, .neumorphic-button *::before, .neumorphic-button *::after { box-sizing: border-box; }
 .neumorphic-button-border {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 86%;
-  width: 87.5%;
-  border-radius: calc(var(--neumorphic-size) * .125);
-  background: linear-gradient(to top, #ececec, #fefefe);
-  box-shadow: 0 0 2px 1px #959595, 0 6px 12px 0 #959595;
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 2px;
+  border-radius: calc(var(--neumorphic-radius) - var(--neumorphic-inset));
+  background: linear-gradient(to top, var(--neumorphic-edge-bottom), var(--neumorphic-edge-top));
+  box-shadow: 0 0 1px .5px var(--neumorphic-shadow), 0 2px 4px var(--neumorphic-shadow);
+  transition: transform 150ms, box-shadow 150ms;
 }
 .neumorphic-button-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 90.285714%;
-  height: 91.860465%;
-  border-radius: calc(var(--neumorphic-size) * .1);
-  background: linear-gradient(to bottom, #efefef, #fff);
-  font-size: calc(var(--neumorphic-size) * .14);
-  font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 100%; padding-inline: var(--neumorphic-padding);
+  border-radius: max(2px, calc(var(--neumorphic-radius) - var(--neumorphic-inset) - 2px));
+  background: linear-gradient(to bottom, var(--neumorphic-face-top), var(--neumorphic-face-bottom));
 }
-.neumorphic-button:active:not(:disabled) .neumorphic-button-border {
-  transform: translateY(2px);
-  box-shadow: 0 0 2px 1px #959595, 0 3px 6px 0 #959595;
+.neumorphic-button-primary { --neumorphic-tone: oklch(58% .2 262); }
+.neumorphic-button-ink { --neumorphic-tone: #333; }
+.neumorphic-button-info { --neumorphic-tone: oklch(62.3% .188 260); }
+.neumorphic-button-warning { --neumorphic-tone: oklch(76.9% .17 70); }
+.neumorphic-button-danger { --neumorphic-tone: oklch(55.94% .19 25.8625); }
+.neumorphic-button-secondary {
+  --neumorphic-foreground: var(--neumorphic-neutral); --neumorphic-shell-top: #ececec; --neumorphic-shell-bottom: #fff;
+  --neumorphic-edge-bottom: #ececec; --neumorphic-edge-top: #fefefe; --neumorphic-face-top: #efefef; --neumorphic-face-bottom: #fff; --neumorphic-shadow: #95959580;
 }
+.neumorphic-button-selected { --neumorphic-tone: #d7d7db; --neumorphic-foreground: #343438; }
+.neumorphic-button-plain { --neumorphic-inset: 0px; color: var(--neumorphic-neutral); background: transparent; }
+.neumorphic-button-plain .neumorphic-button-border, .neumorphic-button-plain .neumorphic-button-content { background: transparent; box-shadow: none; border-radius: inherit; }
+.neumorphic-button-plain .neumorphic-button-border { padding: 0; }
+.neumorphic-button-outline { border: 1px solid var(--neumorphic-line); }
+.neumorphic-button-dashed { border: 1px dashed var(--neumorphic-line); }
+.neumorphic-button-sm { --neumorphic-height: 28px; --neumorphic-radius: 9px; --neumorphic-padding: 8px; --neumorphic-font: 12px; --neumorphic-icon: 14px; }
+.neumorphic-button-md { --neumorphic-height: 32px; --neumorphic-radius: 10px; --neumorphic-padding: 11px; --neumorphic-font: 13px; --neumorphic-icon: 16px; }
+.neumorphic-button-lg { --neumorphic-height: 40px; --neumorphic-radius: 12px; --neumorphic-padding: 15px; --neumorphic-font: 14px; --neumorphic-icon: 18px; }
+.neumorphic-button-square, .neumorphic-button-icon-only { width: var(--neumorphic-height); --neumorphic-padding: 0; }
+.neumorphic-button svg { width: var(--neumorphic-icon); height: var(--neumorphic-icon); flex-shrink: 0; }
+.neumorphic-button:not(.neumorphic-button-plain):hover:not(:disabled):not([data-disabled]) .neumorphic-button-border { box-shadow: 0 0 1px .5px var(--neumorphic-shadow), 0 3px 6px var(--neumorphic-shadow); }
+.neumorphic-button:not(.neumorphic-button-plain):active:not(:disabled):not([data-disabled]) .neumorphic-button-border { transform: translateY(1px); box-shadow: 0 0 1px .5px var(--neumorphic-shadow), 0 1px 2px var(--neumorphic-shadow); }
+.neumorphic-button-plain:hover:not(:disabled):not([data-disabled]) { background: color-mix(in srgb, var(--neumorphic-neutral) 6%, transparent); }
+.neumorphic-button-plain:is(:hover,:active) .neumorphic-button-border { box-shadow: none; }
+.neumorphic-button:focus-visible { outline: 2px solid color-mix(in srgb, var(--neumorphic-tone), white 20%); outline-offset: 3px; }
+.neumorphic-button:disabled, .neumorphic-button[data-disabled] { opacity: .45; cursor: not-allowed; }
+/* Optional original CodePen geometry. Regular previews use sm / md / lg. */
+.neumorphic-button-original { --neumorphic-height: 200px; --neumorphic-radius: 30px; --neumorphic-padding: 0; --neumorphic-font: 28px; --neumorphic-icon: 32px; width: 200px; padding: 14px 12.5px; font-weight: 700; }
+.neumorphic-button-original .neumorphic-button-border { border-radius: 25px; padding: 7px 8.5px; box-shadow: 0 0 2px 1px #959595, 0 6px 12px #959595; }
+.neumorphic-button-original .neumorphic-button-content { border-radius: 20px; }
+.dark .neumorphic-button, [data-theme="dark"] .neumorphic-button { --neumorphic-neutral: #ededf0; --neumorphic-line: #62626a; --neumorphic-shell-top: color-mix(in oklch, var(--neumorphic-tone), black 45%); --neumorphic-shell-bottom: color-mix(in oklch, var(--neumorphic-tone), black 25%); }
+.dark .neumorphic-button-secondary, [data-theme="dark"] .neumorphic-button-secondary { --neumorphic-shell-top: #252529; --neumorphic-shell-bottom: #414148; --neumorphic-edge-bottom: #29292e; --neumorphic-edge-top: #62626a; --neumorphic-face-top: #45454d; --neumorphic-face-bottom: #34343b; --neumorphic-shadow: #0008; }
+@media (prefers-reduced-motion: reduce) { .neumorphic-button-border { transition: none; } }

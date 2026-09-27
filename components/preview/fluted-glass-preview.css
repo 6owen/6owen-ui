@@ -1,0 +1,35 @@
+.fluted-glass-demo {
+  --glass-study-background: #f0efea;
+  --glass-study-border: #e0e1d9;
+  --glass-study-shadow: #b1b9a6;
+  --glass-study-ink: #354655;
+  padding: 20px;
+}
+.dark .fluted-glass-demo, [data-theme="dark"] .fluted-glass-demo {
+  --glass-study-background: #242b2a;
+  --glass-study-border: #3b4440;
+  --glass-study-shadow: #101b1a;
+  --glass-study-ink: #f5f5eb;
+}
+.fluted-glass-preview-stage { position: relative; overflow: hidden; width: 100%; aspect-ratio: 720 / 440; border: 1px solid var(--glass-study-border); border-radius: 16px; background: var(--glass-study-background); }
+.fluted-glass-preview-art { display: block; width: 100%; height: 100%; }
+.fluted-glass-preview-panel { position: absolute; top: 12%; left: 29%; width: 42%; height: 76%; }
+.fluted-glass-preview-label { color: var(--glass-study-ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3.3vw, 31px); font-weight: 400; letter-spacing: -.045em; text-shadow: 0 1px 12px #ffffff30; }
+.fluted-glass-preview-customize { margin-top: 20px; }
+.fluted-glass-preview-angle[data-disabled] { opacity: .55; }
+.fluted-glass-preview-angle input:disabled { cursor: not-allowed; }
+.fluted-glass-preview-note { margin: 10px 2px 0; color: var(--customize-card-muted); font-size: 10px; line-height: 1.6; }
+.fluted-glass-preview-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 2px 0; color: var(--customize-card-muted); font-size: 11px; }
+.fluted-glass-preview-toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.fluted-glass-preview-toggle input { width: 13px; height: 13px; margin: 0; accent-color: var(--customize-card-text); appearance: auto; cursor: pointer; }
+.fluted-glass-preview-footer button { padding: 2px 0; border: 0; border-bottom: 1px solid var(--customize-card-border); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.fluted-glass-preview-footer button:focus-visible, .fluted-glass-preview-toggle input:focus-visible { outline: 2px solid var(--customize-card-text); outline-offset: 3px; }
+.fluted-glass-demo.compact { padding: 0; }
+.fluted-glass-demo.compact .fluted-glass-preview-stage { height: 260px; aspect-ratio: auto; border: 0; border-radius: 0; }
+.fluted-glass-demo.compact .fluted-glass-preview-panel { top: 13%; left: 27%; width: 46%; height: 74%; }
+.fluted-glass-demo.compact .fluted-glass-preview-label { font-size: 24px; }
+@media (max-width: 540px) {
+  .fluted-glass-demo { padding: 12px; }
+  .fluted-glass-demo:not(.compact) .fluted-glass-preview-stage { aspect-ratio: 5 / 4; }
+  .fluted-glass-demo:not(.compact) .fluted-glass-preview-panel { left: 24%; width: 52%; }
+}

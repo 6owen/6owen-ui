@@ -78,6 +78,79 @@
     ]
   },
   {
+    "id": "grid-hero",
+    "title": "Grid Hero",
+    "category": "Hero",
+    "description": "Framed cutting mat · Glass navigation",
+    "source": "components/ui/paper-craft/SOURCES.md",
+    "component": "components/ui/grid-hero.tsx",
+    "stylesheet": "components/ui/grid-hero.css",
+    "preview": "components/preview/grid-hero-preview.tsx",
+    "exportName": "GridHero",
+    "usage": "<GridHero header={{ brandName: \"Your studio\" }}><GridHeroItem label=\"Card\" width={280} height={400}>Your card</GridHeroItem></GridHero>",
+    "setup": "Original green 20px grid, registration marks, 56px framed header and translucent capsule buttons. Header links, language, height and desktop content are configurable. GridHeroItem supports mouse/pen dragging, arrow-key movement and Organize reset; touch scrolls the desktop. The preview uses three simple mock cards: overview, quick note and next steps. See docs/grid-hero.md.",
+    "stack": "React, Base UI, Motion and scoped CSS",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge",
+      "motion@^13.4.4"
+    ],
+    "files": [
+      {
+        "path": "components/ui/grid-hero.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/grid-hero.tsx"
+      },
+      {
+        "path": "components/ui/grid-hero.css",
+        "type": "registry:file",
+        "target": "~/components/ui/grid-hero.css"
+      },
+      {
+        "path": "components/ui/grid-hero-header.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/grid-hero-header.tsx"
+      },
+      {
+        "path": "components/ui/grid-hero-header.css",
+        "type": "registry:file",
+        "target": "~/components/ui/grid-hero-header.css"
+      },
+      {
+        "path": "components/ui/capsule-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/capsule-button.tsx"
+      },
+      {
+        "path": "components/ui/capsule-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/capsule-button.css"
+      },
+      {
+        "path": "components/ui/paper-craft/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/fonts.css"
+      },
+      {
+        "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/paper-craft/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/SOURCES.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
     "id": "cromma-button",
     "title": "Cromma Button",
     "category": "Button",
@@ -107,6 +180,58 @@
         "path": "components/ui/cromma-button.css",
         "type": "registry:file",
         "target": "~/components/ui/cromma-button.css"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "capsule-button",
+    "title": "Capsule Button",
+    "category": "Button",
+    "description": "Glass capsule · Color variants · Base UI",
+    "source": "components/ui/paper-craft/SOURCES.md",
+    "component": "components/ui/capsule-button.tsx",
+    "stylesheet": "components/ui/capsule-button.css",
+    "preview": "components/preview/capsule-button-preview.tsx",
+    "exportName": "CapsuleButton",
+    "usage": "<CapsuleButton variant=\"primary\" size=\"md\">Button</CapsuleButton>",
+    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost, outline, selected, icon, dashed, glass. Sizes: sm (28px), md (32px), lg (40px), plus icon-sm/icon/icon-lg. All variants appear together with size and disabled controls, matching the Cromma preview. Preserves the original capsule, blur and inset shadows; semantic colors are library extensions. The Hero uses glass explicitly. Legacy default/dark variants and default size remain aliases. See docs/grid-hero.md.",
+    "stack": "React, Base UI, CVA and Tailwind CSS",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/capsule-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/capsule-button.tsx"
+      },
+      {
+        "path": "components/ui/capsule-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/capsule-button.css"
+      },
+      {
+        "path": "components/ui/paper-craft/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/fonts.css"
+      },
+      {
+        "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/paper-craft/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/SOURCES.md"
       },
       {
         "path": "components/lib/utils.ts",
@@ -196,14 +321,14 @@
     "id": "neumorphic-button",
     "title": "Neumorphic Button",
     "category": "Button",
-    "description": "Original three-layer gradient · Base UI",
+    "description": "Three-layer surface · Color variants · Base UI",
     "source": "https://codepen.io/pinky-pig/pen/ZEqQLpd",
     "component": "components/ui/neumorphic-button.tsx",
     "stylesheet": "components/ui/neumorphic-button.css",
     "preview": "components/preview/neumorphic-button-preview.tsx",
     "exportName": "NeumorphicButton",
-    "usage": "<NeumorphicButton>Button</NeumorphicButton>",
-    "setup": "Original 200px surface with a smaller 104px size. Base UI keyboard, disabled and render props; a pressed state is added. See docs/neumorphic-button.md.",
+    "usage": "<NeumorphicButton variant=\"primary\" size=\"md\">Button</NeumorphicButton>",
+    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost, outline, selected, icon, dashed. Sizes: sm (28px), md (32px), lg (40px), plus icon-sm/icon/icon-lg. All variants appear together with size and disabled controls. Retains the original three nested surfaces and pressed treatment at practical button sizes. For the original 200px CodePen square, use variant=\"secondary\" size=\"original\". See docs/neumorphic-button.md.",
     "stack": "React, Base UI and Tailwind CSS",
     "dependencies": [
       "@base-ui/react",
@@ -418,6 +543,169 @@
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "profile-receipt",
+    "title": "Profile Receipt",
+    "category": "Receipt",
+    "description": "Perforated profile receipt",
+    "source": "components/ui/paper-craft/SOURCES.md",
+    "component": "components/ui/profile-receipt.tsx",
+    "stylesheet": "components/ui/profile-receipt.css",
+    "preview": "components/preview/profile-receipt-preview.tsx",
+    "exportName": "ProfileReceipt",
+    "usage": "<ProfileReceipt heading=\"About me\" date=\"09.27.2026\" bio=\"Hello, I am Owen.\" items={[{ label: \"Role\", value: \"Designer\" }]} />",
+    "setup": "Original 280px receipt: perforated edges, dithered portrait, dotted metadata rows and copy-email action. Pass image, bio, items, links and email; children can add any content. Public profile artwork and original sample data live only in the preview. See docs/paper-craft.md.",
+    "stack": "React and scoped CSS",
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/profile-receipt.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/profile-receipt.tsx"
+      },
+      {
+        "path": "components/ui/profile-receipt.css",
+        "type": "registry:file",
+        "target": "~/components/ui/profile-receipt.css"
+      },
+      {
+        "path": "components/ui/paper-craft/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/fonts.css"
+      },
+      {
+        "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/paper-craft/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/SOURCES.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "career-receipt",
+    "title": "Career Receipt",
+    "category": "Receipt",
+    "description": "Punched career timeline",
+    "source": "components/ui/paper-craft/SOURCES.md",
+    "component": "components/ui/career-receipt.tsx",
+    "stylesheet": "components/ui/career-receipt.css",
+    "preview": "components/preview/career-receipt-preview.tsx",
+    "exportName": "CareerReceipt",
+    "usage": "<CareerReceipt summary=\"A timeline of my work\" rows={[{ type: \"work\", start: 2023, end: 2026, title: \"Designer\", company: \"Studio\" }]} />",
+    "setup": "Original yellow career ticket with punched hole, clipped corner, striped gaps and proportional timeline. Supply rows with decimal start/end years and type work, study or hatch. Supports company links, logo, title, description, locale and pixelsPerYear (54). See docs/paper-craft.md.",
+    "stack": "React and scoped CSS",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/career-receipt.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/career-receipt.tsx"
+      },
+      {
+        "path": "components/ui/career-receipt.css",
+        "type": "registry:file",
+        "target": "~/components/ui/career-receipt.css"
+      },
+      {
+        "path": "components/ui/paper-craft/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/fonts.css"
+      },
+      {
+        "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/paper-craft/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/SOURCES.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/paper-craft/PHOSPHOR.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/PHOSPHOR.LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "paper-book",
+    "title": "Paper Book",
+    "category": "Book",
+    "description": "Single book · Smooth 3D page turns",
+    "source": "components/ui/paper-craft/SOURCES.md",
+    "component": "components/ui/paper-book.tsx",
+    "stylesheet": "components/ui/paper-book.css",
+    "preview": "components/preview/paper-book-preview.tsx",
+    "exportName": "PaperBook",
+    "usage": "<PaperBook variant=\"highlighted\" pages={[<h2 key=\"1\">Chapter one</h2>, <p key=\"2\">Your content</p>]} />",
+    "setup": "Single-book preview with the highlighted cover. Optional cover variants remain highlighted, side and writing. Includes original inner covers and paper texture. Stable spread scale and height across open/closed states; cover and centering move together, and closing follows sheet animation completion without a fixed delay. Click cover to open, page faces or arrows to turn, Contents to rewind and Escape to close. Accepts pages, custom artwork, frontCoverContent, backCoverContent, defaultOpen and onOpenChange (false fires after the cover has closed). Reduced motion supported. See docs/paper-craft.md.",
+    "stack": "React, Base UI, Motion and scoped CSS",
+    "dependencies": [
+      "@base-ui/react",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/paper-book.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/paper-book.tsx"
+      },
+      {
+        "path": "components/ui/paper-book.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-book.css"
+      },
+      {
+        "path": "components/ui/paper-craft/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/fonts.css"
+      },
+      {
+        "path": "components/ui/paper-craft/FONTS.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/FONTS.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/paper-craft/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/SOURCES.md"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:lib",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/paper-craft/book-assets.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-craft/book-assets.ts"
       }
     ]
   },
@@ -722,6 +1010,39 @@
       }
     ],
     "subcategory": "Paper"
+  },
+  {
+    "id": "fluted-glass",
+    "title": "Fluted Glass",
+    "category": "Background",
+    "subcategory": "Glass",
+    "description": "Frosted glass · Fluted, cross, diamond and rings",
+    "source": "https://github.com/anegelya/fluted-glass/blob/a4133410d42d3193c9aa4266bd0c61908835f624/src/components/FlutedGlass.vue",
+    "component": "components/ui/fluted-glass.tsx",
+    "stylesheet": "components/ui/fluted-glass.css",
+    "preview": "components/preview/fluted-glass-preview.tsx",
+    "exportName": "FlutedGlass",
+    "usage": "<div style={{ height: 320, padding: 24, background: \"linear-gradient(135deg, #f5b39e, #747cdb)\" }}>\n  <FlutedGlass type=\"fluted\">Your content</FlutedGlass>\n</div>",
+    "setup": "Converted from anegelya’s Vue FlutedGlass to React. Preserves the layered backdrop blur, original 6px masks and four types: fluted, cross, romb (diamond), circle (rings). angle defaults to 45 for romb and 90 otherwise; rings do not use angle. Give the host a height and place artwork behind the glass. Supports children, div props and ref. No Vue or Tailwind dependency; scoped CSS and the original MIT license are included. See docs/fluted-glass.md.",
+    "stack": "React and CSS backdrop filters / gradient masks",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/fluted-glass.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/fluted-glass.tsx"
+      },
+      {
+        "path": "components/ui/fluted-glass.css",
+        "type": "registry:file",
+        "target": "~/components/ui/fluted-glass.css"
+      },
+      {
+        "path": "components/ui/fluted-glass.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/fluted-glass.LICENSE.md"
+      }
+    ]
   },
   {
     "id": "border-card",

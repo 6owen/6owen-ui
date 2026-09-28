@@ -10,6 +10,39 @@ npm run dev
 
 Open http://127.0.0.1:4173/detail.html?t=soft-button. The previous `?t=button` URL resolves to Soft Button.
 
+## Deployment
+
+The active component library is a static site: it needs no application server, database or runtime secrets. Use Node.js 24 (specified in `.node-version`).
+
+```sh
+npm ci
+npm run build:site
+```
+
+This rebuilds the components and creates `dist/` with the homepage, component details, assets, registry entries and documentation. It excludes development files and the inherited upstream demo/account/payment pages. `npm run build` and `npm run dev` retain their existing local workflow.
+
+### Netlify
+
+Import this Git repository into Netlify. The root `netlify.toml` sets the build command to `npm run build:site` and publish directory to `dist`. No environment variables are required.
+
+With Netlify CLI installed and authenticated, `netlify deploy` builds and creates a preview deployment; use `netlify deploy --prod` to publish to production. The CLI will ask you to select or create a site if this directory is not linked yet. If the CLI is not installed globally, use `npx --yes netlify-cli deploy` instead.
+
+### Cloudflare Workers Static Assets
+
+With Wrangler 4 installed and authenticated, run:
+
+```sh
+wrangler deploy
+```
+
+The root `wrangler.jsonc` runs `npm run build:site` before deploying `dist/` as the `6owen-ui` Worker. Change `name` first if that name already belongs to a different project in your account. Use `wrangler login` if authentication is needed, `wrangler deploy --dry-run` to validate without publishing, or `wrangler dev` to preview locally.
+
+For a Cloudflare Workers Git integration, use `npx wrangler deploy` as the deploy command; Wrangler runs the build specified in its configuration. You can leave the separate dashboard build command empty to avoid building twice. Cloudflare Pages can also publish the same `dist/`: set its build command to `npm run build:site` and output directory to `dist` (the included Wrangler configuration targets Workers).
+
+After deploying, check `/`, `/detail.html?t=soft-button` and `/r/soft-button.json`. Component installation commands automatically use the current site's origin. Missing files return 404; the site does not need an SPA fallback.
+
+Configuration references: [Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/) and [Cloudflare Static Assets](https://developers.cloudflare.com/workers/static-assets/get-started/).
+
 ## Component catalog
 
 `components/catalog.json` is the source of truth for categories, names, source references, preview modules, component files and registry dependencies. The build generates the homepage cards, grouped documentation navigation data, installation instructions, source panels and one registry item per style.

@@ -23,6 +23,8 @@ This rebuilds the components and creates `dist/` with the homepage, component de
 
 ### Netlify
 
+The live site is [6owen-ui.netlify.app](https://6owen-ui.netlify.app/). It is connected to the `main` branch of `6owen/6owen-ui`; pushing to that branch automatically builds and publishes the site. A local commit alone does not trigger deployment.
+
 Import this Git repository into Netlify. The root `netlify.toml` sets the build command to `npm run build:site` and publish directory to `dist`. No environment variables are required.
 
 With Netlify CLI installed and authenticated, `netlify deploy` builds and creates a preview deployment; use `netlify deploy --prod` to publish to production. The CLI will ask you to select or create a site if this directory is not linked yet. If the CLI is not installed globally, use `npx --yes netlify-cli deploy` instead.

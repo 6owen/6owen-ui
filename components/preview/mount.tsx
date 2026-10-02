@@ -22,7 +22,7 @@ export function mountPreviews(entries: Record<string, PreviewEntry>) {
     }
     const shadow = host.attachShadow({ mode: "open" })
     const stopControlClick = (event: Event) => {
-      if (event.composedPath().some(node => node instanceof Element && node.matches('button, input, select, label, a, .postly-shelf, [role="option"], [role="listbox"]'))) event.stopPropagation()
+      if (event.composedPath().some(node => node instanceof Element && node.matches('button, input, textarea, select, label, a, .postly-shelf, [role="option"], [role="listbox"]'))) event.stopPropagation()
     }
     shadow.addEventListener("click", stopControlClick)
     const style = document.createElement("style")

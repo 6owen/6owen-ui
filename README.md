@@ -1,6 +1,6 @@
 # 6owen-ui
 
-A personal collection of React components, organized as **category → visual style → variants**. Preview each style, copy the source, or install it through the shadcn registry.
+A personal collection of React components and application templates, organized as **category → visual style → variants**. Preview each style, copy the source, or install it through the shadcn registry.
 
 ```sh
 npm install
@@ -96,6 +96,8 @@ Components
     Curly Cursor
     Mouse Tail GSAP
     Mouse Tail
+  Template
+    BoAI Agent Template
 ```
 
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
@@ -145,7 +147,7 @@ Run `npm run test:backgrounds` to check layering, custom class names, opacity, D
 
 [Zed Noise](docs/zed-noise.md) uses the exact noise WebP supplied from Zed's website, downloaded to `assets/textures/zed-noise.webp` and embedded in the installable stylesheet. Defaults are 180px repeating tiles, 3% light-mode opacity and 1.2% dark-mode opacity. Preview: `detail.html?t=zed-noise`; installation entry: `r/zed-noise.json`.
 
-Texture controls and galleries live inside Customize Card. Their opacity controls share one implementation. All active preview dropdowns use the shared shadcn Base UI Select; its menus keep their theme and styling outside clipped preview cards.
+Texture controls and galleries live inside Customize Card. Their opacity controls share one implementation. Component customization dropdowns use the shared shadcn Base UI Select; its menus keep their theme and styling outside clipped preview cards. The standalone BoAI Agent Template exports a native Select with the matching outlined control surface.
 
 [Silk](docs/silk.md) retains the two-color shader from the local work-agent component. It fills a parent with an explicit height and supports shadow/highlight colors, speed, scale, noise, rotation and pause. Preview: `detail.html?t=silk`; installation entry: `r/silk.json`. The preview includes the original component defaults and the Work Agent light configuration. React Three Fiber and Three.js are installed as dependencies. See the bundled upstream license for the Commons Clause restriction on component redistribution.
 
@@ -181,6 +183,12 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 4. Run `npm run build` and `npm run check:components`.
 
 The new style receives its own `?t=<id>` route, code panels and `r/<id>.json` installation entry. No HTML or shared preview controller changes are needed. `aliases` preserves earlier route names when renaming styles.
+
+## Application templates
+
+[BoAI Agent Template](docs/boai-agent-template.md) is the first **Template** entry. It extracts the shared visual system and desktop layout from BoAI Agent: light/dark tokens, Soft buttons, fields, cards, tabs and dividers, a navigation rail, inset workspace, sidebar and optional detail panel. The local example demonstrates conversations, schedules, a document library and shared interface settings. Layout and control parts can also be composed with your own content.
+
+Preview: `detail.html?t=boai-agent-template`; installation entry: `r/boai-agent-template.json`. The template is a `registry:block`, with React, its own scoped stylesheet and the original offline Geist font with its OFL notice. `registryType` is optional in the catalog; ordinary components keep `registry:ui`. Run `npm run test:template` for workspace interactions and composition checks.
 
 The two build aliases `build:button` and `build:components` run the catalog build. `build:transitions` retains the upstream skill extractor separately.
 

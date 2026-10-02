@@ -1294,5 +1294,48 @@
         "target": "~/components/ui/mouse-tail.LICENSE.txt"
       }
     ]
+  },
+  {
+    "id": "boai-agent-template",
+    "title": "BoAI Agent Template",
+    "category": "Template",
+    "registryType": "registry:block",
+    "description": "Soft application shell · Unified components · Light & dark",
+    "source": "docs/boai-agent-template.md",
+    "component": "components/ui/boai-agent-template.tsx",
+    "stylesheet": "components/ui/boai-agent-template.css",
+    "preview": "components/preview/boai-agent-template-preview.tsx",
+    "exportName": "BoaiAgentTemplate",
+    "usage": "<BoaiAgentTemplate />",
+    "setup": "Extracted from your BoAI Agent desktop app: shared light/dark tokens, Soft controls and surfaces, navigation rail, inset workspace frame, sidebar, toolbar and optional detail panel. Includes a local interactive example and composable layout/control parts for your own application. React and scoped CSS; see docs/boai-agent-template.md for customization and the source map.",
+    "stack": "React and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/boai-agent-template.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/boai-agent-template.tsx"
+      },
+      {
+        "path": "components/ui/boai-agent-template.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+      },
+      {
+        "path": "docs/boai-agent-template.md",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template.md"
+      }
+    ]
   }
 ]

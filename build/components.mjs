@@ -7,6 +7,7 @@ const catalog = JSON.parse(await readFile('components/catalog.json', 'utf8'))
 const identifiers = new Set()
 for (const item of catalog) {
   if (!/^[a-z][a-z0-9-]*$/.test(item.id) || !item.category || !item.title) throw new Error(`Invalid catalog entry: ${item.id}`)
+  if (item.registryType && !['registry:ui', 'registry:block'].includes(item.registryType)) throw new Error(`Invalid registry type: ${item.id}`)
   for (const key of [item.id, ...(item.aliases || [])]) {
     if (identifiers.has(key)) throw new Error(`Duplicate component id or alias: ${key}`)
     identifiers.add(key)
@@ -34,7 +35,7 @@ for (const [index, item] of catalog.entries()) {
   previews.push(`${JSON.stringify(item.id)}: { Preview: Preview${index}, css: css${index} }`)
   const files = await Promise.all(item.files.map(async file => ({ ...file, content: await readFile(file.path, 'utf8') })))
   await writeFile(`r/${item.id}.json`, JSON.stringify({
-    $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: item.id, type: 'registry:ui', title: item.title,
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: item.id, type: item.registryType || 'registry:ui', title: item.title,
     description: item.description, dependencies: item.dependencies, files,
   }, null, 2) + '\n')
 }
@@ -47,7 +48,7 @@ await build({
 await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n')
 await writeFile('r/registry.json', JSON.stringify({
   $schema: 'https://ui.shadcn.com/schema/registry.json', name: '6owen-ui', homepage: 'https://github.com/6owen/6owen-ui',
-  items: catalog.map(item => ({ name: item.id, type: 'registry:ui', title: item.title, description: item.description, dependencies: item.dependencies, files: item.files })),
+  items: catalog.map(item => ({ name: item.id, type: item.registryType || 'registry:ui', title: item.title, description: item.description, dependencies: item.dependencies, files: item.files })),
 }, null, 2) + '\n')
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])

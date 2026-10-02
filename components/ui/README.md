@@ -2,6 +2,8 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `boai-agent-template.tsx`, `boai-agent-template.css`: Template category. BoAI Agent's unified Soft visual system and application shell, including light/dark tokens, rail, sidebar, main content, toolbar and optional details. Exports `BoaiAgentTemplate`, `BoaiAgentShell`, Sidebar/Content/Detail parts and matching Button/Card/Input/Textarea/Select/Toggle/Tabs/Separator/Icon controls. The local example accepts conversation data and callbacks; shell slots accept arbitrary application content. React-only; scoped stylesheet. `boai-agent-template-font.css` embeds the original Geist font with its OFL notice. See `../../docs/boai-agent-template.md`.
+
 - `fluted-glass.tsx`, `fluted-glass.css`: Background → Glass. React port of anegelya's Vue FlutedGlass, with original fluted/cross/romb/circle masks and layered backdrop blur. Accepts `type`, `angle`, `children`, div props and ref. Foreground stays clear and interactive; provide a sized parent with artwork behind the glass. React-only dependency; upstream MIT notice in `fluted-glass.LICENSE.md`. See `../../docs/fluted-glass.md`.
 
 - `select.tsx`, `select.css`: shared shadcn Base UI Select parts used by all active preview dropdowns. `SelectContent` accepts a portal `container` for isolated previews; standalone consumers use the normal body portal. Uses the existing Base UI and class utilities.

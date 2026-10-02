@@ -16,7 +16,8 @@
     "test:backgrounds": "node build/test-backgrounds.mjs",
     "test:noise": "node build/test-noise.mjs",
     "test:cursor": "node build/test-cursor.mjs",
-    "test:paper-craft": "node build/test-paper-craft.mjs"
+    "test:paper-craft": "node build/test-paper-craft.mjs",
+    "test:template": "node build/test-boai-agent-template.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

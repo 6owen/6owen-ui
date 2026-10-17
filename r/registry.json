@@ -349,6 +349,79 @@
       ]
     },
     {
+      "name": "cromma-bubble",
+      "type": "registry:ui",
+      "title": "Cromma Bubble",
+      "description": "Original SVG tails · Nine-layer gradients",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/cromma-bubble.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/cromma-bubble.tsx"
+        },
+        {
+          "path": "components/ui/cromma-bubble.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-bubble.css"
+        },
+        {
+          "path": "components/ui/cromma-bubble-geometry.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-bubble-geometry.ts"
+        },
+        {
+          "path": "components/ui/cromma-network-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network-font.css"
+        },
+        {
+          "path": "components/ui/cromma-network-font.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/cromma-network.SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network.SOURCES.md"
+        }
+      ]
+    },
+    {
+      "name": "cromma-avatar",
+      "type": "registry:ui",
+      "title": "Cromma Avatar",
+      "description": "Porthole faces · Person and AI variants",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/cromma-avatar.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/cromma-avatar.tsx"
+        },
+        {
+          "path": "components/ui/cromma-avatar.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-avatar.css"
+        },
+        {
+          "path": "components/ui/cromma-network-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network-font.css"
+        },
+        {
+          "path": "components/ui/cromma-network-font.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/cromma-network.SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/cromma-network.SOURCES.md"
+        }
+      ]
+    },
+    {
       "name": "bookshelf",
       "type": "registry:ui",
       "title": "Bookshelf",
@@ -607,6 +680,30 @@
           "path": "components/ui/paper-craft/book-assets.ts",
           "type": "registry:file",
           "target": "~/components/ui/paper-craft/book-assets.ts"
+        }
+      ]
+    },
+    {
+      "name": "sketchbook",
+      "type": "registry:ui",
+      "title": "Sketchbook",
+      "description": "Illustrated journal · Drag to turn · Spring motion",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/sketchbook.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/sketchbook.tsx"
+        },
+        {
+          "path": "components/ui/sketchbook.css",
+          "type": "registry:file",
+          "target": "~/components/ui/sketchbook.css"
+        },
+        {
+          "path": "components/ui/sketchbook.SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/sketchbook.SOURCES.md"
         }
       ]
     },

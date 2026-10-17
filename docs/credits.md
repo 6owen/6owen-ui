@@ -8,6 +8,10 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Cromma Bubble and Avatar:** extracted from [Cromma’s network section](https://cromma.ai/#network). Preserve its original nine-layer bubble SVG renderer and the person/AI porthole geometry, glass and transparent slot from `network-memory-faces`. Demo avatars use an existing project portrait and a locally authored robot; the registry includes the components and original Montserrat font with its SIL OFL notice. See [source notes](../components/ui/cromma-network.SOURCES.md) and [usage](cromma-network.md).
+
+- **Sketchbook:** page-turn geometry, spring constants, lighting and opening sweep reference [Zhao Chunxiang’s homepage](https://chunxiang.ai/). The standalone React implementation uses scoped styles and local interaction handling. Eight original JPG plates are retained only in the local demo for visual comparison and remain the original author’s property. The journal text and keepsake notes are newly authored fictional demo content. Artwork and demo content are excluded from the installable component. See [source notes](../components/ui/sketchbook.SOURCES.md) and [documentation](sketchbook.md).
+
 - **BoAI Agent Template:** extracted from the user's local `boai-agent` renderer. Preserves the runtime `shared/appearance` colors, canonical `styles/colors.css` Soft tokens, `components/ui/skin.css` surfaces and `styles/legacy.css` application layout. The standalone template uses local sample data and icons. Original Geist variable font bytes are embedded unchanged with the SIL OFL notice in `components/ui/boai-agent-template-font.LICENSE.txt`. See [the extraction source map and API](boai-agent-template.md).
 
 - **Fluted Glass:** converted from [anegelya's FlutedGlass.vue](https://github.com/anegelya/fluted-glass/blob/a4133410d42d3193c9aa4266bd0c61908835f624/src/components/FlutedGlass.vue). The React port keeps all four original mask types, layered backdrop blur, colors and 6px texture period. The upstream MIT license is bundled in `components/ui/fluted-glass.LICENSE.md`. Preview artwork is authored locally.

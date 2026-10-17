@@ -1,0 +1,26 @@
+[
+  {
+    "file": "Montserrat.OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/OFL.txt",
+    "bytes": 4307,
+    "sha256": "0a7d587e56d485e0a621cd154e6852dcd074397df94f080f7c36ee1099cd38ff"
+  },
+  {
+    "file": "montserrat.woff2",
+    "source": "https://cromma.ai/assets/montserrat-Dk9Pm7OY.woff2",
+    "bytes": 35508,
+    "sha256": "6438d7b8ea9c7c3992d5e2fd2afdb1ff948570a3ef0bedae76247b51632960ba"
+  },
+  {
+    "file": "../avatars/avatar-2.webp",
+    "source": "Existing project demo portrait: assets/avatars/avatar-2.webp",
+    "bytes": 2148,
+    "sha256": "9aa58b85bda2b07206677490c9850f3366b2ca31b625cf8f602a24b748b67da5"
+  },
+  {
+    "file": "avatar-robot.svg",
+    "source": "Locally authored SVG robot illustration",
+    "bytes": 1705,
+    "sha256": "818998ae04865f01e502909d5567f6b6d182b46865b5f5fcbd541840d5a749b1"
+  }
+]

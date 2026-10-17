@@ -62,6 +62,10 @@ Components
     Neumorphic Button
   Chat Input
     Chat Composer
+  Bubble
+    Cromma Bubble
+  Avatar
+    Cromma Avatar
   Shelf
     Bookshelf
     CD Shelf
@@ -70,6 +74,7 @@ Components
     Career Receipt
   Book
     Paper Book
+    Sketchbook
   Background
     Animated
       Silk
@@ -218,3 +223,13 @@ The documentation framework is adapted from [Transitions.dev](https://github.com
 ## Grid Hero and Capsule Button
 
 [Grid Hero and Capsule Button](docs/grid-hero.md) retain the original green cutting mat, framed navigation and translucent capsule surfaces. The Hero accepts your own cards; its preview shows three simple mock cards, which return home with Organize. Capsule Button and Neumorphic Button show Cromma-style color/surface variants together, with sm/md/lg sizes and disabled controls. Receipt examples use fictional text, contacts and locally drawn SVG illustrations.
+
+## Sketchbook
+
+[Sketchbook](docs/sketchbook.md) recreates the open image-and-text book from [chunxiang.ai](https://chunxiang.ai/), including the two-sided page turn, original drag/spring behavior, pointer tilt, changing light and fast opening sweep. The preview starts at the red gate illustration and pairs all eight original plates with newly written fictional everyday journal text and a `6OWEN JOURNAL` watermark. Provide your own `pages` to use the component; artwork and demo content are excluded from the registry item. Preview: `detail.html?t=sketchbook`; install: `r/sketchbook.json`. Run `npm run test:sketchbook` for interaction and lifecycle checks.
+
+## Cromma Bubble and Avatar
+
+[Cromma Bubble and Avatar](docs/cromma-network.md) are extracted from Cromma’s network section. Bubble preserves the actual cubic tail and all nine SVG paint layers. Avatar preserves the original person/AI porthole outlines, bevels, glass and transparent AI slot. Both bundle the original Montserrat font and light/dark colors. The demos use a replacement project portrait and a locally drawn robot. Preview: `detail.html?t=cromma-bubble` and `detail.html?t=cromma-avatar`; registry: `r/cromma-bubble.json` and `r/cromma-avatar.json`.
+
+Run `npm run test:cromma-network` to check live-source outline fixtures, responsive bubble redraws, observer cleanup, image replacement and independent SVG references.

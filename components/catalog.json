@@ -412,6 +412,95 @@
     ]
   },
   {
+    "id": "cromma-bubble",
+    "title": "Cromma Bubble",
+    "category": "Bubble",
+    "description": "Original SVG tails · Nine-layer gradients",
+    "source": "https://cromma.ai/#network",
+    "component": "components/ui/cromma-bubble.tsx",
+    "stylesheet": "components/ui/cromma-bubble.css",
+    "preview": "components/preview/cromma-bubble-preview.tsx",
+    "exportName": "CrommaBubble",
+    "usage": "<CrommaBubble side=\"outgoing\">Can you send a mobile version with it?</CrommaBubble>",
+    "setup": "Direct React port of Cromma’s network chat bubble drawing: original 20px smoothed corners, filleted cubic tail, nine SVG paint layers, 15px/10px padding, 13px/22px Montserrat text and light/dark palettes. Use side=\"incoming\" or \"outgoing\" and tail={false} for a capsule without a tail. Children, DOM props, className, style and ref are supported. Measures its content with ResizeObserver so wrapping and dynamic text retain the original shape. Original font and OFL notice are bundled. See docs/cromma-network.md.",
+    "stack": "React and layered SVG",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/cromma-bubble.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-bubble.tsx"
+      },
+      {
+        "path": "components/ui/cromma-bubble.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-bubble.css"
+      },
+      {
+        "path": "components/ui/cromma-bubble-geometry.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-bubble-geometry.ts"
+      },
+      {
+        "path": "components/ui/cromma-network-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network-font.css"
+      },
+      {
+        "path": "components/ui/cromma-network-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/cromma-network.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network.SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "cromma-avatar",
+    "title": "Cromma Avatar",
+    "category": "Avatar",
+    "description": "Porthole faces · Person and AI variants",
+    "source": "https://cromma.ai/#network",
+    "component": "components/ui/cromma-avatar.tsx",
+    "stylesheet": "components/ui/cromma-avatar.css",
+    "preview": "components/preview/cromma-avatar-preview.tsx",
+    "exportName": "CrommaAvatar",
+    "usage": "<CrommaAvatar src=\"/avatar.webp\" name=\"Maya\" size={52} />",
+    "setup": "Extracted from Cromma’s network-memory-faces. Preserves the exponent-4.5 superellipse with 128 cubic segments, original aspect ratio, beveled outer edge and viewport shading. kind=\"bot\" adds the original glass, inner ring and genuinely transparent top slot with edge lighting. size uses the original nominal size (rendered height is size + 4px); default 52 matches the reference pair. Supports person/bot, custom src, name, alt, loading, DOM props, ref and light/dark tokens. Demo images use a replacement project portrait and a locally drawn robot; provide your own src when installing. See docs/cromma-network.md.",
+    "stack": "React and layered SVG",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/cromma-avatar.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/cromma-avatar.tsx"
+      },
+      {
+        "path": "components/ui/cromma-avatar.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-avatar.css"
+      },
+      {
+        "path": "components/ui/cromma-network-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network-font.css"
+      },
+      {
+        "path": "components/ui/cromma-network-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/cromma-network.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/cromma-network.SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "bookshelf",
     "title": "Bookshelf",
     "category": "Shelf",
@@ -710,6 +799,38 @@
         "path": "components/ui/paper-craft/book-assets.ts",
         "type": "registry:file",
         "target": "~/components/ui/paper-craft/book-assets.ts"
+      }
+    ]
+  },
+  {
+    "id": "sketchbook",
+    "title": "Sketchbook",
+    "category": "Book",
+    "description": "Illustrated journal · Drag to turn · Spring motion",
+    "source": "https://chunxiang.ai/",
+    "component": "components/ui/sketchbook.tsx",
+    "stylesheet": "components/ui/sketchbook.css",
+    "preview": "components/preview/sketchbook-preview.tsx",
+    "exportName": "Sketchbook",
+    "usage": "<Sketchbook pages={[{ id: \"first\", image: \"/first.jpg\", title: \"First story\" }, { id: \"second\", image: \"/second.jpg\", title: \"Next story\" }]} />",
+    "setup": "Recreates the open sketchbook from chunxiang.ai: 9:8 image/text spread, two-sided 180° page turns, original spring and drag parameters, dynamic shading, pointer tilt and rapid opening sweep. Click, drag, use the arrows or focus the book and press Left/Right. Home/End jump to the first/last page. Accepts pages, defaultIndex, intro, tilt, loop, watermark, labels and onIndexChange; the ref exposes next, previous, goTo and replayIntro. Local preview pairs all eight original illustrations with newly written fictional journal text and a 6OWEN JOURNAL watermark, starting at the red gate. Artwork remains the original author’s; artwork and demo content are excluded from the registry item. See docs/sketchbook.md.",
+    "stack": "React, CSS 3D transforms and requestAnimationFrame",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/sketchbook.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/sketchbook.tsx"
+      },
+      {
+        "path": "components/ui/sketchbook.css",
+        "type": "registry:file",
+        "target": "~/components/ui/sketchbook.css"
+      },
+      {
+        "path": "components/ui/sketchbook.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/sketchbook.SOURCES.md"
       }
     ]
   },

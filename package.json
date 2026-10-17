@@ -17,7 +17,9 @@
     "test:noise": "node build/test-noise.mjs",
     "test:cursor": "node build/test-cursor.mjs",
     "test:paper-craft": "node build/test-paper-craft.mjs",
-    "test:template": "node build/test-boai-agent-template.mjs"
+    "test:template": "node build/test-boai-agent-template.mjs",
+    "test:sketchbook": "node build/test-sketchbook.mjs",
+    "test:cromma-network": "node build/test-cromma-network.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

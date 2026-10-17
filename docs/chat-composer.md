@@ -1,6 +1,6 @@
 # Chat Composer
 
-An assistant-ui composer using the capsule surface from the Cromma homepage. The existing site framework is unchanged; this component is registered under **Chat Input → Chat Composer**.
+An assistant-ui composer with a soft capsule surface. The existing site framework is unchanged; this component is registered under **Chat Input → Chat Composer**.
 
 ## Install
 
@@ -65,8 +65,8 @@ The preview's local adapter acknowledges a request after a short delay so cancel
 
 ## Visual source
 
-- https://cromma.ai/ — public hero `form` and its stylesheet, matching the supplied screenshot.
-- 3rem capsule radius with squircle corners; gradient surface and menu shadow tokens from Cromma.
+- [Original reference](credits.md) — public hero `form` and its stylesheet, matching the supplied screenshot.
+- 3rem capsule radius with squircle corners; gradient surface and menu shadow tokens from the reference site.
 - Internal surface inherits the outer corner shape and border radius.
 - `.dark` or `[data-theme="dark"]` on an ancestor switches the theme.
 - The example heading is preview content, outside the reusable composer.

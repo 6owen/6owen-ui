@@ -60,12 +60,14 @@ Components
     Texture Button
     Zed Button
     Neumorphic Button
+    Game Button
   Chat Input
     Chat Composer
   Bubble
-    Cromma Bubble
+    Glossy Bubble
   Avatar
-    Cromma Avatar
+    Glass Avatar
+    Porthole Avatar
   Shelf
     Bookshelf
     CD Shelf
@@ -96,10 +98,10 @@ Components
   Card
     Border Card
     Customize Card
-    Cromma Card
+    Soft Card
     Texture Card
   Cursor
-    Oneko
+    Pixel Cat
     Curly Cursor
     Mouse Tail GSAP
     Mouse Tail
@@ -126,11 +128,11 @@ import { SoftButton } from "@/components/ui/soft-button"
 
 ## Zed Button
 
-[Zed Button](docs/zed-button.md) uses the primary, secondary and ghost button surfaces extracted from [zed.dev](https://zed.dev/), extended with Cromma-inspired ink, info, warning and danger colors. All seven variants appear together, with 32px/36px sizes, leading/trailing icons and optional key hints. Preview: `detail.html?t=zed-button`; install: `r/zed-button.json`. Includes iA Writer Quattro S Regular and its SIL OFL license.
+[Zed Button](docs/zed-button.md) uses the primary, secondary and ghost button surfaces extracted from [zed.dev](https://zed.dev/), extended with Soft Button-inspired ink, info, warning and danger colors. All seven variants appear together, with 32px/36px sizes, leading/trailing icons and optional key hints. Preview: `detail.html?t=zed-button`; install: `r/zed-button.json`. Includes iA Writer Quattro S Regular and its SIL OFL license.
 
 ## Chat input
 
-[Chat Composer](docs/chat-composer.md) follows assistant-ui composer primitives and uses Cromma’s capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=chat-composer` for a local interactive demonstration; install via `r/chat-composer.json`.
+[Chat Composer](docs/chat-composer.md) follows assistant-ui composer primitives and uses a capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=chat-composer` for a local interactive demonstration; install via `r/chat-composer.json`.
 
 Run `npm run test:composer` to check the interaction behavior.
 
@@ -164,7 +166,7 @@ Texture controls and galleries live inside Customize Card. Their opacity control
 
 [Customize Card](docs/customize-card.md) is the second Card style, extracted from the Silk settings panel. It uses a compact 14px header and `rounded-xl` surfaces, with composable header/content/footer parts. Preview: `detail.html?t=customize-card`; installation entry: `r/customize-card.json`. Silk uses the same card component.
 
-[Cromma Card](docs/cromma-card.md) extracts the “为我制作” menu surface from Chat Composer: 12px corners, a fine border, an off-white background and the original layered shadow. Header, content and footer are composable, with ordinary mock notes in the preview. Preview: `detail.html?t=cromma-card`; installation entry: `r/cromma-card.json`.
+[Soft Card](docs/soft-card.md) extracts the “为我制作” menu surface from Chat Composer: 12px corners, a fine border, an off-white background and the original layered shadow. Header, content and footer are composable, with ordinary mock notes in the preview. Preview: `detail.html?t=soft-card`; installation entry: `r/soft-card.json`.
 
 [Texture Card](docs/texture-card.md) preserves Cult UI’s five concentric border layers, neutral gradient and two-tone separators. Its preview uses ordinary mock notes without a form. Preview: `detail.html?t=texture-card`; installation entry: `r/texture-card.json`.
 
@@ -199,7 +201,7 @@ Preview: `detail.html?t=boai-agent-template`; installation entry: `r/boai-agent-
 
 The two build aliases `build:button` and `build:components` run the catalog build. `build:transitions` retains the upstream skill extractor separately.
 
-Cromma reference: https://cromma.ai/ (2026-09-24). Its variant definitions and surfaces are adapted onto the Base UI Button primitive, with the original 13/14px sizing. Supply Montserrat in the host application for the original Latin typeface; system font fallbacks are included.
+Soft Button’s [source reference](docs/credits.md) was inspected on 2026-09-24. Its variant definitions and surfaces are adapted onto the Base UI Button primitive, with the original 13/14px sizing. Supply Montserrat in the host application for the original Latin typeface; system font fallbacks are included.
 
 ## Credits
 
@@ -224,22 +226,26 @@ The documentation framework is adapted from [Transitions.dev](https://github.com
 
 ## Grid Hero and Capsule Button
 
-[Grid Hero and Capsule Button](docs/grid-hero.md) retain the original green cutting mat, framed navigation and translucent capsule surfaces. The Hero accepts your own cards; its preview shows three simple mock cards, which return home with Organize. Capsule Button and Neumorphic Button show Cromma-style color/surface variants together, with sm/md/lg sizes and disabled controls. Receipt examples use fictional text, contacts and locally drawn SVG illustrations.
+[Grid Hero and Capsule Button](docs/grid-hero.md) retain the original green cutting mat, framed navigation and translucent capsule surfaces. The Hero accepts your own cards; its preview shows three simple mock cards, which return home with Organize. Capsule Button and Neumorphic Button show Soft-style color/surface variants together, with sm/md/lg sizes and disabled controls. Receipt examples use fictional text, contacts and locally drawn SVG illustrations.
 
 ## Sketchbook
 
 [Sketchbook](docs/sketchbook.md) recreates the open image-and-text book from [chunxiang.ai](https://chunxiang.ai/), including the two-sided page turn, original drag/spring behavior, pointer tilt, changing light and fast opening sweep. The preview starts at the red gate illustration and pairs all eight original plates with newly written fictional everyday journal text and a `6OWEN JOURNAL` watermark. Provide your own `pages` to use the component; artwork and demo content are excluded from the registry item. Preview: `detail.html?t=sketchbook`; install: `r/sketchbook.json`. Run `npm run test:sketchbook` for interaction and lifecycle checks.
 
-## Cromma Bubble and Avatar
+## Glossy Bubble and Glass Avatar
 
-[Cromma Bubble and Avatar](docs/cromma-network.md) are extracted from Cromma’s network section. Bubble preserves the actual cubic tail and all nine SVG paint layers. Avatar preserves the original person/AI porthole outlines, bevels, glass and transparent AI slot. Both bundle the original Montserrat font and light/dark colors. The demos use a replacement project portrait and a locally drawn robot. Preview: `detail.html?t=cromma-bubble` and `detail.html?t=cromma-avatar`; registry: `r/cromma-bubble.json` and `r/cromma-avatar.json`.
+[Glossy Bubble and Glass Avatar](docs/glossy-chat.md) are extracted from the reference site’s network section. Bubble preserves the actual cubic tail and all nine SVG paint layers. Avatar preserves the original person/AI porthole outlines, bevels, glass and transparent AI slot. Both bundle the original Montserrat font and light/dark colors. The demos use a replacement project portrait and a locally drawn robot. Preview: `detail.html?t=glossy-bubble` and `detail.html?t=glass-avatar`; registry: `r/glossy-bubble.json` and `r/glass-avatar.json`.
 
-Run `npm run test:cromma-network` to check live-source outline fixtures, responsive bubble redraws, observer cleanup, image replacement and independent SVG references.
+Run `npm run test:glossy-chat` to check live-source outline fixtures, responsive bubble redraws, observer cleanup, image replacement and independent SVG references.
 
 ## Leaf Book
 
 [Leaf Book](docs/leaf-book.md) extracts the supplied **Summer, collected. · Leaf** edition into a reusable React component with its original Three.js clothbound cover, curved sheets, studio lighting, drag gestures and optional paper sounds. Its preview includes the supplied ten-page collection; the registry contains the component, renderer, font and license notices. Provide your own image URLs to install it. Preview: `detail.html?t=leaf-book`; install: `r/leaf-book.json`. Run `npm run test:leaf-book` for geometry and reader lifecycle checks.
 
-## Oneko
+## Pixel Cat
 
-[Oneko](docs/oneko.md) ports [0xdhrv/oneko](https://github.com/0xdhrv/oneko) into the Cursor collection, including the original pixel-cat engine, 24 embedded coats, thoughts, naps, touch input, petting, optional sounds and keep-out zones. The preview cat follows the pointer across the whole page; the standard Customize card offers live settings and JSX export. The installable React 19 component mounts directly in your app. Preview: `detail.html?t=oneko`; install: `r/oneko.json`. Run `npm run test:oneko` for lifecycle, interaction, skin and accessibility checks.
+[Pixel Cat](docs/pixel-cat.md) ports [the upstream project by 0xdhrv](components/ui/pixel-cat/SOURCES.md) into the Cursor collection, including the original pixel-cat engine, 24 embedded coats, thoughts, naps, touch input, petting, optional sounds and keep-out zones. The preview cat follows the pointer across the whole page; the standard Customize card offers live settings and JSX export. The installable React 19 component mounts directly in your app. Preview: `detail.html?t=pixel-cat`; install: `r/pixel-cat.json`. Run `npm run test:pixel-cat` for lifecycle, interaction, skin and accessibility checks.
+
+## Game Button and Porthole Avatar
+
+[Game Button and Porthole Avatar](docs/tactile.md) extract the channel’s shallow game button and the boarding-pass porthole avatar. Their previews use the standard Customize card. Button preserves the original press, hover and color variants; Avatar retains the inset frame and glass, with local replacement portraits. Preview: `detail.html?t=game-button` and `detail.html?t=porthole-avatar`. Run `npm run test:tactile` for activation, loading and image fallback checks.

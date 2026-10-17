@@ -1,6 +1,6 @@
 @import "./soft-button.css";
 
-/* Cromma's hero composer: capsule radius, raised menu surface and layered shadow. */
+/* Capsule chat composer: capsule radius, raised menu surface and layered shadow. */
 .chat-composer {
   --composer-card: oklch(99.2% 0 0);
   --composer-foreground: oklch(32.11% 0 0);

@@ -1,0 +1,24 @@
+/* Surface values copied from .chat-composer-menu and its inherited tokens. */
+.soft-card {
+  --soft-card-surface: oklch(99.2% 0 0);
+  --soft-card-foreground: oklch(32.11% 0 0);
+  --soft-card-muted: oklch(51.03% 0 0);
+  --soft-card-inverse: #fff;
+  --soft-card-border: color-mix(in oklch, var(--soft-card-surface), var(--soft-card-foreground) 10%);
+  --soft-card-shadow: 0 0 0 1px color-mix(in srgb, var(--soft-card-inverse) 60%, transparent), 0 1px 2px color-mix(in srgb, var(--soft-card-foreground) 10%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--soft-card-foreground) 28%, transparent), 0 28px 48px -20px color-mix(in srgb, var(--soft-card-foreground) 22%, transparent);
+  border-color: var(--soft-card-border);
+  background: var(--soft-card-surface);
+  color: var(--soft-card-foreground);
+  box-shadow: var(--soft-card-shadow);
+  font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+.dark .soft-card, [data-theme="dark"] .soft-card {
+  --soft-card-surface: oklch(27% 0 0);
+  --soft-card-foreground: oklch(88.53% 0 0);
+  --soft-card-muted: oklch(59.99% 0 0);
+  --soft-card-shadow: 0 0 0 1px color-mix(in srgb, var(--soft-card-inverse) 10%, transparent), 0 1px 2px #0006, 0 10px 24px -8px #00000080, 0 28px 48px -20px #0006;
+}
+
+.soft-card-title, .soft-card-description { margin: 0; }
+.soft-card-description, .soft-card-footer { color: var(--soft-card-muted); }

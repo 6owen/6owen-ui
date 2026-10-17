@@ -1,0 +1,27 @@
+@import "./tactile-font.css";
+
+.porthole-avatar {
+  --porthole-avatar-card: oklch(100% 0 0);
+  --porthole-avatar-secondary: oklch(90.67% 0 0);
+  --porthole-avatar-muted: oklch(88.53% 0 0);
+  --porthole-avatar-foreground: oklch(32.11% 0 0);
+  --porthole-avatar-border: oklch(85.76% 0 0);
+  --porthole-avatar-glint: oklch(100% 0 0);
+  position: relative; display: block; box-sizing: border-box; flex-shrink: 0; overflow: hidden;
+  width: calc(var(--porthole-avatar-height, 88px) * .75); height: var(--porthole-avatar-height, 88px);
+  border: 1px solid var(--porthole-avatar-border); border-radius: 45%; corner-shape: superellipse(2);
+  background: linear-gradient(145deg, var(--porthole-avatar-card) 0%, var(--porthole-avatar-secondary) 48%, var(--porthole-avatar-card) 78%, var(--porthole-avatar-muted) 100%);
+  box-shadow: 0 2px 0 0 #33333326, 0 1px 2px -1px #33333326, inset 0 1px 0 var(--porthole-avatar-card), inset 0 -2px 4px color-mix(in srgb, var(--porthole-avatar-foreground) 14%, transparent);
+  color: var(--porthole-avatar-foreground); font-family: "Tactile Montserrat", sans-serif;
+}
+.porthole-avatar *, .porthole-avatar *::before, .porthole-avatar *::after { box-sizing: border-box; corner-shape: superellipse(2); }
+.porthole-avatar-window { position: absolute; display: block; inset: var(--porthole-avatar-inset, 5px); overflow: hidden; border: 1px solid var(--porthole-avatar-border); border-radius: 42%; background: var(--porthole-avatar-muted); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--porthole-avatar-foreground) 12%, transparent), inset 0 3px 8px color-mix(in srgb, var(--porthole-avatar-foreground) 18%, transparent); }
+.porthole-avatar-placeholder { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 40%; background: color-mix(in oklab, var(--porthole-avatar-muted) 55%, transparent); font-size: calc(var(--porthole-avatar-height, 88px) * .19); font-weight: 600; line-height: 1; }
+.porthole-avatar-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 40%; object-fit: cover; }
+.porthole-avatar-glass { position: absolute; inset: 0; pointer-events: none; border-radius: 40%; background: linear-gradient(132deg, color-mix(in srgb, var(--porthole-avatar-glint) 52%, transparent) 0 9%, transparent 24% 66%, color-mix(in srgb, var(--porthole-avatar-glint) 22%, transparent) 78%, transparent 91%); }
+.porthole-avatar-rim { position: absolute; inset: 2px; pointer-events: none; border-radius: 38%; border: 1px solid color-mix(in srgb, var(--porthole-avatar-glint) 35%, transparent); }
+.porthole-avatar[data-status="loading"] .porthole-avatar-placeholder { animation: porthole-avatar-loading 1.5s ease-in-out infinite; }
+@keyframes porthole-avatar-loading { 50% { opacity: .4; } }
+.dark .porthole-avatar, [data-theme="dark"] .porthole-avatar { --porthole-avatar-card: oklch(24.35% 0 0); --porthole-avatar-secondary: oklch(30.92% 0 0); --porthole-avatar-muted: oklch(28.5% 0 0); --porthole-avatar-foreground: oklch(88.53% 0 0); --porthole-avatar-border: oklch(32.9% 0 0); --porthole-avatar-glint: oklch(28.5% 0 0); }
+@supports not (corner-shape: superellipse(2)) { .porthole-avatar { border-radius: 22%; } .porthole-avatar-window { border-radius: 20%; } .porthole-avatar-placeholder, .porthole-avatar-image, .porthole-avatar-glass, .porthole-avatar-rim { border-radius: 18%; } }
+@media (prefers-reduced-motion: reduce) { .porthole-avatar[data-status="loading"] .porthole-avatar-placeholder { animation: none; } }

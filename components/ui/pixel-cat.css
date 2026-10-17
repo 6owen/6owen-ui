@@ -1,0 +1,3 @@
+/* Pixel Cat's sprite and bubble styles are applied by the engine to its viewport layer. */
+[data-pixel-cat-cat] { box-sizing: content-box; user-select: none; -webkit-user-select: none; }
+[data-pixel-cat-cat]:focus-visible { outline: 2px solid var(--pixel-cat-foreground, #202020); outline-offset: 4px; }

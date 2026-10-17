@@ -19,9 +19,10 @@
     "test:paper-craft": "node build/test-paper-craft.mjs",
     "test:template": "node build/test-boai-agent-template.mjs",
     "test:sketchbook": "node build/test-sketchbook.mjs",
-    "test:cromma-network": "node build/test-cromma-network.mjs",
+    "test:glossy-chat": "node build/test-glossy-chat.mjs",
     "test:leaf-book": "node build/test-leaf-book.mjs",
-    "test:oneko": "node build/test-oneko.mjs"
+    "test:pixel-cat": "node build/test-pixel-cat.mjs",
+    "test:tactile": "node build/test-tactile.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

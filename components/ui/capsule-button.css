@@ -1,6 +1,6 @@
 @import "./paper-craft/fonts.css";
 
-/* Original capsule, blur and inset highlights; semantic colors follow Cromma. */
+/* Original capsule, blur and inset highlights; semantic colors follow Soft Button. */
 .capsule-button {
   --capsule-button-foreground: #fff;
   --capsule-button-neutral: #343438;

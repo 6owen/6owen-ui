@@ -1,0 +1,11 @@
+.tactile-demo { width: 100%; padding: 20px; }
+.tactile-preview-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 260px; padding: 40px 16px 52px; }
+.tactile-samples { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px; }
+.tactile-sample { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.tactile-sample-caption { color: #888; font-size: 11px; line-height: 1.4; }
+.tactile-preview-status { position: absolute; bottom: 16px; margin: 0; color: #888; font-size: 12px; text-align: center; }
+.tactile-demo .preview-customize { margin-top: 24px; }
+.tactile-demo.compact { padding: 0; }
+.tactile-demo.compact .tactile-preview-stage { min-height: 200px; padding: 20px 12px; }
+.tactile-demo.compact .tactile-samples { gap: 24px; }
+@media (max-width: 540px) { .tactile-demo { padding: 12px; } .tactile-preview-stage { padding-inline: 0; } .tactile-samples { gap: 28px 20px; } }

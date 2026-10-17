@@ -1,0 +1,11 @@
+.glass-avatar-demo { display: flex; width: 100%; min-height: 400px; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 40px 20px; font-family: "Glossy Chat Montserrat", Montserrat, system-ui, sans-serif; }
+.glass-avatar-memory-faces { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 80px; }
+.glass-avatar-memory-faces > span:not(.glass-avatar) { color: #737373; font-size: 20px; }
+.glass-avatar-demo-sizes { display: flex; padding: 3px; gap: 3px; background: #e9e9e9; border-radius: 24px; }
+.glass-avatar-demo-sizes button { padding: 5px 12px; border-radius: 20px; border: 0; background: transparent; color: #737373; font: inherit; font-size: 12px; cursor: pointer; }
+.glass-avatar-demo-sizes button[aria-pressed="true"] { color: #262626; background: #fff; box-shadow: 0 1px 3px #00000012; }
+.glass-avatar-demo-fallbacks { display: flex; align-items: center; gap: 20px; }
+.glass-avatar-demo.compact { min-height: 260px; padding: 24px 12px; }
+.dark .glass-avatar-demo-sizes { background: #303030; }
+.dark .glass-avatar-demo-sizes button { color: #aaa; }
+.dark .glass-avatar-demo-sizes button[aria-pressed="true"] { color: #eee; background: #454545; }

@@ -3,7 +3,7 @@
 /* Zed homepage surface values, 2026-09-26. Scoped to this button family. */
 .zed-button {
   --zed-accent: #1348dc;
-  /* Cromma palette; retain Zed's flat surface and inset bottom edge. */
+  /* Soft palette; retain Zed's flat surface and inset bottom edge. */
   --zed-ink: oklch(32.11% 0 0);
   --zed-ink-foreground: oklch(95.51% 0 0);
   --zed-info: oklch(62.3% .188 260);

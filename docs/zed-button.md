@@ -2,7 +2,7 @@
 
 Button surfaces extracted from [Zed’s homepage](https://zed.dev/) on 2026-09-26, adapted to the Base UI Button primitive and Tailwind CSS v4.
 
-The additional `ink`, `info`, `warning` and `danger` variants use the existing Cromma palette with Zed's 4px corners, typography and inset bottom shadow. These are local extensions to the original three Zed styles. All seven variants are displayed together in the preview.
+The additional `ink`, `info`, `warning` and `danger` variants use the existing Soft palette with Zed's 4px corners, typography and inset bottom shadow. These are local extensions to the original three Zed styles. All seven variants are displayed together in the preview.
 
 ```sh
 npx shadcn@latest add http://127.0.0.1:4173/r/zed-button.json

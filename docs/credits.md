@@ -8,9 +8,11 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Game Button and Porthole Avatar:** extracted from [the reference site's channel](https://vibeloft.ai/channel) and [boarding pass](https://vibeloft.ai/boarding-pass). Preserve the game-button surface and porthole frame/glass. Montserrat is reused from the project’s existing OFL font; preview portraits are local project images. See [source notes](../components/ui/tactile.SOURCES.md) and [usage](tactile.md).
+
 - **Leaf Book:** extracted from the user-provided `Summer, collected.html` Leaf edition. Preserves its Three.js sheet geometry, cloth cover, lighting and paper audio in a scoped React component. The local preview uses the original embedded edition assets. Three.js and Manrope license notices accompany the component. See [source notes](../components/ui/leaf-book.SOURCES.md) and [usage](leaf-book.md).
 
-- **Cromma Bubble and Avatar:** extracted from [Cromma’s network section](https://cromma.ai/#network). Preserve its original nine-layer bubble SVG renderer and the person/AI porthole geometry, glass and transparent slot from `network-memory-faces`. Demo avatars use an existing project portrait and a locally authored robot; the registry includes the components and original Montserrat font with its SIL OFL notice. See [source notes](../components/ui/cromma-network.SOURCES.md) and [usage](cromma-network.md).
+- **Glossy Bubble and Glass Avatar:** extracted from [the reference site’s network section](https://cromma.ai/#network). Preserve its original nine-layer bubble SVG renderer and the person/AI porthole geometry, glass and transparent slot from `network-memory-faces`. Demo avatars use an existing project portrait and a locally authored robot; the registry includes the components and original Montserrat font with its SIL OFL notice. See [source notes](../components/ui/glossy-chat.SOURCES.md) and [usage](glossy-chat.md).
 
 - **Sketchbook:** page-turn geometry, spring constants, lighting and opening sweep reference [Zhao Chunxiang’s homepage](https://chunxiang.ai/). The standalone React implementation uses scoped styles and local interaction handling. Eight original JPG plates are retained only in the local demo for visual comparison and remain the original author’s property. The journal text and keepsake notes are newly authored fictional demo content. Artwork and demo content are excluded from the installable component. See [source notes](../components/ui/sketchbook.SOURCES.md) and [documentation](sketchbook.md).
 
@@ -22,8 +24,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 - **Select:** shared dropdown composition adapted from the [shadcn Base UI Select](https://ui.shadcn.com/docs/components/base/select), using the existing Base UI dependency and scoped styles for isolated previews.
 - **Zed Noise:** the exact [Zed noise image](https://zed.dev/_next/static/media/noise.39crxspbwi88m.webp) supplied by the user, downloaded unchanged and embedded for portable installation. Source URL and checksum are recorded in [the component documentation](zed-noise.md).
-- **Soft Button and Composer:** visual reference from [Cromma](https://cromma.ai/). The button uses Base UI; the composer uses assistant-ui primitives.
-- **Cromma Card:** extracted from this project’s Chat Composer target menu, retaining its original surface tokens and layered shadow. The preview’s mock notes and flower SVG are authored locally.
+- **Soft Button and Composer:** visual reference from [the reference site](https://cromma.ai/). The button uses Base UI; the composer uses assistant-ui primitives.
+- **Soft Card:** extracted from this project’s Chat Composer target menu, retaining its original surface tokens and layered shadow. The preview’s mock notes and flower SVG are authored locally.
 - **Texture Card:** adapted from [Cult UI Texture Card](https://www.cult-ui.com/docs/components/texture-card), preserving the original demo’s five border layers, gradient and separator treatment. The upstream MIT notice remains in the source. The preview uses locally authored mock content without the original form.
 - **Texture Button:** adapted from [Cult UI](https://www.cult-ui.com/docs/components/texture-button). Its original MIT notice remains in the component source.
 - **Texture Overlay:** CSS gradient texture patterns adapted from [Cult UI Texture Overlay](https://www.cult-ui.com/docs/components/texture-overlay), with the upstream MIT notice preserved.
@@ -54,6 +56,6 @@ Source links, dependencies and installation files are listed per component in `c
 
 **Profile Receipt, Career Receipt and Paper Book** are extracted from the original reference portfolio, including its original CSS measurements, perforations, paper texture and three cover/inside-cover image pairs. Book page geometry comes from the public React bundle, with opening and closing motion refined for this library. Original book artwork bytes are embedded unchanged. Receipt previews use fictional data and locally drawn illustrations; the book preview displays one cover and a short set of demonstration pages. Source bundles and license scope are recorded in `components/ui/paper-craft/SOURCES.md`; upstream-relative asset paths and hashes are in `asset-manifest.json`. DM Sans and Fira Code retain their SIL OFL notices.
 
-## Oneko
+## Pixel Cat
 
-- **Oneko:** ported from [0xdhrv/oneko](https://github.com/0xdhrv/oneko), revision `2e25e51205a130f3de0817be13d83c3f4b68a824`. The original React shell, animation engine, 24 bundled sprite sheets and optional sound recordings are retained. Upstream MIT code license and separate artwork credits ship with the component. See [source notes](../components/ui/oneko/SOURCES.md) and [skin credits](../components/ui/oneko/SKINS.md).
+- **Pixel Cat:** ported from [upstream project by 0xdhrv](https://github.com/0xdhrv/oneko), revision `2e25e51205a130f3de0817be13d83c3f4b68a824`. The original React shell, animation engine, 24 bundled sprite sheets and optional sound recordings are retained. Upstream MIT code license and separate artwork credits ship with the component. See [source notes](../components/ui/pixel-cat/SOURCES.md) and [skin credits](../components/ui/pixel-cat/SKINS.md).

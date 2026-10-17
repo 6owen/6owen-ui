@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../lib/utils"
 import "./capsule-button.css"
 
-/** Original glass surface, extended with Cromma-style semantic variants. */
+/** Original glass surface, extended with Soft-style semantic variants. */
 export const capsuleButtonVariants = cva("capsule-button inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full font-medium no-underline", {
   variants: {
     variant: {

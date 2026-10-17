@@ -1,0 +1,23 @@
+.glossy-bubble-demo { width: 100%; padding: 28px 16px; container-type: inline-size; font-family: "Glossy Chat Montserrat", Montserrat, system-ui, sans-serif; color: #292929; }
+.glossy-bubble-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.glossy-bubble-example { display: flex; min-width: 0; flex-direction: column; min-height: 342px; padding: 14px; border: 1px solid #e3e3e3; border-radius: 16px; background: #fff; box-shadow: 0 0 0 .5px #00000004; }
+.glossy-bubble-example-header { display: flex; flex-shrink: 0; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; }
+.glossy-bubble-example-header small { display: block; color: #929292; font-size: 10px; font-weight: 400; }
+.glossy-bubble-example-messages { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 16px; padding: 18px 0; }
+.glossy-bubble-example-line { display: flex; min-width: 0; justify-content: flex-start; --glossy-bubble-max-width: 94%; }
+.glossy-bubble-example-line[data-own="true"] { justify-content: flex-end; }
+.glossy-bubble-example-footer { margin: 12px 0 0; font-size: 12px; line-height: 20px; font-weight: 500; }
+.glossy-bubble-demo-control { display: flex; width: fit-content; align-items: center; gap: 7px; margin: 24px auto 0; font-size: 12px; color: #777; cursor: pointer; }
+.glossy-bubble-demo-control input { appearance: auto; accent-color: #92b858; }
+.glossy-bubble-demo.compact { padding: 12px; }
+.glossy-bubble-demo.compact .glossy-bubble-examples { display: block; }
+.glossy-bubble-demo.compact .glossy-bubble-example:nth-child(n+2) { display: none; }
+.glossy-bubble-demo.compact .glossy-bubble-example { min-height: 0; padding: 8px 10px; border: 0; background: transparent; box-shadow: none; }
+.glossy-bubble-demo.compact .glossy-bubble-example-messages { gap: 9px; padding: 12px 0 0; }
+.glossy-bubble-demo.compact .glossy-bubble-example-line:first-child { display: none; }
+.glossy-bubble-demo.compact .glossy-bubble-example-footer { display: none; }
+.dark .glossy-bubble-demo { color: #f2f2f2; }
+.dark .glossy-bubble-example { border-color: #383838; background: #242424; }
+.dark .glossy-bubble-demo-control { color: #aaa; }
+.dark .glossy-bubble-demo.compact .glossy-bubble-example { background: transparent; }
+@container (max-width: 570px) { .glossy-bubble-examples { grid-template-columns: 1fr; } .glossy-bubble-example { min-height: 0; } }

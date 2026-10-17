@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../lib/utils"
 import "./zed-button.css"
 
-// Zed's surface treatment, with additional color tones from Cromma.
+// Zed's surface treatment, with additional Soft Button color tones.
 const coloredSurface = "zed-button-tone bg-(--zed-tone) border-transparent [box-shadow:var(--zed-tone-shadow)] hover:bg-(--zed-tone-hover) hover:shadow-none active:shadow-none disabled:bg-(--zed-tone) disabled:shadow-none"
 const zedButtonVariants = cva(
   "zed-button group inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border text-sm font-normal tracking-tight cursor-pointer lg:active:not-disabled:translate-y-px lg:active:not-disabled:scale-[.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none [&_svg]:size-[1em] [&_svg]:shrink-0",

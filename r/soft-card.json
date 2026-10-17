@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-card",
+  "type": "registry:ui",
+  "title": "Soft Card",
+  "description": "Soft popover surface · Soft layered shadow",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/ui/soft-card.tsx",
+      "type": "registry:ui",
+      "target": "~/components/ui/soft-card.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"../lib/utils\"\nimport \"./soft-card.css\"\n\n/** The raised surface of Chat Composer's target menu, without menu behavior. */\nexport const SoftCard = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<\"div\">>(\n  ({ className, ...props }, ref) => <div ref={ref} data-slot=\"soft-card\" className={cn(\"soft-card w-full rounded-xl border p-1 text-sm\", className)} {...props} />\n)\nSoftCard.displayName = \"SoftCard\"\n\nexport const SoftCardHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<\"div\">>(\n  ({ className, ...props }, ref) => <div ref={ref} data-slot=\"soft-card-header\" className={cn(\"soft-card-header flex flex-col gap-1 px-3 pt-3 pb-2\", className)} {...props} />\n)\nSoftCardHeader.displayName = \"SoftCardHeader\"\n\nexport const SoftCardTitle = React.forwardRef<HTMLHeadingElement, React.ComponentPropsWithoutRef<\"h3\">>(\n  ({ className, ...props }, ref) => <h3 ref={ref} data-slot=\"soft-card-title\" className={cn(\"soft-card-title text-sm leading-5 font-medium\", className)} {...props} />\n)\nSoftCardTitle.displayName = \"SoftCardTitle\"\n\nexport const SoftCardDescription = React.forwardRef<HTMLParagraphElement, React.ComponentPropsWithoutRef<\"p\">>(\n  ({ className, ...props }, ref) => <p ref={ref} data-slot=\"soft-card-description\" className={cn(\"soft-card-description text-xs leading-5\", className)} {...props} />\n)\nSoftCardDescription.displayName = \"SoftCardDescription\"\n\nexport const SoftCardContent = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<\"div\">>(\n  ({ className, ...props }, ref) => <div ref={ref} data-slot=\"soft-card-content\" className={cn(\"soft-card-content min-w-0 px-3 py-2\", className)} {...props} />\n)\nSoftCardContent.displayName = \"SoftCardContent\"\n\nexport const SoftCardFooter = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<\"div\">>(\n  ({ className, ...props }, ref) => <div ref={ref} data-slot=\"soft-card-footer\" className={cn(\"soft-card-footer flex items-center gap-3 p-3 text-xs\", className)} {...props} />\n)\nSoftCardFooter.displayName = \"SoftCardFooter\"\n"
+    },
+    {
+      "path": "components/ui/soft-card.css",
+      "type": "registry:file",
+      "target": "~/components/ui/soft-card.css",
+      "content": "/* Surface values copied from .chat-composer-menu and its inherited tokens. */\n.soft-card {\n  --soft-card-surface: oklch(99.2% 0 0);\n  --soft-card-foreground: oklch(32.11% 0 0);\n  --soft-card-muted: oklch(51.03% 0 0);\n  --soft-card-inverse: #fff;\n  --soft-card-border: color-mix(in oklch, var(--soft-card-surface), var(--soft-card-foreground) 10%);\n  --soft-card-shadow: 0 0 0 1px color-mix(in srgb, var(--soft-card-inverse) 60%, transparent), 0 1px 2px color-mix(in srgb, var(--soft-card-foreground) 10%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--soft-card-foreground) 28%, transparent), 0 28px 48px -20px color-mix(in srgb, var(--soft-card-foreground) 22%, transparent);\n  border-color: var(--soft-card-border);\n  background: var(--soft-card-surface);\n  color: var(--soft-card-foreground);\n  box-shadow: var(--soft-card-shadow);\n  font-family: Montserrat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Helvetica Neue\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n}\n\n.dark .soft-card, [data-theme=\"dark\"] .soft-card {\n  --soft-card-surface: oklch(27% 0 0);\n  --soft-card-foreground: oklch(88.53% 0 0);\n  --soft-card-muted: oklch(59.99% 0 0);\n  --soft-card-shadow: 0 0 0 1px color-mix(in srgb, var(--soft-card-inverse) 10%, transparent), 0 1px 2px #0006, 0 10px 24px -8px #00000080, 0 28px 48px -20px #0006;\n}\n\n.soft-card-title, .soft-card-description { margin: 0; }\n.soft-card-description, .soft-card-footer { color: var(--soft-card-muted); }\n"
+    },
+    {
+      "path": "components/lib/utils.ts",
+      "type": "registry:lib",
+      "target": "~/components/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n"
+    }
+  ]
+}

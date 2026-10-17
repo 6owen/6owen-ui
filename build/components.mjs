@@ -27,7 +27,7 @@ for (const [index, item] of catalog.entries()) {
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
-    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/oneko";\n@import "./${item.stylesheet}";\n`,
+    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@import "./${item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
   imports.push(`import Preview${index} from ${JSON.stringify('./' + item.preview)};`)

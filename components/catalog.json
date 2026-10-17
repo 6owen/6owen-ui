@@ -155,10 +155,9 @@
     "title": "Soft Button",
     "category": "Button",
     "description": "Soft surfaces · Base UI · Tailwind CSS",
-    "source": "https://cromma.ai/",
+    "source": "docs/credits.md",
     "aliases": [
-      "button",
-      "cromma-button"
+      "button"
     ],
     "component": "components/ui/soft-button.tsx",
     "stylesheet": "components/ui/soft-button.css",
@@ -200,7 +199,7 @@
     "preview": "components/preview/capsule-button-preview.tsx",
     "exportName": "CapsuleButton",
     "usage": "<CapsuleButton variant=\"primary\" size=\"md\">Button</CapsuleButton>",
-    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost, outline, selected, icon, dashed, glass. Sizes: sm (28px), md (32px), lg (40px), plus icon-sm/icon/icon-lg. All variants appear together with size and disabled controls, matching the Cromma preview. Preserves the original capsule, blur and inset shadows; semantic colors are library extensions. The Hero uses glass explicitly. Legacy default/dark variants and default size remain aliases. See docs/grid-hero.md.",
+    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost, outline, selected, icon, dashed, glass. Sizes: sm (28px), md (32px), lg (40px), plus icon-sm/icon/icon-lg. All variants appear together with size and disabled controls, matching the Soft Button preview. Preserves the original capsule, blur and inset shadows; semantic colors are library extensions. The Hero uses glass explicitly. Legacy default/dark variants and default size remain aliases. See docs/grid-hero.md.",
     "stack": "React, Base UI, CVA and Tailwind CSS",
     "dependencies": [
       "@base-ui/react",
@@ -281,14 +280,14 @@
     "id": "zed-button",
     "title": "Zed Button",
     "category": "Button",
-    "description": "Zed style · Cromma colors · Base UI · Tailwind CSS",
+    "description": "Zed style · Soft colors · Base UI · Tailwind CSS",
     "source": "https://zed.dev/",
     "component": "components/ui/zed-button.tsx",
     "stylesheet": "components/ui/zed-button.css",
     "preview": "components/preview/zed-button-preview.tsx",
     "exportName": "ZedButton",
     "usage": "<ZedButton variant=\"primary\" shortcut=\"D\">Download now</ZedButton>",
-    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost. The four extra tones use the Cromma palette with Zed surfaces; all variants appear together in the preview. Sizes: sm (32px), default (36px). icon and iconPosition support leading or trailing icons. shortcut displays a key hint at widths of 640px and above; the host application owns shortcut handling. Bundles iA Writer Quattro S Regular under SIL OFL; override --zed-button-font to use your own font.",
+    "setup": "Variants: primary, ink, info, warning, danger, secondary, ghost. The four extra tones use the Soft palette with Zed surfaces; all variants appear together in the preview. Sizes: sm (32px), default (36px). icon and iconPosition support leading or trailing icons. shortcut displays a key hint at widths of 640px and above; the host application owns shortcut handling. Bundles iA Writer Quattro S Regular under SIL OFL; override --zed-button-font to use your own font.",
     "dependencies": [
       "@base-ui/react",
       "class-variance-authority",
@@ -361,11 +360,53 @@
     ]
   },
   {
+    "id": "game-button",
+    "title": "Game Button",
+    "category": "Button",
+    "description": "Raised edge · Hover sheen · Tactile press",
+    "source": "docs/tactile.md",
+    "component": "components/ui/game-button.tsx",
+    "stylesheet": "components/ui/game-button.css",
+    "preview": "components/preview/game-button-preview.tsx",
+    "exportName": "GameButton",
+    "usage": "<GameButton variant=\"primary\" size=\"lg\">Refresh</GameButton>",
+    "setup": "Shallow game-button surface with a three-pixel edge, gradient, inset highlights, hover sheen and press. Variants: primary, ink, jade, danger. Sizes: sm 28px, md 32px, lg 36px. Supports native button props/ref, disabled and loading. Preview settings use Customize Card. Montserrat is bundled locally; no runtime dependency beyond React. See docs/tactile.md.",
+    "stack": "React + TypeScript + CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/game-button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/game-button.tsx"
+      },
+      {
+        "path": "components/ui/game-button.css",
+        "type": "registry:file",
+        "target": "~/components/ui/game-button.css"
+      },
+      {
+        "path": "components/ui/tactile-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile-font.css"
+      },
+      {
+        "path": "components/ui/tactile-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile-font.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/tactile.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile.SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "chat-composer",
     "title": "Chat Composer",
     "category": "Chat Input",
     "description": "Capsule chat input · assistant-ui",
-    "source": "https://cromma.ai/",
+    "source": "docs/chat-composer.md",
     "component": "components/ui/chat-composer.tsx",
     "stylesheet": "components/ui/chat-composer.css",
     "preview": "components/preview/chat-composer-preview.tsx",
@@ -406,97 +447,136 @@
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
       }
-    ],
-    "aliases": [
-      "cromma-composer"
     ]
   },
   {
-    "id": "cromma-bubble",
-    "title": "Cromma Bubble",
+    "id": "glossy-bubble",
+    "title": "Glossy Bubble",
     "category": "Bubble",
     "description": "Original SVG tails · Nine-layer gradients",
-    "source": "https://cromma.ai/#network",
-    "component": "components/ui/cromma-bubble.tsx",
-    "stylesheet": "components/ui/cromma-bubble.css",
-    "preview": "components/preview/cromma-bubble-preview.tsx",
-    "exportName": "CrommaBubble",
-    "usage": "<CrommaBubble side=\"outgoing\">Can you send a mobile version with it?</CrommaBubble>",
-    "setup": "Direct React port of Cromma’s network chat bubble drawing: original 20px smoothed corners, filleted cubic tail, nine SVG paint layers, 15px/10px padding, 13px/22px Montserrat text and light/dark palettes. Use side=\"incoming\" or \"outgoing\" and tail={false} for a capsule without a tail. Children, DOM props, className, style and ref are supported. Measures its content with ResizeObserver so wrapping and dynamic text retain the original shape. Original font and OFL notice are bundled. See docs/cromma-network.md.",
+    "source": "docs/glossy-chat.md",
+    "component": "components/ui/glossy-bubble.tsx",
+    "stylesheet": "components/ui/glossy-bubble.css",
+    "preview": "components/preview/glossy-bubble-preview.tsx",
+    "exportName": "GlossyBubble",
+    "usage": "<GlossyBubble side=\"outgoing\">Can you send a mobile version with it?</GlossyBubble>",
+    "setup": "Direct React port of the reference site’s network chat bubble drawing: original 20px smoothed corners, filleted cubic tail, nine SVG paint layers, 15px/10px padding, 13px/22px Montserrat text and light/dark palettes. Use side=\"incoming\" or \"outgoing\" and tail={false} for a capsule without a tail. Children, DOM props, className, style and ref are supported. Measures its content with ResizeObserver so wrapping and dynamic text retain the original shape. Original font and OFL notice are bundled. See docs/glossy-chat.md.",
     "stack": "React and layered SVG",
     "dependencies": [],
     "files": [
       {
-        "path": "components/ui/cromma-bubble.tsx",
+        "path": "components/ui/glossy-bubble.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-bubble.tsx"
+        "target": "~/components/ui/glossy-bubble.tsx"
       },
       {
-        "path": "components/ui/cromma-bubble.css",
+        "path": "components/ui/glossy-bubble.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-bubble.css"
+        "target": "~/components/ui/glossy-bubble.css"
       },
       {
-        "path": "components/ui/cromma-bubble-geometry.ts",
+        "path": "components/ui/glossy-bubble-geometry.ts",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-bubble-geometry.ts"
+        "target": "~/components/ui/glossy-bubble-geometry.ts"
       },
       {
-        "path": "components/ui/cromma-network-font.css",
+        "path": "components/ui/glossy-chat-font.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network-font.css"
+        "target": "~/components/ui/glossy-chat-font.css"
       },
       {
-        "path": "components/ui/cromma-network-font.LICENSE.txt",
+        "path": "components/ui/glossy-chat-font.LICENSE.txt",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+        "target": "~/components/ui/glossy-chat-font.LICENSE.txt"
       },
       {
-        "path": "components/ui/cromma-network.SOURCES.md",
+        "path": "components/ui/glossy-chat.SOURCES.md",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network.SOURCES.md"
+        "target": "~/components/ui/glossy-chat.SOURCES.md"
       }
     ]
   },
   {
-    "id": "cromma-avatar",
-    "title": "Cromma Avatar",
+    "id": "glass-avatar",
+    "title": "Glass Avatar",
     "category": "Avatar",
     "description": "Porthole faces · Person and AI variants",
-    "source": "https://cromma.ai/#network",
-    "component": "components/ui/cromma-avatar.tsx",
-    "stylesheet": "components/ui/cromma-avatar.css",
-    "preview": "components/preview/cromma-avatar-preview.tsx",
-    "exportName": "CrommaAvatar",
-    "usage": "<CrommaAvatar src=\"/avatar.webp\" name=\"Maya\" size={52} />",
-    "setup": "Extracted from Cromma’s network-memory-faces. Preserves the exponent-4.5 superellipse with 128 cubic segments, original aspect ratio, beveled outer edge and viewport shading. kind=\"bot\" adds the original glass, inner ring and genuinely transparent top slot with edge lighting. size uses the original nominal size (rendered height is size + 4px); default 52 matches the reference pair. Supports person/bot, custom src, name, alt, loading, DOM props, ref and light/dark tokens. Demo images use a replacement project portrait and a locally drawn robot; provide your own src when installing. See docs/cromma-network.md.",
+    "source": "docs/glossy-chat.md",
+    "component": "components/ui/glass-avatar.tsx",
+    "stylesheet": "components/ui/glass-avatar.css",
+    "preview": "components/preview/glass-avatar-preview.tsx",
+    "exportName": "GlassAvatar",
+    "usage": "<GlassAvatar src=\"/avatar.webp\" name=\"Maya\" size={52} />",
+    "setup": "Extracted from the reference site’s network-memory-faces. Preserves the exponent-4.5 superellipse with 128 cubic segments, original aspect ratio, beveled outer edge and viewport shading. kind=\"bot\" adds the original glass, inner ring and genuinely transparent top slot with edge lighting. size uses the original nominal size (rendered height is size + 4px); default 52 matches the reference pair. Supports person/bot, custom src, name, alt, loading, DOM props, ref and light/dark tokens. Demo images use a replacement project portrait and a locally drawn robot; provide your own src when installing. See docs/glossy-chat.md.",
     "stack": "React and layered SVG",
     "dependencies": [],
     "files": [
       {
-        "path": "components/ui/cromma-avatar.tsx",
+        "path": "components/ui/glass-avatar.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-avatar.tsx"
+        "target": "~/components/ui/glass-avatar.tsx"
       },
       {
-        "path": "components/ui/cromma-avatar.css",
+        "path": "components/ui/glass-avatar.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-avatar.css"
+        "target": "~/components/ui/glass-avatar.css"
       },
       {
-        "path": "components/ui/cromma-network-font.css",
+        "path": "components/ui/glossy-chat-font.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network-font.css"
+        "target": "~/components/ui/glossy-chat-font.css"
       },
       {
-        "path": "components/ui/cromma-network-font.LICENSE.txt",
+        "path": "components/ui/glossy-chat-font.LICENSE.txt",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network-font.LICENSE.txt"
+        "target": "~/components/ui/glossy-chat-font.LICENSE.txt"
       },
       {
-        "path": "components/ui/cromma-network.SOURCES.md",
+        "path": "components/ui/glossy-chat.SOURCES.md",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-network.SOURCES.md"
+        "target": "~/components/ui/glossy-chat.SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "porthole-avatar",
+    "title": "Porthole Avatar",
+    "category": "Avatar",
+    "description": "Porthole portrait · Inset frame · Glass reflection",
+    "source": "docs/tactile.md",
+    "component": "components/ui/porthole-avatar.tsx",
+    "stylesheet": "components/ui/porthole-avatar.css",
+    "preview": "components/preview/porthole-avatar-preview.tsx",
+    "exportName": "PortholeAvatar",
+    "usage": "<PortholeAvatar src=\"/portrait.webp\" name=\"Alex Rivera\" size={88} />",
+    "setup": "Extracted from the boarding-pass avatar: original 66 × 88px frame, 5px inset, superellipse corners, layered inner shadows and diagonal glass. Supports src, name, alt, height via size, glass, loading, objectPosition, fallback and span props/ref. Photo, empty and initials examples use Customize Card. Preview portraits are local replacement images. See docs/tactile.md.",
+    "stack": "React + TypeScript + CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/porthole-avatar.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/porthole-avatar.tsx"
+      },
+      {
+        "path": "components/ui/porthole-avatar.css",
+        "type": "registry:file",
+        "target": "~/components/ui/porthole-avatar.css"
+      },
+      {
+        "path": "components/ui/tactile-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile-font.css"
+      },
+      {
+        "path": "components/ui/tactile-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile-font.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/tactile.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/tactile.SOURCES.md"
       }
     ]
   },
@@ -1295,17 +1375,17 @@
     ]
   },
   {
-    "id": "cromma-card",
-    "title": "Cromma Card",
+    "id": "soft-card",
+    "title": "Soft Card",
     "category": "Card",
-    "description": "Cromma popover surface · Soft layered shadow",
-    "source": "https://cromma.ai/",
-    "component": "components/ui/cromma-card.tsx",
-    "stylesheet": "components/ui/cromma-card.css",
-    "preview": "components/preview/cromma-card-preview.tsx",
-    "exportName": "CrommaCard",
-    "usage": "<CrommaCard><p className=\"p-3\">Your content</p></CrommaCard>",
-    "setup": "The third Card style, extracted from Chat Composer’s target menu. Keeps its 12px radius, 4px outer padding, fine border, off-white surface and original layered shadow. Compose CrommaCardHeader, CrommaCardTitle, CrommaCardDescription, CrommaCardContent and CrommaCardFooter. All parts forward refs and DOM props for Base UI Popup render composition. Includes light/dark tokens. Content is supplied by the host; the preview uses mock notes and a local flower SVG. No assistant-ui runtime is required. See docs/cromma-card.md.",
+    "description": "Soft popover surface · Soft layered shadow",
+    "source": "docs/soft-card.md",
+    "component": "components/ui/soft-card.tsx",
+    "stylesheet": "components/ui/soft-card.css",
+    "preview": "components/preview/soft-card-preview.tsx",
+    "exportName": "SoftCard",
+    "usage": "<SoftCard><p className=\"p-3\">Your content</p></SoftCard>",
+    "setup": "The third Card style, extracted from Chat Composer’s target menu. Keeps its 12px radius, 4px outer padding, fine border, off-white surface and original layered shadow. Compose SoftCardHeader, SoftCardTitle, SoftCardDescription, SoftCardContent and SoftCardFooter. All parts forward refs and DOM props for Base UI Popup render composition. Includes light/dark tokens. Content is supplied by the host; the preview uses mock notes and a local flower SVG. No assistant-ui runtime is required. See docs/soft-card.md.",
     "stack": "React and Tailwind CSS; composable card surface",
     "dependencies": [
       "clsx",
@@ -1313,14 +1393,14 @@
     ],
     "files": [
       {
-        "path": "components/ui/cromma-card.tsx",
+        "path": "components/ui/soft-card.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/cromma-card.tsx"
+        "target": "~/components/ui/soft-card.tsx"
       },
       {
-        "path": "components/ui/cromma-card.css",
+        "path": "components/ui/soft-card.css",
         "type": "registry:file",
-        "target": "~/components/ui/cromma-card.css"
+        "target": "~/components/ui/soft-card.css"
       },
       {
         "path": "components/lib/utils.ts",
@@ -1366,354 +1446,354 @@
     ]
   },
   {
-    "id": "oneko",
-    "title": "Oneko",
+    "id": "pixel-cat",
+    "title": "Pixel Cat",
     "category": "Cursor",
     "description": "Pixel companion · 24 coats · A little personality",
-    "source": "docs/oneko.md",
-    "component": "components/ui/oneko.tsx",
-    "stylesheet": "components/ui/oneko.css",
-    "preview": "components/preview/oneko-preview.tsx",
-    "exportName": "Oneko",
-    "usage": "<Oneko skin=\"calico\" scale={2} speed={10} bubbleText={[\"Hello, human.\", \"Any snacks?\"]} meow={false} />",
-    "setup": "A viewport pet ported from 0xdhrv/oneko. Includes the original movement engine and 24 embedded skins. Configure skin, spriteSrc, scale, speed, followDistance, sleepEnabled, idleThreshold, bubbleText, bubblePlacement, paused, grabbable, laserPointer and keep-out zones. Skins and behavior update without restarting the cat. Render once from a React 19 client component; it mounts its layer on document.body. Sounds are off by default. To enable them, copy assets/oneko/cat-sounds to public/cat-sounds and set meow. The preview cat follows the pointer across the entire page, with live settings in the standard Customize card. Hidden previews remove their cats. The installed component needs no preview files. Source and artwork credits are included.",
+    "source": "docs/pixel-cat.md",
+    "component": "components/ui/pixel-cat.tsx",
+    "stylesheet": "components/ui/pixel-cat.css",
+    "preview": "components/preview/pixel-cat-preview.tsx",
+    "exportName": "PixelCat",
+    "usage": "<PixelCat skin=\"calico\" scale={2} speed={10} bubbleText={[\"Hello, human.\", \"Any snacks?\"]} meow={false} />",
+    "setup": "A viewport pet ported from the upstream project by 0xdhrv. Includes the original movement engine and 24 embedded skins. Configure skin, spriteSrc, scale, speed, followDistance, sleepEnabled, idleThreshold, bubbleText, bubblePlacement, paused, grabbable, laserPointer and keep-out zones. Skins and behavior update without restarting the cat. Render once from a React 19 client component; it mounts its layer on document.body. Sounds are off by default. To enable them, copy assets/pixel-cat/cat-sounds to public/cat-sounds and set meow. The preview cat follows the pointer across the entire page, with live settings in the standard Customize card. Hidden previews remove their cats. The installed component needs no preview files. Source and artwork credits are included.",
     "stack": "React + TypeScript",
     "dependencies": [],
     "files": [
       {
-        "path": "components/ui/oneko.tsx",
+        "path": "components/ui/pixel-cat.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/oneko.tsx"
+        "target": "~/components/ui/pixel-cat.tsx"
       },
       {
-        "path": "components/ui/oneko.css",
+        "path": "components/ui/pixel-cat.css",
         "type": "registry:file",
-        "target": "~/components/ui/oneko.css"
+        "target": "~/components/ui/pixel-cat.css"
       },
       {
-        "path": "components/ui/oneko/laser-cursor.tsx",
+        "path": "components/ui/pixel-cat/laser-cursor.tsx",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/laser-cursor.tsx"
+        "target": "~/components/ui/pixel-cat/laser-cursor.tsx"
       },
       {
-        "path": "components/ui/oneko/SKINS.md",
+        "path": "components/ui/pixel-cat/SKINS.md",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/SKINS.md"
+        "target": "~/components/ui/pixel-cat/SKINS.md"
       },
       {
-        "path": "components/ui/oneko/hooks/use-cat-animation.ts",
+        "path": "components/ui/pixel-cat/hooks/use-cat-animation.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/hooks/use-cat-animation.ts"
+        "target": "~/components/ui/pixel-cat/hooks/use-cat-animation.ts"
       },
       {
-        "path": "components/ui/oneko/hooks/use-motion-allowed.ts",
+        "path": "components/ui/pixel-cat/hooks/use-motion-allowed.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/hooks/use-motion-allowed.ts"
+        "target": "~/components/ui/pixel-cat/hooks/use-motion-allowed.ts"
       },
       {
-        "path": "components/ui/oneko/hooks/use-sprite-appearance.ts",
+        "path": "components/ui/pixel-cat/hooks/use-sprite-appearance.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/hooks/use-sprite-appearance.ts"
+        "target": "~/components/ui/pixel-cat/hooks/use-sprite-appearance.ts"
       },
       {
-        "path": "components/ui/oneko/hooks/use-oneko-props-sync.ts",
+        "path": "components/ui/pixel-cat/hooks/use-pixel-cat-props-sync.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/hooks/use-oneko-props-sync.ts"
+        "target": "~/components/ui/pixel-cat/hooks/use-pixel-cat-props-sync.ts"
       },
       {
-        "path": "components/ui/oneko/hooks/use-skin-source.ts",
+        "path": "components/ui/pixel-cat/hooks/use-skin-source.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/hooks/use-skin-source.ts"
+        "target": "~/components/ui/pixel-cat/hooks/use-skin-source.ts"
       },
       {
-        "path": "components/ui/oneko/affection.ts",
+        "path": "components/ui/pixel-cat/affection.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/affection.ts"
+        "target": "~/components/ui/pixel-cat/affection.ts"
       },
       {
-        "path": "components/ui/oneko/animation-loop.ts",
+        "path": "components/ui/pixel-cat/animation-loop.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation-loop.ts"
+        "target": "~/components/ui/pixel-cat/animation-loop.ts"
       },
       {
-        "path": "components/ui/oneko/animation/activity.ts",
+        "path": "components/ui/pixel-cat/animation/activity.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/activity.ts"
+        "target": "~/components/ui/pixel-cat/animation/activity.ts"
       },
       {
-        "path": "components/ui/oneko/animation/attention.ts",
+        "path": "components/ui/pixel-cat/animation/attention.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/attention.ts"
+        "target": "~/components/ui/pixel-cat/animation/attention.ts"
       },
       {
-        "path": "components/ui/oneko/animation/bubbles.ts",
+        "path": "components/ui/pixel-cat/animation/bubbles.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/bubbles.ts"
+        "target": "~/components/ui/pixel-cat/animation/bubbles.ts"
       },
       {
-        "path": "components/ui/oneko/animation/debug-render.ts",
+        "path": "components/ui/pixel-cat/animation/debug-render.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/debug-render.ts"
+        "target": "~/components/ui/pixel-cat/animation/debug-render.ts"
       },
       {
-        "path": "components/ui/oneko/animation/deps.ts",
+        "path": "components/ui/pixel-cat/animation/deps.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/deps.ts"
+        "target": "~/components/ui/pixel-cat/animation/deps.ts"
       },
       {
-        "path": "components/ui/oneko/animation/errand-point.ts",
+        "path": "components/ui/pixel-cat/animation/errand-point.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/errand-point.ts"
+        "target": "~/components/ui/pixel-cat/animation/errand-point.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame.ts",
+        "path": "components/ui/pixel-cat/animation/frame.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/interrupt-idle.ts",
+        "path": "components/ui/pixel-cat/animation/frame/interrupt-idle.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/interrupt-idle.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/interrupt-idle.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/tick-laser.ts",
+        "path": "components/ui/pixel-cat/animation/frame/tick-laser.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/tick-laser.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/tick-laser.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/tick-live-state.ts",
+        "path": "components/ui/pixel-cat/animation/frame/tick-live-state.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/tick-live-state.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/tick-live-state.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/tick-movement.ts",
+        "path": "components/ui/pixel-cat/animation/frame/tick-movement.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/tick-movement.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/tick-movement.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/tick-prelude.ts",
+        "path": "components/ui/pixel-cat/animation/frame/tick-prelude.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/tick-prelude.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/tick-prelude.ts"
       },
       {
-        "path": "components/ui/oneko/animation/frame/tick-sounds.ts",
+        "path": "components/ui/pixel-cat/animation/frame/tick-sounds.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/frame/tick-sounds.ts"
+        "target": "~/components/ui/pixel-cat/animation/frame/tick-sounds.ts"
       },
       {
-        "path": "components/ui/oneko/animation/grid.ts",
+        "path": "components/ui/pixel-cat/animation/grid.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/grid.ts"
+        "target": "~/components/ui/pixel-cat/animation/grid.ts"
       },
       {
-        "path": "components/ui/oneko/animation/idle.ts",
+        "path": "components/ui/pixel-cat/animation/idle.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/idle.ts"
+        "target": "~/components/ui/pixel-cat/animation/idle.ts"
       },
       {
-        "path": "components/ui/oneko/animation/mouse.ts",
+        "path": "components/ui/pixel-cat/animation/mouse.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/mouse.ts"
+        "target": "~/components/ui/pixel-cat/animation/mouse.ts"
       },
       {
-        "path": "components/ui/oneko/animation/movement.ts",
+        "path": "components/ui/pixel-cat/animation/movement.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/movement.ts"
+        "target": "~/components/ui/pixel-cat/animation/movement.ts"
       },
       {
-        "path": "components/ui/oneko/animation/play-types.ts",
+        "path": "components/ui/pixel-cat/animation/play-types.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/play-types.ts"
+        "target": "~/components/ui/pixel-cat/animation/play-types.ts"
       },
       {
-        "path": "components/ui/oneko/animation/play.ts",
+        "path": "components/ui/pixel-cat/animation/play.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/play.ts"
+        "target": "~/components/ui/pixel-cat/animation/play.ts"
       },
       {
-        "path": "components/ui/oneko/animation/sprites.ts",
+        "path": "components/ui/pixel-cat/animation/sprites.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/animation/sprites.ts"
+        "target": "~/components/ui/pixel-cat/animation/sprites.ts"
       },
       {
-        "path": "components/ui/oneko/constants.ts",
+        "path": "components/ui/pixel-cat/constants.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/constants.ts"
+        "target": "~/components/ui/pixel-cat/constants.ts"
       },
       {
-        "path": "components/ui/oneko/controls.ts",
+        "path": "components/ui/pixel-cat/controls.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/controls.ts"
+        "target": "~/components/ui/pixel-cat/controls.ts"
       },
       {
-        "path": "components/ui/oneko/defaults.ts",
+        "path": "components/ui/pixel-cat/defaults.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/defaults.ts"
+        "target": "~/components/ui/pixel-cat/defaults.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/bubble.ts",
+        "path": "components/ui/pixel-cat/debug-controls/bubble.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/bubble.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/bubble.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/force-state.ts",
+        "path": "components/ui/pixel-cat/debug-controls/force-state.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/force-state.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/force-state.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/index.ts",
+        "path": "components/ui/pixel-cat/debug-controls/index.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/index.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/index.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/playback.ts",
+        "path": "components/ui/pixel-cat/debug-controls/playback.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/playback.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/playback.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/position.ts",
+        "path": "components/ui/pixel-cat/debug-controls/position.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/position.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/position.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/speed.ts",
+        "path": "components/ui/pixel-cat/debug-controls/speed.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/speed.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/speed.ts"
       },
       {
-        "path": "components/ui/oneko/debug-controls/ui.ts",
+        "path": "components/ui/pixel-cat/debug-controls/ui.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/debug-controls/ui.ts"
+        "target": "~/components/ui/pixel-cat/debug-controls/ui.ts"
       },
       {
-        "path": "components/ui/oneko/dom.ts",
+        "path": "components/ui/pixel-cat/dom.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/dom.ts"
+        "target": "~/components/ui/pixel-cat/dom.ts"
       },
       {
-        "path": "components/ui/oneko/initial-state.ts",
+        "path": "components/ui/pixel-cat/initial-state.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/initial-state.ts"
+        "target": "~/components/ui/pixel-cat/initial-state.ts"
       },
       {
-        "path": "components/ui/oneko/konami.ts",
+        "path": "components/ui/pixel-cat/konami.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/konami.ts"
+        "target": "~/components/ui/pixel-cat/konami.ts"
       },
       {
-        "path": "components/ui/oneko/laser-cursor-dom.ts",
+        "path": "components/ui/pixel-cat/laser-cursor-dom.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/laser-cursor-dom.ts"
+        "target": "~/components/ui/pixel-cat/laser-cursor-dom.ts"
       },
       {
-        "path": "components/ui/oneko/mood.ts",
+        "path": "components/ui/pixel-cat/mood.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/mood.ts"
+        "target": "~/components/ui/pixel-cat/mood.ts"
       },
       {
-        "path": "components/ui/oneko/obstacle-filters.ts",
+        "path": "components/ui/pixel-cat/obstacle-filters.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/obstacle-filters.ts"
+        "target": "~/components/ui/pixel-cat/obstacle-filters.ts"
       },
       {
-        "path": "components/ui/oneko/pack.ts",
+        "path": "components/ui/pixel-cat/pack.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/pack.ts"
+        "target": "~/components/ui/pixel-cat/pack.ts"
       },
       {
-        "path": "components/ui/oneko/pathfinding.ts",
+        "path": "components/ui/pixel-cat/pathfinding.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/pathfinding.ts"
+        "target": "~/components/ui/pixel-cat/pathfinding.ts"
       },
       {
-        "path": "components/ui/oneko/persistence.ts",
+        "path": "components/ui/pixel-cat/persistence.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/persistence.ts"
+        "target": "~/components/ui/pixel-cat/persistence.ts"
       },
       {
-        "path": "components/ui/oneko/pixel-art.ts",
+        "path": "components/ui/pixel-cat/pixel-art.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/pixel-art.ts"
+        "target": "~/components/ui/pixel-cat/pixel-art.ts"
       },
       {
-        "path": "components/ui/oneko/play-messages.ts",
+        "path": "components/ui/pixel-cat/play-messages.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/play-messages.ts"
+        "target": "~/components/ui/pixel-cat/play-messages.ts"
       },
       {
-        "path": "components/ui/oneko/runtime-config.ts",
+        "path": "components/ui/pixel-cat/runtime-config.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/runtime-config.ts"
+        "target": "~/components/ui/pixel-cat/runtime-config.ts"
       },
       {
-        "path": "components/ui/oneko/seasons.ts",
+        "path": "components/ui/pixel-cat/seasons.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/seasons.ts"
+        "target": "~/components/ui/pixel-cat/seasons.ts"
       },
       {
-        "path": "components/ui/oneko/skin-sheets.json",
+        "path": "components/ui/pixel-cat/skin-sheets.json",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/skin-sheets.json"
+        "target": "~/components/ui/pixel-cat/skin-sheets.json"
       },
       {
-        "path": "components/ui/oneko/skin-classic.json",
+        "path": "components/ui/pixel-cat/skin-classic.json",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/skin-classic.json"
+        "target": "~/components/ui/pixel-cat/skin-classic.json"
       },
       {
-        "path": "components/ui/oneko/skin-ids.json",
+        "path": "components/ui/pixel-cat/skin-ids.json",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/skin-ids.json"
+        "target": "~/components/ui/pixel-cat/skin-ids.json"
       },
       {
-        "path": "components/ui/oneko/skin-catalog.ts",
+        "path": "components/ui/pixel-cat/skin-catalog.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/skin-catalog.ts"
+        "target": "~/components/ui/pixel-cat/skin-catalog.ts"
       },
       {
-        "path": "components/ui/oneko/skins.ts",
+        "path": "components/ui/pixel-cat/skins.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/skins.ts"
+        "target": "~/components/ui/pixel-cat/skins.ts"
       },
       {
-        "path": "components/ui/oneko/start-cat-animation.ts",
+        "path": "components/ui/pixel-cat/start-cat-animation.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/start-cat-animation.ts"
+        "target": "~/components/ui/pixel-cat/start-cat-animation.ts"
       },
       {
-        "path": "components/ui/oneko/teardown.ts",
+        "path": "components/ui/pixel-cat/teardown.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/teardown.ts"
+        "target": "~/components/ui/pixel-cat/teardown.ts"
       },
       {
-        "path": "components/ui/oneko/treats.ts",
+        "path": "components/ui/pixel-cat/treats.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/treats.ts"
+        "target": "~/components/ui/pixel-cat/treats.ts"
       },
       {
-        "path": "components/ui/oneko/types.ts",
+        "path": "components/ui/pixel-cat/types.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/types.ts"
+        "target": "~/components/ui/pixel-cat/types.ts"
       },
       {
-        "path": "components/ui/oneko/zone-runtime.ts",
+        "path": "components/ui/pixel-cat/zone-runtime.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/zone-runtime.ts"
+        "target": "~/components/ui/pixel-cat/zone-runtime.ts"
       },
       {
-        "path": "components/ui/oneko/zones.ts",
+        "path": "components/ui/pixel-cat/zones.ts",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/zones.ts"
+        "target": "~/components/ui/pixel-cat/zones.ts"
       },
       {
-        "path": "components/ui/oneko/LICENSE.txt",
+        "path": "components/ui/pixel-cat/LICENSE.txt",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/LICENSE.txt"
+        "target": "~/components/ui/pixel-cat/LICENSE.txt"
       },
       {
-        "path": "components/ui/oneko/SOURCES.md",
+        "path": "components/ui/pixel-cat/SOURCES.md",
         "type": "registry:file",
-        "target": "~/components/ui/oneko/SOURCES.md"
+        "target": "~/components/ui/pixel-cat/SOURCES.md"
       }
     ]
   },

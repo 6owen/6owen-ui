@@ -1,0 +1,15 @@
+.pixel-cat-demo { padding: 20px; width: 100%; }
+.pixel-cat-preview-stage { position: relative; height: 260px; }
+.pixel-cat-preview-sprite { position: absolute; left: calc(50% - 16px); top: calc(50% - 16px); width: 32px; height: 32px; background-size: 256px 128px; background-position: -96px -96px; image-rendering: pixelated; transform: scale(2); }
+.pixel-cat-preview-hint { position: absolute; inset: auto 12px 12px; margin: 0; text-align: center; color: #888; font-size: 12px; }
+.pixel-cat-demo .preview-customize { margin-top: 24px; }
+.pixel-cat-thoughts { grid-column: 1 / -1; display: grid; gap: 10px; padding: 14px; background: var(--silk-cell); color: var(--silk-label); border-radius: 6px; font-size: 13px; }
+.pixel-cat-thoughts > span { display: flex; justify-content: space-between; }
+.pixel-cat-thoughts small { font-size: 11px; color: var(--customize-card-muted); }
+.pixel-cat-thoughts textarea { width: 100%; min-height: 60px; padding: 8px 10px; border: 1px solid var(--customize-card-border); border-radius: 5px; color: var(--silk-value); background: var(--customize-card-surface); font: inherit; line-height: 1.6; resize: vertical; }
+.pixel-cat-customize-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 6px 2px 0; }
+.pixel-cat-customize-footer button { padding: 5px 9px; border-radius: 5px; color: var(--customize-card-muted); background: transparent; border: 0; font: inherit; font-size: 12px; cursor: pointer; }
+.pixel-cat-customize-footer button:hover { color: var(--silk-value); background: var(--silk-cell); }
+.pixel-cat-customize-footer button:focus-visible, .pixel-cat-thoughts textarea:focus-visible { outline: 2px solid var(--silk-label); outline-offset: 3px; }
+.pixel-cat-demo.compact { padding: 0; }
+@media (max-width: 540px) { .pixel-cat-demo { padding: 12px; } .pixel-cat-preview-stage { height: 220px; } }

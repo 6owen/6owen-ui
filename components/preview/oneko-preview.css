@@ -1,0 +1,15 @@
+.oneko-demo { padding: 20px; width: 100%; }
+.oneko-preview-stage { position: relative; height: 260px; }
+.oneko-preview-sprite { position: absolute; left: calc(50% - 16px); top: calc(50% - 16px); width: 32px; height: 32px; background-size: 256px 128px; background-position: -96px -96px; image-rendering: pixelated; transform: scale(2); }
+.oneko-preview-hint { position: absolute; inset: auto 12px 12px; margin: 0; text-align: center; color: #888; font-size: 12px; }
+.oneko-demo .preview-customize { margin-top: 24px; }
+.oneko-thoughts { grid-column: 1 / -1; display: grid; gap: 10px; padding: 14px; background: var(--silk-cell); color: var(--silk-label); border-radius: 6px; font-size: 13px; }
+.oneko-thoughts > span { display: flex; justify-content: space-between; }
+.oneko-thoughts small { font-size: 11px; color: var(--customize-card-muted); }
+.oneko-thoughts textarea { width: 100%; min-height: 60px; padding: 8px 10px; border: 1px solid var(--customize-card-border); border-radius: 5px; color: var(--silk-value); background: var(--customize-card-surface); font: inherit; line-height: 1.6; resize: vertical; }
+.oneko-customize-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 6px 2px 0; }
+.oneko-customize-footer button { padding: 5px 9px; border-radius: 5px; color: var(--customize-card-muted); background: transparent; border: 0; font: inherit; font-size: 12px; cursor: pointer; }
+.oneko-customize-footer button:hover { color: var(--silk-value); background: var(--silk-cell); }
+.oneko-customize-footer button:focus-visible, .oneko-thoughts textarea:focus-visible { outline: 2px solid var(--silk-label); outline-offset: 3px; }
+.oneko-demo.compact { padding: 0; }
+@media (max-width: 540px) { .oneko-demo { padding: 12px; } .oneko-preview-stage { height: 220px; } }

@@ -1,0 +1,6 @@
+.leaf-book-demo { width: 100%; padding: 20px; }
+.leaf-book-demo .leaf-book { --leaf-book-height: 620px; }
+.leaf-book-demo .preview-customize { margin-top: 24px; }
+.leaf-book-demo.compact { padding: 0; }
+.leaf-book-demo.compact .leaf-book { --leaf-book-height: 320px; }
+@media (max-width: 540px) { .leaf-book-demo { padding: 12px; } .leaf-book-demo:not(.compact) .leaf-book { --leaf-book-height: 440px; } }

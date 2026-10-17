@@ -1,0 +1,40 @@
+@import "./leaf-book-font.css";
+
+.leaf-book {
+  --leaf-book-background: #fff;
+  --leaf-book-ink: #181818;
+  position: relative;
+  width: 100%;
+  height: var(--leaf-book-height, 660px);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--leaf-book-background);
+  color: var(--leaf-book-ink);
+  border-radius: 14px;
+}
+.leaf-book *, .leaf-book *::before, .leaf-book *::after { box-sizing: border-box; }
+.leaf-book:focus { outline: none; }
+.leaf-book:focus-visible { outline: 2px solid var(--leaf-book-ink); outline-offset: 4px; }
+.leaf-book-stage { position: absolute; inset: 0; touch-action: pan-y; }
+.leaf-book[data-controls="true"] .leaf-book-stage { bottom: 64px; }
+.leaf-book[data-controls="true"] .leaf-book-images { bottom: calc(12% + 64px); }
+.leaf-book-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.leaf-book-stage.is-dragging canvas { cursor: grabbing; }
+.leaf-book-images { position: absolute; inset: 12% 10%; display: flex; align-items: center; justify-content: center; }
+.leaf-book-page { display: grid; place-items: center; width: 50%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+.leaf-book-page img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 8px 18px #0002; }
+.leaf-book-page:disabled { cursor: default; }
+.leaf-book-page:focus-visible { outline: 2px solid var(--leaf-book-ink); outline-offset: 4px; }
+.leaf-book-images.is-cover .leaf-book-page { width: 100%; }
+.leaf-book-blank { background: #fff; box-shadow: 0 8px 18px #0001; }
+.leaf-book-loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--leaf-book-background); z-index: 3; font: 12px/1.4 "Leaf Book Manrope", system-ui, sans-serif; }
+.leaf-book-controls { position: absolute; z-index: 4; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); padding: 4px; border: 1px solid #e6e6e6; border-radius: 12px; background: var(--leaf-book-background); box-shadow: 0 2px 6px #00000006; color: var(--leaf-book-ink); font: 11px/1.2 "Leaf Book Manrope", system-ui, sans-serif; }
+.leaf-book-controls button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; transition: background-color .15s; }
+.leaf-book-controls button:hover:not(:disabled) { background: #f1f1f1; }
+.leaf-book-controls button:active:not(:disabled) { background: #e8e8e8; }
+.leaf-book-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.leaf-book-controls button:disabled { opacity: .25; cursor: default; }
+.leaf-book-controls svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.leaf-book-position { min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.leaf-book-controls-divider { width: 1px; height: 16px; margin: 0 2px; background: #e6e6e6; }
+.leaf-book-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

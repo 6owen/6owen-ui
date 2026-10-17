@@ -1,0 +1,120 @@
+{
+  "source": "Summer, collected.html (user-provided local file)",
+  "sourceSha256": "f81cdd98dc7e6f9bccf9effb75a3364d7381a3f8a1c8dca70d2502c2de8d8870",
+  "assets": [
+    {
+      "file": "page-01.webp",
+      "mime": "image/webp",
+      "bytes": 320238,
+      "sha256": "ab753848bd34471bc5f1418b787d5dd64234076b9aa1bace381b136f0470e734"
+    },
+    {
+      "file": "page-02.webp",
+      "mime": "image/webp",
+      "bytes": 420332,
+      "sha256": "b162cba1452a959de689807b8499856a88c9c3621ecec33d597cf413013b5ec5"
+    },
+    {
+      "file": "page-03.webp",
+      "mime": "image/webp",
+      "bytes": 453230,
+      "sha256": "01b7658c417c76c479571a8a71d450bd5c485c6cc00b04ddfdbda9ab718cf9ed"
+    },
+    {
+      "file": "page-04.webp",
+      "mime": "image/webp",
+      "bytes": 359056,
+      "sha256": "8de6ae7673caff1dfcc754be40d3559dbf7aaeba6fdd93142f2df548b243e7f6"
+    },
+    {
+      "file": "page-05.webp",
+      "mime": "image/webp",
+      "bytes": 436418,
+      "sha256": "65de8e48186201a8bed367015cf5d70d2f02f6f9414e5aa3803b37f92b69f48a"
+    },
+    {
+      "file": "page-06.webp",
+      "mime": "image/webp",
+      "bytes": 431340,
+      "sha256": "9ef8782d490e40588945d23b285a8427c2d53472064e7182cee3bddaf5c71897"
+    },
+    {
+      "file": "page-07.webp",
+      "mime": "image/webp",
+      "bytes": 543260,
+      "sha256": "77865f6365e9c3445cf4cbe4e098a49674f9346efea14b129fe676ac9a7a1352"
+    },
+    {
+      "file": "page-08.webp",
+      "mime": "image/webp",
+      "bytes": 418180,
+      "sha256": "d0c4623b1ba858ba27973ab7a73f79b32d5e09a7842d2bb552b46abc6f08e3aa"
+    },
+    {
+      "file": "page-09.webp",
+      "mime": "image/webp",
+      "bytes": 424354,
+      "sha256": "e5b2b85266e19274706c06298aeb922e045b717c5a4741d2a5cf3d3eb8ecf71f"
+    },
+    {
+      "file": "page-10.webp",
+      "mime": "image/webp",
+      "bytes": 421268,
+      "sha256": "fcf41aa65fac0e80e2a017ad4ab01c429e5efbb59efd2feb7ab7ea40bbf090a4"
+    },
+    {
+      "file": "cover.webp",
+      "mime": "image/webp",
+      "bytes": 20830,
+      "sha256": "62d181ee1cde3972b1633a1b7bfe611635f64625650fa814d4aad54f97312a7c"
+    },
+    {
+      "file": "back-cover.webp",
+      "mime": "image/webp",
+      "bytes": 5596,
+      "sha256": "589ca6c76e35360b3e38efcf0bd7ce86b04eaa22e13096654b924e9ecfaf9a0e"
+    },
+    {
+      "file": "linen-relief.png",
+      "mime": "image/png",
+      "bytes": 2062243,
+      "sha256": "9010fb59f75c25f2efef7cc65c652b8f43cb957c89980e9c7573037a58286fdf"
+    },
+    {
+      "file": "surface-mask.png",
+      "mime": "image/png",
+      "bytes": 64022,
+      "sha256": "215339edd0fa92eb071bf9ee1b1dd9d07b41625c0cf20a38c1ad150f427a3e38"
+    },
+    {
+      "file": "backSurface-mask.png",
+      "mime": "image/png",
+      "bytes": 39128,
+      "sha256": "571a027c06fddbe180685971eba82a1fd59205afaaeec6b791784298deef6165"
+    },
+    {
+      "file": "paper-soft.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 19027,
+      "sha256": "6ed72c2a5e5f82e7a7109c5eecf5d03491e8df1bef7703d6dd53e303a7dd9103"
+    },
+    {
+      "file": "paper-classic.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 22109,
+      "sha256": "91dbd3e557586a5ff8bb423f8170b0cabfc06230c1744f8fe1b38e06cf76b980"
+    },
+    {
+      "file": "paper-magazine.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 16406,
+      "sha256": "64140e821cd26865f6d557ca4303b122a1af33a2de5068d93dc2107d678d81bc"
+    },
+    {
+      "file": "paper-card.mp3",
+      "mime": "audio/mpeg",
+      "bytes": 19542,
+      "sha256": "df1ca5746033fc2856290b1dd0ae51cb5fc0dfcae415d4490455f92c417cad0e"
+    }
+  ]
+}

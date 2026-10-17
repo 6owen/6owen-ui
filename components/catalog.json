@@ -835,6 +835,60 @@
     ]
   },
   {
+    "id": "leaf-book",
+    "title": "Leaf Book",
+    "category": "Book",
+    "description": "Clothbound cover · Curved paper · Studio light",
+    "source": "docs/leaf-book.md",
+    "component": "components/ui/leaf-book.tsx",
+    "stylesheet": "components/ui/leaf-book.css",
+    "preview": "components/preview/leaf-book-preview.tsx",
+    "exportName": "LeafBook",
+    "usage": "<LeafBook title=\"My collection\" cover=\"/cover.webp\" pages={[{ src: \"/page-1.webp\", alt: \"First photograph\" }, { src: \"/page-2.webp\", alt: \"Second photograph\" }]} />",
+    "setup": "Extracted from the user-provided Summer, collected.html Leaf edition. Preserves its Three.js cover, linen relief, curved 128 × 40 page mesh, drag release, studio lighting and optional paper audio. Click the cover to open, then click or drag pages to turn. A compact bottom bar offers previous, next and close actions with a page counter; controls=false hides it. Binding, lighting, shadow and sound settings stay in the standard Customize card. Arrow keys, Space, Home and End work inside the focused book. Accepts cover, backCover, pages with alt text, surface/backSurface, binding, staging, pageLight, pageGloss, shadows and optional audio sources. Ref exposes next, previous, goTo (zero-based page index) and close. Renders on demand, loads when visible and disposes scene/audio resources on unmount; image navigation remains available without WebGL. The local demo retains all ten pages and original cover assets; supply your own images when installing. See docs/leaf-book.md.",
+    "stack": "React, Three.js and scoped CSS",
+    "dependencies": [
+      "three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/leaf-book.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/leaf-book.tsx"
+      },
+      {
+        "path": "components/ui/leaf-book.css",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book.css"
+      },
+      {
+        "path": "components/ui/leaf-book-engine.js",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book-engine.js"
+      },
+      {
+        "path": "components/ui/leaf-book-engine.d.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book-engine.d.ts"
+      },
+      {
+        "path": "components/ui/leaf-book-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book-font.css"
+      },
+      {
+        "path": "components/ui/leaf-book.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/leaf-book.SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/leaf-book.SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "silk",
     "title": "Silk",
     "category": "Background",
@@ -1308,6 +1362,358 @@
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "oneko",
+    "title": "Oneko",
+    "category": "Cursor",
+    "description": "Pixel companion · 24 coats · A little personality",
+    "source": "docs/oneko.md",
+    "component": "components/ui/oneko.tsx",
+    "stylesheet": "components/ui/oneko.css",
+    "preview": "components/preview/oneko-preview.tsx",
+    "exportName": "Oneko",
+    "usage": "<Oneko skin=\"calico\" scale={2} speed={10} bubbleText={[\"Hello, human.\", \"Any snacks?\"]} meow={false} />",
+    "setup": "A viewport pet ported from 0xdhrv/oneko. Includes the original movement engine and 24 embedded skins. Configure skin, spriteSrc, scale, speed, followDistance, sleepEnabled, idleThreshold, bubbleText, bubblePlacement, paused, grabbable, laserPointer and keep-out zones. Skins and behavior update without restarting the cat. Render once from a React 19 client component; it mounts its layer on document.body. Sounds are off by default. To enable them, copy assets/oneko/cat-sounds to public/cat-sounds and set meow. The preview cat follows the pointer across the entire page, with live settings in the standard Customize card. Hidden previews remove their cats. The installed component needs no preview files. Source and artwork credits are included.",
+    "stack": "React + TypeScript",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/oneko.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/oneko.tsx"
+      },
+      {
+        "path": "components/ui/oneko.css",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko.css"
+      },
+      {
+        "path": "components/ui/oneko/laser-cursor.tsx",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/laser-cursor.tsx"
+      },
+      {
+        "path": "components/ui/oneko/SKINS.md",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/SKINS.md"
+      },
+      {
+        "path": "components/ui/oneko/hooks/use-cat-animation.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/hooks/use-cat-animation.ts"
+      },
+      {
+        "path": "components/ui/oneko/hooks/use-motion-allowed.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/hooks/use-motion-allowed.ts"
+      },
+      {
+        "path": "components/ui/oneko/hooks/use-sprite-appearance.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/hooks/use-sprite-appearance.ts"
+      },
+      {
+        "path": "components/ui/oneko/hooks/use-oneko-props-sync.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/hooks/use-oneko-props-sync.ts"
+      },
+      {
+        "path": "components/ui/oneko/hooks/use-skin-source.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/hooks/use-skin-source.ts"
+      },
+      {
+        "path": "components/ui/oneko/affection.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/affection.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation-loop.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation-loop.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/activity.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/activity.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/attention.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/attention.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/bubbles.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/bubbles.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/debug-render.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/debug-render.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/deps.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/deps.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/errand-point.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/errand-point.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/interrupt-idle.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/interrupt-idle.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/tick-laser.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/tick-laser.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/tick-live-state.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/tick-live-state.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/tick-movement.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/tick-movement.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/tick-prelude.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/tick-prelude.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/frame/tick-sounds.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/frame/tick-sounds.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/grid.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/grid.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/idle.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/idle.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/mouse.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/mouse.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/movement.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/movement.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/play-types.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/play-types.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/play.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/play.ts"
+      },
+      {
+        "path": "components/ui/oneko/animation/sprites.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/animation/sprites.ts"
+      },
+      {
+        "path": "components/ui/oneko/constants.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/constants.ts"
+      },
+      {
+        "path": "components/ui/oneko/controls.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/controls.ts"
+      },
+      {
+        "path": "components/ui/oneko/defaults.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/defaults.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/bubble.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/bubble.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/force-state.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/force-state.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/index.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/index.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/playback.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/playback.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/position.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/position.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/speed.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/speed.ts"
+      },
+      {
+        "path": "components/ui/oneko/debug-controls/ui.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/debug-controls/ui.ts"
+      },
+      {
+        "path": "components/ui/oneko/dom.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/dom.ts"
+      },
+      {
+        "path": "components/ui/oneko/initial-state.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/initial-state.ts"
+      },
+      {
+        "path": "components/ui/oneko/konami.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/konami.ts"
+      },
+      {
+        "path": "components/ui/oneko/laser-cursor-dom.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/laser-cursor-dom.ts"
+      },
+      {
+        "path": "components/ui/oneko/mood.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/mood.ts"
+      },
+      {
+        "path": "components/ui/oneko/obstacle-filters.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/obstacle-filters.ts"
+      },
+      {
+        "path": "components/ui/oneko/pack.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/pack.ts"
+      },
+      {
+        "path": "components/ui/oneko/pathfinding.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/pathfinding.ts"
+      },
+      {
+        "path": "components/ui/oneko/persistence.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/persistence.ts"
+      },
+      {
+        "path": "components/ui/oneko/pixel-art.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/pixel-art.ts"
+      },
+      {
+        "path": "components/ui/oneko/play-messages.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/play-messages.ts"
+      },
+      {
+        "path": "components/ui/oneko/runtime-config.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/runtime-config.ts"
+      },
+      {
+        "path": "components/ui/oneko/seasons.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/seasons.ts"
+      },
+      {
+        "path": "components/ui/oneko/skin-sheets.json",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/skin-sheets.json"
+      },
+      {
+        "path": "components/ui/oneko/skin-classic.json",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/skin-classic.json"
+      },
+      {
+        "path": "components/ui/oneko/skin-ids.json",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/skin-ids.json"
+      },
+      {
+        "path": "components/ui/oneko/skin-catalog.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/skin-catalog.ts"
+      },
+      {
+        "path": "components/ui/oneko/skins.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/skins.ts"
+      },
+      {
+        "path": "components/ui/oneko/start-cat-animation.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/start-cat-animation.ts"
+      },
+      {
+        "path": "components/ui/oneko/teardown.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/teardown.ts"
+      },
+      {
+        "path": "components/ui/oneko/treats.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/treats.ts"
+      },
+      {
+        "path": "components/ui/oneko/types.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/types.ts"
+      },
+      {
+        "path": "components/ui/oneko/zone-runtime.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/zone-runtime.ts"
+      },
+      {
+        "path": "components/ui/oneko/zones.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/zones.ts"
+      },
+      {
+        "path": "components/ui/oneko/LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/LICENSE.txt"
+      },
+      {
+        "path": "components/ui/oneko/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/oneko/SOURCES.md"
       }
     ]
   },

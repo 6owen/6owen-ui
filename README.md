@@ -75,6 +75,7 @@ Components
   Book
     Paper Book
     Sketchbook
+    Leaf Book
   Background
     Animated
       Silk
@@ -98,6 +99,7 @@ Components
     Cromma Card
     Texture Card
   Cursor
+    Oneko
     Curly Cursor
     Mouse Tail GSAP
     Mouse Tail
@@ -233,3 +235,11 @@ The documentation framework is adapted from [Transitions.dev](https://github.com
 [Cromma Bubble and Avatar](docs/cromma-network.md) are extracted from Cromma’s network section. Bubble preserves the actual cubic tail and all nine SVG paint layers. Avatar preserves the original person/AI porthole outlines, bevels, glass and transparent AI slot. Both bundle the original Montserrat font and light/dark colors. The demos use a replacement project portrait and a locally drawn robot. Preview: `detail.html?t=cromma-bubble` and `detail.html?t=cromma-avatar`; registry: `r/cromma-bubble.json` and `r/cromma-avatar.json`.
 
 Run `npm run test:cromma-network` to check live-source outline fixtures, responsive bubble redraws, observer cleanup, image replacement and independent SVG references.
+
+## Leaf Book
+
+[Leaf Book](docs/leaf-book.md) extracts the supplied **Summer, collected. · Leaf** edition into a reusable React component with its original Three.js clothbound cover, curved sheets, studio lighting, drag gestures and optional paper sounds. Its preview includes the supplied ten-page collection; the registry contains the component, renderer, font and license notices. Provide your own image URLs to install it. Preview: `detail.html?t=leaf-book`; install: `r/leaf-book.json`. Run `npm run test:leaf-book` for geometry and reader lifecycle checks.
+
+## Oneko
+
+[Oneko](docs/oneko.md) ports [0xdhrv/oneko](https://github.com/0xdhrv/oneko) into the Cursor collection, including the original pixel-cat engine, 24 embedded coats, thoughts, naps, touch input, petting, optional sounds and keep-out zones. The preview cat follows the pointer across the whole page; the standard Customize card offers live settings and JSX export. The installable React 19 component mounts directly in your app. Preview: `detail.html?t=oneko`; install: `r/oneko.json`. Run `npm run test:oneko` for lifecycle, interaction, skin and accessibility checks.

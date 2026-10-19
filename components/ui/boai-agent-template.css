@@ -128,10 +128,10 @@
   color-scheme:dark;
 }
 .boai-agent-template :where(*,::before,::after) { box-sizing:border-box }
-.boai-agent-template :where(button,input,textarea,select) { font:inherit;color:inherit;margin:0 }
-.boai-agent-template :where(button) { cursor:pointer }
-.boai-agent-template :where(button:disabled,input:disabled,select:disabled,textarea:disabled) { cursor:not-allowed;opacity:.5 }
-.boai-agent-template :where(button,input,textarea,select,[tabindex]):focus-visible { outline:2px solid var(--boai-agent-ring);outline-offset:2px }
+.boai-agent-template:where(:not(.tonal-workspace-skin)) :where(button,input,textarea,select) { font:inherit;color:inherit;margin:0 }
+.boai-agent-template:where(:not(.tonal-workspace-skin)) :where(button) { cursor:pointer }
+.boai-agent-template:where(:not(.tonal-workspace-skin)) :where(button:disabled,input:disabled,select:disabled,textarea:disabled) { cursor:not-allowed;opacity:.5 }
+.boai-agent-template:where(:not(.tonal-workspace-skin)) :where(button,input,textarea,select,[tabindex]):focus-visible { outline:2px solid var(--boai-agent-ring);outline-offset:2px }
 .boai-agent-template :where(h2,h3,h4,p) { margin:0 }
 .boai-agent-template :where(svg) { flex-shrink:0;vertical-align:middle }
 .boai-agent-template :where(strong) { font-weight:500 }

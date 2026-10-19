@@ -11,15 +11,16 @@ import "./boai-agent-template.css"
  * All styling and theme tokens are scoped to .boai-agent-template.
  */
 export type BoaiAgentTheme = "auto" | "light" | "dark"
-export type BoaiAgentPage = "conversations" | "schedules" | "library" | "settings"
+export type BoaiAgentPage = "dashboard" | "conversations" | "schedules" | "library" | "settings"
 
 const classes = (...values: (string | undefined | false)[]) => values.filter(Boolean).join(" ")
 
-export type BoaiAgentIconName = "chat" | "clock" | "library" | "settings" | "help" | "search" | "plus" | "chevron" | "left" | "right" | "sidebar" | "detail" | "folder" | "file" | "send" | "more" | "close" | "check" | "users" | "sun" | "sparkles"
+export type BoaiAgentIconName = "dashboard" | "chat" | "clock" | "library" | "settings" | "help" | "search" | "plus" | "chevron" | "left" | "right" | "sidebar" | "detail" | "folder" | "file" | "send" | "more" | "close" | "check" | "users" | "sun" | "sparkles"
 
 /** Small, locally drawn line icons; no icon font or external asset is required. */
 export function BoaiAgentIcon({ name, ...props }: ComponentPropsWithRef<"svg"> & { name: BoaiAgentIconName }) {
   const paths: Record<BoaiAgentIconName, ReactNode> = {
+    dashboard: <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
     chat: <><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M10 21v-8h4v8" /></>,
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 3" /></>,
     library: <><rect x="3" y="4" width="18" height="16" rx="1" /><path d="M12 4v16M15 8h3M15 12h3" /></>,
@@ -167,19 +168,24 @@ export interface BoaiAgentTemplateProps extends Omit<BoaiAgentShellProps, "rail"
   initialConversationId?: string
   initialPage?: BoaiAgentPage
   initialDetailsOpen?: boolean
+  /** Optional dashboard page and its sidebar navigation. */
+  dashboard?: ReactNode
+  dashboardSidebar?: ReactNode
+  /** Replace the appearance controls while retaining the shared settings layout. */
+  appearanceSettings?: ReactNode
   /** Optional integration hook. The included conversation remains a local demo. */
   onMessageSend?: (message: string, conversation: BoaiAgentConversation) => void
   onPageChange?: (page: BoaiAgentPage) => void
 }
 
-const pageNames: Record<BoaiAgentPage, string> = { conversations: "会话", schedules: "日程", library: "资料库", settings: "设置" }
+const pageNames: Record<BoaiAgentPage, string> = { dashboard: "Dashboard", conversations: "会话", schedules: "日程", library: "资料库", settings: "设置" }
 
 /**
  * Ready-to-use local workspace demonstrating the extracted layout and skin.
  * Navigation, filtering, messages, detail tabs and settings are editable;
  * replace this convenience component with Shell slots for production content.
  */
-export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgentConversations, initialConversationId, initialPage = "conversations", initialDetailsOpen = false, theme = "auto", onMessageSend, onPageChange, ...props }: BoaiAgentTemplateProps) {
+export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgentConversations, initialConversationId, initialPage = "conversations", initialDetailsOpen = false, theme = "auto", appearanceSettings, dashboard, dashboardSidebar, onMessageSend, onPageChange, ...props }: BoaiAgentTemplateProps) {
   const [page, setPage] = useState<BoaiAgentPage>(initialPage)
   const [activeId, setActiveId] = useState(initialConversationId ?? conversations[0]?.id ?? "")
   const [query, setQuery] = useState("")
@@ -242,10 +248,10 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
     <h4>页面布局</h4><p>导航栏、会话列表和内容区共享一套样式。详情区按需打开，保持当前工作内容可见。</p>
     <BoaiAgentButton variant="outline" onClick={() => navigate("settings")}><BoaiAgentIcon name="settings" />打开设置</BoaiAgentButton>
   </div>
-  const files = <div className="boai-agent-detail-section"><h3>资料</h3><p>工作空间中的本地演示资料。</p>{["工作空间说明.md", "界面布局.md", ...attachments].map((name, index) => <BoaiAgentCard className="boai-agent-file" key={`${name}-${index}`}><BoaiAgentIcon name="file" /><div><strong>{name}</strong><small>{index < 2 ? "Markdown 文档" : "本地附件 · 仅在本次演示中保留"}</small></div></BoaiAgentCard>)}</div>
+  const files = <div className="boai-agent-detail-section"><h3>资料</h3><p>工作空间中的本地演示资料。</p>{["工作空间说明.md", "界面布局.md", ...attachments].map((name, index) => <BoaiAgentCard className="boai-agent-file" key={`${name}-${index}`}><BoaiAgentIcon name="file" /><div><strong>{name}</strong><small>{index < 2 ? "Markdown 文档" : "本次演示的本地附件"}</small></div></BoaiAgentCard>)}</div>
 
   const rail = <>
-    <div className="boai-agent-rail-group">{(["conversations", "schedules", "library"] as const).map(name => <BoaiAgentButton key={name} variant="ghost" size="icon" className="boai-agent-rail-item" aria-label={pageNames[name]} title={pageNames[name]} aria-current={page === name ? "page" : undefined} onClick={() => navigate(name)}><BoaiAgentIcon name={name === "conversations" ? "chat" : name === "schedules" ? "clock" : "library"} /></BoaiAgentButton>)}</div>
+    <div className="boai-agent-rail-group">{dashboard && <BoaiAgentButton variant="ghost" size="icon" className="boai-agent-rail-item" aria-label="Dashboard" title="Dashboard" aria-current={page === "dashboard" ? "page" : undefined} onClick={() => navigate("dashboard")}><BoaiAgentIcon name="dashboard"/></BoaiAgentButton>}{(["conversations", "schedules", "library"] as const).map(name => <BoaiAgentButton key={name} variant="ghost" size="icon" className="boai-agent-rail-item" aria-label={pageNames[name]} title={pageNames[name]} aria-current={page === name ? "page" : undefined} onClick={() => navigate(name)}><BoaiAgentIcon name={name === "conversations" ? "chat" : name === "schedules" ? "clock" : "library"} /></BoaiAgentButton>)}</div>
     <div className="boai-agent-rail-group"><BoaiAgentButton variant="ghost" size="icon" className="boai-agent-rail-item" aria-label="工作空间帮助" title="工作空间帮助" onClick={() => showDetails("overview")}><BoaiAgentIcon name="help" /></BoaiAgentButton><BoaiAgentButton variant="ghost" size="icon" className="boai-agent-rail-item" aria-label="设置" title="设置" aria-current={page === "settings" ? "page" : undefined} onClick={() => navigate("settings")}><BoaiAgentIcon name="settings" /></BoaiAgentButton></div>
   </>
   const toolbar = <>
@@ -257,7 +263,7 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
   </>
   const sidebar = sidebarOpen && <BoaiAgentSidebar>
     <div className="boai-agent-list-heading"><h2>{pageNames[page]}</h2><div>{page === "conversations" && <><BoaiAgentButton variant="ghost" size="icon-xs" aria-label="查看成员" onClick={() => showDetails()}><BoaiAgentIcon name="users" /></BoaiAgentButton><BoaiAgentButton variant="ghost" size="icon-xs" aria-label="新建会话" onClick={newConversation}><BoaiAgentIcon name="plus" /></BoaiAgentButton></>}</div></div>
-    {page === "conversations" ? <>
+    {page === "dashboard" ? dashboardSidebar : page === "conversations" ? <>
       <div className="boai-agent-search"><BoaiAgentIcon name="search" /><BoaiAgentInput aria-label="搜索会话名称" placeholder="搜索会话名称" value={query} onChange={event => setQuery(event.target.value)} /></div>
       <div className="boai-agent-conversations">
         {filtered.filter(item => item.kind === "core").map((item, index) => <div key={item.id} className="boai-agent-core-group"><button type="button" className="boai-agent-conversation boai-agent-core-row" aria-pressed={active?.id === item.id} onClick={() => setActiveId(item.id)}><span className="boai-agent-avatar" data-tone={index % 2 ? "amber" : "green"}>{item.avatar ?? item.name.slice(0, 1)}</span><span className="boai-agent-conversation-copy"><strong>{item.name}</strong></span><BoaiAgentIcon name="chevron" className="boai-agent-core-chevron" /></button><button type="button" className="boai-agent-history-item" aria-current={active?.id === item.id ? "page" : undefined} onClick={() => setActiveId(item.id)}>{item.description}</button></div>)}
@@ -273,7 +279,7 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
     <div className="boai-agent-messages" ref={messageListRef} aria-live="polite" aria-relevant="additions">
       {messages.length ? messages.map(message => <div key={message.id} className="boai-agent-message" data-role={message.role}><span className="boai-agent-avatar" data-tone={message.role === "assistant" ? "green" : undefined}>{message.role === "assistant" ? active?.avatar ?? "B" : "我"}</span><div className="boai-agent-message-main"><div className="boai-agent-message-meta"><strong>{message.role === "assistant" ? active?.name : "你"}</strong>{message.time && <time>{message.time}</time>}</div><BoaiAgentCard className="boai-agent-message-card">{message.content}</BoaiAgentCard></div></div>) : <div className="boai-agent-chat-start"><span className="boai-agent-avatar" data-tone="green">{active?.avatar ?? "B"}</span><h3>与{active?.name ?? brandName}聊一聊</h3><p>从日常交流到具体工作，都可以直接提出。</p></div>}
     </div>
-    <div className="boai-agent-composer-wrap"><form className="boai-agent-composer" onSubmit={event => { event.preventDefault(); send() }}><textarea aria-label="消息" rows={2} placeholder="说说你想完成什么，也可以简单打个招呼…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); send() } }} /><div className="boai-agent-composer-footer"><div><BoaiAgentButton variant="secondary" size="icon-sm" round aria-label="添加本地附件" onClick={() => fileInputRef.current?.click()}><BoaiAgentIcon name="folder" /></BoaiAgentButton><BoaiAgentSelect aria-label="选择模型" value={model} onChange={event => setModel(event.target.value)}><option>BoAI</option><option>本地模型</option></BoaiAgentSelect></div><BoaiAgentButton variant="primary" size="icon-sm" round type="submit" aria-label="发送消息" disabled={!draft.trim() || !active}><BoaiAgentIcon name="send" /></BoaiAgentButton></div></form><div className="boai-agent-composer-hint"><span>Enter 发送 · Shift + Enter 换行</span><button type="button" onClick={() => showDetails()}>{messages.length} 条本地记录<BoaiAgentIcon name="chevron" /></button></div><input ref={fileInputRef} type="file" multiple hidden onChange={event => { const names = Array.from(event.target.files ?? [], file => file.name); setAttachments(items => [...items, ...names]); if (names.length) showDetails("files"); event.target.value = "" }} /></div>
+    <div className="boai-agent-composer-wrap"><form className="boai-agent-composer" onSubmit={event => { event.preventDefault(); send() }}><textarea aria-label="消息" rows={2} placeholder="说说你想完成什么，也可以简单打个招呼…" value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); send() } }} /><div className="boai-agent-composer-footer"><div><BoaiAgentButton variant="secondary" size="icon-sm" round aria-label="添加本地附件" onClick={() => fileInputRef.current?.click()}><BoaiAgentIcon name="folder" /></BoaiAgentButton><BoaiAgentSelect aria-label="选择模型" value={model} onChange={event => setModel(event.target.value)}><option>BoAI</option><option>本地模型</option></BoaiAgentSelect></div><BoaiAgentButton variant="primary" size="icon-sm" round type="submit" aria-label="发送消息" disabled={!draft.trim() || !active}><BoaiAgentIcon name="send" /></BoaiAgentButton></div></form><div className="boai-agent-composer-hint"><span>Enter 发送，Shift + Enter 换行</span><button type="button" onClick={() => showDetails()}>{messages.length} 条本地记录<BoaiAgentIcon name="chevron" /></button></div><input ref={fileInputRef} type="file" multiple hidden onChange={event => { const names = Array.from(event.target.files ?? [], file => file.name); setAttachments(items => [...items, ...names]); if (names.length) showDetails("files"); event.target.value = "" }} /></div>
   </BoaiAgentContent>
 
   const settings = <BoaiAgentContent className="boai-agent-page">
@@ -294,6 +300,7 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
     <div className="boai-agent-settings-section" id={`${id}-settings-1`}>
       <h3>外观</h3>
       <BoaiAgentCard className="boai-agent-settings-card">
+        {appearanceSettings ?? <>
         <div className="boai-agent-setting-row">
           <label htmlFor={`${id}-theme`}><strong>显示模式</strong><span>所有页面和控件共用同一套主题。</span></label>
           <BoaiAgentSelect id={`${id}-theme`} value={localTheme} onChange={event => setLocalTheme(event.target.value as BoaiAgentTheme)}><option value="auto">跟随界面</option><option value="light">明亮</option><option value="dark">深色</option></BoaiAgentSelect>
@@ -306,6 +313,7 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
             <BoaiAgentButton variant="outline" size="sm" aria-label="切换明暗主题" onClick={() => setLocalTheme(localTheme === "dark" ? "light" : "dark")}><BoaiAgentIcon name="sun" /></BoaiAgentButton>
           </div>
         </div>
+        </>}
       </BoaiAgentCard>
     </div>
     <div className="boai-agent-settings-section" id={`${id}-settings-2`}>
@@ -319,9 +327,10 @@ export function BoaiAgentTemplate({ brandName = "BoAI", conversations = boaiAgen
     </div>
   </BoaiAgentContent>
   const library = <BoaiAgentContent className="boai-agent-page"><header className="boai-agent-page-heading"><h2>资料库</h2><p>把常用资料放在一个清楚的地方。</p></header><div className="boai-agent-library-grid">{["工作空间说明", "界面布局", ...attachments].map((name, index) => <BoaiAgentCard key={`${name}-${index}`} className="boai-agent-library-card"><BoaiAgentIcon name="file" /><h3>{name}</h3><p>{index === 0 ? "页面结构、成员与本地资料。" : index === 1 ? "统一的组件样式和布局规则。" : "本次演示中添加的本地附件。"}</p><BoaiAgentButton variant="outline" size="sm" onClick={() => showDetails("files")}>查看资料<BoaiAgentIcon name="chevron" /></BoaiAgentButton></BoaiAgentCard>)}</div></BoaiAgentContent>
-  const schedules = <BoaiAgentContent className="boai-agent-page"><header className="boai-agent-page-heading"><h2>日程</h2><p>给需要重复的工作安排一个固定时间。</p></header><BoaiAgentCard className="boai-agent-settings-card"><div className="boai-agent-setting-row"><label htmlFor={`${id}-scheduled`}><strong>每日资料整理</strong><span>每天 09:00 · 整理工作空间资料</span></label><BoaiAgentToggle id={`${id}-scheduled`} checked={scheduled} onChange={event => setScheduled(event.target.checked)} /></div><div className="boai-agent-setting-row"><div><strong>{scheduled ? "已启用" : "已暂停"}</strong><span>日程是本地界面演示。</span></div><BoaiAgentButton variant="outline" size="sm" onClick={() => showDetails()}>查看详情</BoaiAgentButton></div></BoaiAgentCard></BoaiAgentContent>
+  const schedules = <BoaiAgentContent className="boai-agent-page"><header className="boai-agent-page-heading"><h2>日程</h2><p>给需要重复的工作安排一个固定时间。</p></header><BoaiAgentCard className="boai-agent-settings-card"><div className="boai-agent-setting-row"><label htmlFor={`${id}-scheduled`}><strong>每日资料整理</strong><span>每天 09:00 整理工作空间资料</span></label><BoaiAgentToggle id={`${id}-scheduled`} checked={scheduled} onChange={event => setScheduled(event.target.checked)} /></div><div className="boai-agent-setting-row"><div><strong>{scheduled ? "已启用" : "已暂停"}</strong><span>日程是本地界面演示。</span></div><BoaiAgentButton variant="outline" size="sm" onClick={() => showDetails()}>查看详情</BoaiAgentButton></div></BoaiAgentCard></BoaiAgentContent>
 
   return <BoaiAgentShell {...props} theme={localTheme} aria-label={`${brandName} 工作空间模板`} rail={rail} toolbar={toolbar} sidebar={sidebar} detail={detailsOpen && <BoaiAgentDetail aria-label="工作空间详情">{detailTab === "files" ? files : overview}</BoaiAgentDetail>} detailToolbar={<><BoaiAgentTabs items={[{ value: "overview", label: "工作空间" }, { value: "files", label: "资料" }]} value={detailTab} onValueChange={setDetailTab} variant="window" label="详情标签页" /><BoaiAgentButton variant="ghost" size="icon-xs" aria-label="关闭详情" onClick={() => setDetailsOpen(false)}><BoaiAgentIcon name="close" /></BoaiAgentButton></>}>
-    {page === "conversations" ? chat : page === "settings" ? settings : page === "library" ? library : schedules}
+    {dashboard && <div className="boai-agent-content" hidden={page !== "dashboard"}>{dashboard}</div>}
+    {page !== "dashboard" && (page === "conversations" ? chat : page === "settings" ? settings : page === "library" ? library : schedules)}
   </BoaiAgentShell>
 }

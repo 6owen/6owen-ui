@@ -1,6 +1,6 @@
 import { JSDOM } from 'jsdom'
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost/', pretendToBeVisual: true })
-for (const key of ['window','document','navigator','HTMLElement','HTMLInputElement','HTMLTextAreaElement','Element','Node','Document','DocumentFragment','ShadowRoot','MutationObserver','Event','KeyboardEvent','MouseEvent','File','FileReader','DOMException']) {
+for (const key of ['window','document','navigator','HTMLElement','HTMLInputElement','HTMLTextAreaElement','HTMLFormElement','HTMLButtonElement','HTMLSelectElement','HTMLOptionElement','HTMLAnchorElement','Element','Node','Document','DocumentFragment','ShadowRoot','MutationObserver','Event','KeyboardEvent','MouseEvent','File','FileReader','DOMException','CustomEvent','FocusEvent','PointerEvent','NodeFilter','DOMRect']) {
   Object.defineProperty(globalThis,key,{configurable:true,value:key==='window'?dom.window:dom.window[key]})
 }
 globalThis.getComputedStyle = dom.window.getComputedStyle.bind(dom.window)
@@ -15,3 +15,6 @@ HTMLElement.prototype.getAnimations = () => []
 HTMLElement.prototype.hasPointerCapture = () => false
 HTMLElement.prototype.setPointerCapture = function(){}
 HTMLElement.prototype.releasePointerCapture = function(){}
+
+globalThis.IntersectionObserver = class { observe(){} unobserve(){} disconnect(){} takeRecords(){return []} }
+window.IntersectionObserver = globalThis.IntersectionObserver

@@ -87,3 +87,7 @@ The extraction follows the current renderer implementation in the local `boai-ag
 | `src/renderer/assets/Geist.woff2`, `Geist-OFL.txt` | Original offline variable font and its notice |
 
 Desktop window controls and application services are supplied by BoAI Agent itself. This template extracts their visual structure and uses local demonstration behavior for previewing the reusable interface.
+
+## Optional Dashboard page
+
+Pass `dashboard` for page content and `dashboardSidebar` for its sidebar. The Dashboard navigation button appears when content is supplied; `initialPage="dashboard"` opens it first. The page participates in back/forward history and `onPageChange`, and its content stays mounted while hidden to preserve form state. Tonal Workspace Template uses these slots for its controls and color-token dashboard.

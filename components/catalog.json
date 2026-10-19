@@ -1944,5 +1944,224 @@
         "target": "~/components/ui/boai-agent-template.md"
       }
     ]
+  },
+  {
+    "id": "tonal-workspace-template",
+    "title": "Tonal Workspace Template",
+    "category": "Template",
+    "registryType": "registry:block",
+    "description": "BoAI workspace layout with shadcn/ui controls and VS Code color tokens",
+    "source": "docs/tonal-workspace-template.md",
+    "component": "components/ui/tonal-workspace-template.tsx",
+    "stylesheet": "components/ui/tonal-workspace-template.css",
+    "preview": "components/preview/tonal-workspace-template-preview.tsx",
+    "exportName": "TonalWorkspaceTemplate",
+    "usage": "<TonalWorkspaceTemplate initialPage=\"dashboard\" defaultTheme=\"dark\" />",
+    "setup": "Uses the shared BoAI workspace layout with official shadcn/ui Radix controls, Select, Dropdown Menu, Dialog, ScrollArea and scroll-fade, plus Sonner notifications. Dashboard includes appearance, controls, color tokens and theme export. Requires Tailwind CSS v4. See docs/tonal-workspace-template.md.",
+    "stack": "React, shadcn/ui, Radix and Tailwind CSS v4",
+    "dependencies": [
+      "@radix-ui/colors@^3.0.0",
+      "@shadcn/react@^0.3.1",
+      "class-variance-authority@^0.7.1",
+      "clsx@^2.1.1",
+      "tailwind-merge@^3.7.0",
+      "radix-ui@^1.8.1",
+      "lucide-react@^1.59.0",
+      "sonner@^2.0.8",
+      "shadcn@^4.22.1",
+      "tw-animate-css@^1.4.0"
+    ],
+    "files": [
+      {
+        "path": "components/ui/tonal-workspace-template.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/tonal-workspace-template.tsx"
+      },
+      {
+        "path": "components/ui/tonal-workspace-template.css",
+        "type": "registry:file",
+        "target": "~/components/ui/tonal-workspace-template.css"
+      },
+      {
+        "path": "components/ui/tonal-workspace-theme.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/tonal-workspace-theme.ts"
+      },
+      {
+        "path": "docs/tonal-workspace-template.md",
+        "type": "registry:file",
+        "target": "~/components/ui/tonal-workspace-template.md"
+      },
+      {
+        "path": "components/ui/boai-agent-template.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/boai-agent-template.tsx"
+      },
+      {
+        "path": "components/ui/boai-agent-template.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/tonal-workspace-theme-provider.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/tonal-workspace-theme-provider.tsx"
+      },
+      {
+        "path": "components/ui/tonal-workspace-dashboard.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/tonal-workspace-dashboard.tsx"
+      },
+      {
+        "path": "components/lib/utils.ts",
+        "type": "registry:file",
+        "target": "~/components/lib/utils.ts"
+      },
+      {
+        "path": "components/ui/shadcn/LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/shadcn/LICENSE.txt"
+      },
+      {
+        "path": "components/ui/shadcn/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/shadcn/SOURCES.md"
+      },
+      {
+        "path": "components/ui/shadcn/attachment.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/attachment.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/avatar.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/avatar.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/badge.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/badge.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/bubble.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/bubble.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/button.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/button.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/card.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/checkbox.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/checkbox.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/dialog.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/dialog.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/dropdown-menu.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/dropdown-menu.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/empty.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/empty.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/field.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/field.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/input-group.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/input-group.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/input.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/input.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/label.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/label.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/message-scroller.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/message-scroller.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/message.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/message.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/portal.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/portal.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/scroll-area.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/scroll-area.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/select.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/select.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/separator.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/separator.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/sonner.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/sonner.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/switch.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/switch.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/tabs.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/tabs.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/textarea.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/textarea.tsx"
+      },
+      {
+        "path": "components/ui/shadcn/tooltip.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/shadcn/tooltip.tsx"
+      }
+    ]
   }
 ]

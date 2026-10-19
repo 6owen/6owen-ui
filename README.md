@@ -107,6 +107,7 @@ Components
     Mouse Tail
   Template
     BoAI Agent Template
+    Tonal Workspace Template
 ```
 
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
@@ -198,6 +199,8 @@ The new style receives its own `?t=<id>` route, code panels and `r/<id>.json` in
 [BoAI Agent Template](docs/boai-agent-template.md) is the first **Template** entry. It extracts the shared visual system and desktop layout from BoAI Agent: light/dark tokens, Soft buttons, fields, cards, tabs and dividers, a navigation rail, inset workspace, sidebar and optional detail panel. The local example demonstrates conversations, schedules, a document library and shared interface settings. Layout and control parts can also be composed with your own content.
 
 Preview: `detail.html?t=boai-agent-template`; installation entry: `r/boai-agent-template.json`. The template is a `registry:block`, with React, its own scoped stylesheet and the original offline Geist font with its OFL notice. `registryType` is optional in the catalog; ordinary components keep `registry:ui`. Run `npm run test:template` for workspace interactions and composition checks.
+
+[Tonal Workspace Template](docs/tonal-workspace-template.md) reuses the BoAI Agent workspace layout and interactions with one VS Code Modern color palette, light/dark modes, official shadcn/ui Radix controls, Sonner notifications, and shared semantic tokens. Both templates use the same rail, toolbar, sidebar, content and optional detail panel. Tonal adds a Dashboard page for appearance controls, interactive component examples, color tokens, and theme export. Selects, menus, dialogs, tabs, switches, scroll areas, and message UI use shadcn components; scroll edges use the official `scroll-fade` utility. Tailwind CSS v4 is required. Preview: `detail.html?t=tonal-workspace-template`; install: `r/tonal-workspace-template.json`. Run `npm run test:tonal` for its interaction and theme checks.
 
 The two build aliases `build:button` and `build:components` run the catalog build. `build:transitions` retains the upstream skill extractor separately.
 

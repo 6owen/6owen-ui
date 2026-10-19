@@ -20,6 +20,10 @@ export function mountPreviews(entries: Record<string, PreviewEntry>) {
         document.head.append(fonts)
       }
     }
+    if (host.dataset.componentPreview === "tonal-workspace-template" && !document.getElementById("tonal-scroll-properties")) {
+      const properties = entry.css.match(/@property\s+--scroll-fade[\s\S]*?\}/g)
+      if (properties) { const registration = document.createElement("style"); registration.id = "tonal-scroll-properties"; registration.textContent = properties.join("\n"); document.head.append(registration) }
+    }
     const shadow = host.attachShadow({ mode: "open" })
     const stopControlClick = (event: Event) => {
       if (event.composedPath().some(node => node instanceof Element && node.matches('button, input, textarea, select, label, a, .postly-shelf, [role="option"], [role="listbox"]'))) event.stopPropagation()
@@ -44,8 +48,10 @@ export function mountPreviews(entries: Record<string, PreviewEntry>) {
     const portalShadow = portalHost.attachShadow({ mode: "open" })
     portalShadow.addEventListener("click", stopControlClick)
     const portalStyle = document.createElement("style")
-    // Only shared control styles belong here; do not duplicate embedded texture assets.
-    portalStyle.textContent = ':host{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*,::before,::after{box-sizing:border-box}' + selectStyles
+    // Tonal's shadcn overlays need the same utilities and semantic theme as the app.
+    // Other previews only need the shared Select, avoiding duplicate texture assets.
+    const overlayCSS = host.dataset.componentPreview === "tonal-workspace-template" ? entry.css.replace(/@font-face\s*\{[^}]+\}/g, "") + `@layer properties{*,::before,::after{${initialValues}}}` : ""
+    portalStyle.textContent = ':host{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*,::before,::after{box-sizing:border-box}' + selectStyles + overlayCSS
     const portalContainer = document.createElement("div")
     portalShadow.append(portalStyle, portalContainer)
     const syncTheme = () => {

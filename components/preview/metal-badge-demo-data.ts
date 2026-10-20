@@ -1,0 +1,6 @@
+const svg = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${body}</svg>`
+export const metalBadgeExamples = [
+  { value: "seal", label: "Studio seal", svg: svg(`<circle cx="100" cy="100" r="90" fill="#c4a161"/><path fill="#244776" fill-rule="evenodd" d="M100 19a81 81 0 1 0 0 162a81 81 0 1 0 0-162Zm0 9a72 72 0 1 1 0 144a72 72 0 1 1 0-144Z"/><circle cx="100" cy="100" r="61" fill="#244776"/><path fill="#eee5ce" d="M117 56C90 48 69 65 69 100v18c0 20 12 31 31 31 20 0 33-13 33-32S121 87 102 87H90c2-15 12-21 27-16V56ZM89 102h12c9 0 14 5 14 14s-5 15-14 15c-8 0-12-5-12-14v-15Z"/><path fill="#244776" d="m100 2 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>`) },
+  { value: "star", label: "Star pin", svg: svg(`<path fill="#d5ab59" d="m100 12 26 54 60 9-43 42 10 60-53-28-53 28 10-60-43-42 60-9Z"/><path fill="#a64a42" d="m100 43 17 35 39 6-28 27 7 39-35-18-35 18 7-39-28-27 39-6Z"/><circle cx="100" cy="103" r="20" fill="#e7d7ad"/>`) },
+  { value: "ring", label: "Compound paths", svg: svg(`<path fill="#467c67" fill-rule="evenodd" d="M100 12a88 88 0 1 0 0 176a88 88 0 1 0 0-176Zm0 24a64 64 0 1 1 0 128a64 64 0 1 1 0-128Z"/><path fill="#cfaa63" d="m100 49 12 37 39 1-31 23 11 38-31-23-31 23 11-38-31-23 39-1Z"/>`) },
+]

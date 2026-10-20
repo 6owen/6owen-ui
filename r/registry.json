@@ -1835,6 +1835,130 @@
           "target": "~/components/ui/shadcn/tooltip.tsx"
         }
       ]
+    },
+    {
+      "name": "sticker-forge",
+      "type": "registry:ui",
+      "title": "Sticker Forge",
+      "description": "Peelable stickers · Real curls, Snap and four material finishes",
+      "dependencies": [
+        "three",
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sticker-forge.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/sticker-forge.tsx"
+        },
+        {
+          "path": "components/ui/sticker-forge.css",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge.css"
+        },
+        {
+          "path": "components/ui/sticker-forge/sticker-forge.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/sticker-forge.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/types.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/types.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/source.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/source.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/shaders.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/shaders.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/material-preview.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/material-preview.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/laser-debug.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/laser-debug.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/peel-audio.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/peel-audio.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/audio-source.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/audio-source.ts"
+        },
+        {
+          "path": "components/ui/sticker-forge/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/LICENSE.md"
+        },
+        {
+          "path": "components/ui/sticker-forge/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/sticker-forge/SOURCES.md"
+        }
+      ]
+    },
+    {
+      "name": "metal-badge",
+      "type": "registry:ui",
+      "title": "Metal Badge",
+      "description": "Metal relief · Cast SVG artwork into an interactive 3D badge",
+      "dependencies": [
+        "three",
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "components/ui/metal-badge.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/metal-badge.tsx"
+        },
+        {
+          "path": "components/ui/metal-badge.css",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge.css"
+        },
+        {
+          "path": "components/ui/metal-badge/model.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/model.ts"
+        },
+        {
+          "path": "components/ui/metal-badge/runtime.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/runtime.ts"
+        },
+        {
+          "path": "components/ui/metal-badge/viewport.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/viewport.ts"
+        },
+        {
+          "path": "components/ui/metal-badge/svg.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/svg.ts"
+        },
+        {
+          "path": "components/ui/metal-badge/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/SOURCES.md"
+        },
+        {
+          "path": "components/ui/metal-badge/THREE.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/metal-badge/THREE.LICENSE.txt"
+        }
+      ]
     }
   ]
 }

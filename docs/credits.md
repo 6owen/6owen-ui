@@ -8,6 +8,10 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Metal Badge:** adapted from the user's local `china-university` SchoolMedalPreview, model builder and viewport helper. Preserves its metallic relief, dimensions, camera and neutral light settings, with conversion and lifecycle corrections described in the [review](metal-badge-review.md). Three.js MIT notice is bundled; demo seals are locally authored synthetic vectors. See [source map](../components/ui/metal-badge/SOURCES.md).
+
+- **Sticker Forge:** the eight engine modules are copied unchanged from the user's local `china-university/apps/web/src/lib/sticker-forge`, which vendors [CatsJuice/sticker-forge](https://github.com/CatsJuice/sticker-forge/tree/068caa49), revision `068caa49`, under MIT. Original headers and license are bundled. The React adapter and SVG badge are authored locally; the image preview reuses the existing local robot artwork. See [source notes](../components/ui/sticker-forge/SOURCES.md) and [usage](sticker-forge.md).
+
 - **Game Button and Porthole Avatar:** extracted from [the reference site's channel](https://vibeloft.ai/channel) and [boarding pass](https://vibeloft.ai/boarding-pass). Preserve the game-button surface and porthole frame/glass. Montserrat is reused from the project’s existing OFL font; preview portraits are local project images. See [source notes](../components/ui/tactile.SOURCES.md) and [usage](tactile.md).
 
 - **Leaf Book:** extracted from the user-provided `Summer, collected.html` Leaf edition. Preserves its Three.js sheet geometry, cloth cover, lighting and paper audio in a scoped React component. The local preview uses the original embedded edition assets. Three.js and Manrope license notices accompany the component. See [source notes](../components/ui/leaf-book.SOURCES.md) and [usage](leaf-book.md).

@@ -1,6 +1,10 @@
 # UI components
 
+- `sticker-forge.tsx/css` → Sticker: React adapter for the supplied CatsJuice Sticker Forge engine. Text/SVG/image artwork, real WebGL curls, Snap/reset/stay release and four materials. Browser-only initialization, mutable source/options, default-muted sound and async GPU cleanup. Core modules and original MIT license are in `sticker-forge/`. See `../../docs/sticker-forge.md`.
+
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
+
+- `metal-badge.tsx/css` → Badge: metallic SVG relief adapted from SchoolMedalPreview. Renderer reuse, hidden-geometry filtering, bounded distinct layers, error recovery, render suspension and GPU disposal. Filled vector artwork only; strokes/text/clipping require preprocessing. See `../../docs/metal-badge.md` and `../../docs/metal-badge-review.md`.
 
 - `boai-agent-template.tsx`, `boai-agent-template.css`: Template category. BoAI Agent's unified Soft visual system and application shell, including light/dark tokens, rail, sidebar, main content, toolbar and optional details. Exports `BoaiAgentTemplate`, `BoaiAgentShell`, Sidebar/Content/Detail parts and matching Button/Card/Input/Textarea/Select/Toggle/Tabs/Separator/Icon controls. The local example accepts conversation data and callbacks; shell slots accept arbitrary application content. React-only; scoped stylesheet. `boai-agent-template-font.css` embeds the original Geist font with its OFL notice. See `../../docs/boai-agent-template.md`.
 

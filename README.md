@@ -105,6 +105,10 @@ Components
     Curly Cursor
     Mouse Tail GSAP
     Mouse Tail
+  Sticker
+    Sticker Forge
+  Badge
+    Metal Badge
   Template
     BoAI Agent Template
     Tonal Workspace Template
@@ -184,6 +188,14 @@ Preview: `detail.html?t=noise`; installation entry: `r/noise.json`. Run `npm run
 Preview: `detail.html?t=boai-hero`; installation entry: `r/boai-hero.json`.
 
 Noise and ColorBends retain the independently verified React Bits MIT + Commons Clause notice in `components/ui/react-bits.LICENSE.md`, including its restriction on redistributing the components themselves.
+
+## Stickers
+
+[Sticker Forge](docs/sticker-forge.md) adds peelable text, SVG and image stickers under **Sticker**. It preserves the supplied Three.js engine's real curl, Snap release, residue, shadows and four materials. The preview includes appearance controls and reset/replay actions. Preview: `detail.html?t=sticker-forge`; install: `r/sticker-forge.json`. Audio defaults to muted. Run `npm run test:sticker-forge` for React lifecycle and source-update checks. The upstream MIT license ships with the component.
+
+## Metal badges
+
+[Metal Badge](docs/metal-badge.md) adds a Three.js SVG relief component under **Badge**, adapted from the local SchoolMedalPreview. It includes enamel/gold/silver/copper finishes, rotation, an SVG editor and explicit errors for unsupported artwork. Hidden-layer and dense-layer conversion issues are corrected; source replacement reuses the renderer and disposes old geometry. Preview: `detail.html?t=metal-badge`; install: `r/metal-badge.json`. See the [code review](docs/metal-badge-review.md) and run `npm run test:metal-badge`.
 
 ## Add another style
 

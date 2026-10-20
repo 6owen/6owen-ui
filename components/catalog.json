@@ -2163,5 +2163,145 @@
         "target": "~/components/ui/shadcn/tooltip.tsx"
       }
     ]
+  },
+  {
+    "id": "sticker-forge",
+    "title": "Sticker Forge",
+    "category": "Sticker",
+    "description": "Peelable stickers · Real curls, Snap and four material finishes",
+    "source": "https://github.com/CatsJuice/sticker-forge/tree/068caa49",
+    "component": "components/ui/sticker-forge.tsx",
+    "stylesheet": "components/ui/sticker-forge.css",
+    "preview": "components/preview/sticker-forge-preview.tsx",
+    "exportName": "StickerForge",
+    "usage": "<StickerForge\n  source={{ type: \"text\", text: \"PEEL ME\", color: \"#3163ef\" }}\n  options={{ material: { type: \"holographic\" }, peel: { release: \"snap\" } }}\n  style={{ height: 420 }}\n/>",
+    "setup": "React adapter for the Sticker Forge engine from the local china-university project, based on CatsJuice/sticker-forge revision 068caa49 (MIT). Accepts text, SVG and image sources, four material finishes, outline, lighting, curl and Snap release options. Drag an edge, use arrow keys to peel, or Space to reset. Renderer initializes in an effect, updates props without recreating WebGL, and disposes GPU resources on unmount. Audio defaults to muted; no sound files are bundled. Requires Three.js and browser WebGL. See docs/sticker-forge.md.",
+    "stack": "React, Three.js, WebGL shaders and Pointer Events",
+    "dependencies": [
+      "three",
+      "@types/three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/sticker-forge.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/sticker-forge.tsx"
+      },
+      {
+        "path": "components/ui/sticker-forge.css",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge.css"
+      },
+      {
+        "path": "components/ui/sticker-forge/sticker-forge.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/sticker-forge.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/types.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/types.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/source.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/source.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/shaders.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/shaders.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/material-preview.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/material-preview.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/laser-debug.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/laser-debug.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/peel-audio.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/peel-audio.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/audio-source.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/audio-source.ts"
+      },
+      {
+        "path": "components/ui/sticker-forge/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/LICENSE.md"
+      },
+      {
+        "path": "components/ui/sticker-forge/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/sticker-forge/SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "metal-badge",
+    "title": "Metal Badge",
+    "category": "Badge",
+    "description": "Metal relief · Cast SVG artwork into an interactive 3D badge",
+    "source": "https://threejs.org/docs/#SVGLoader",
+    "component": "components/ui/metal-badge.tsx",
+    "stylesheet": "components/ui/metal-badge.css",
+    "preview": "components/preview/metal-badge-preview.tsx",
+    "exportName": "MetalBadge",
+    "usage": "<MetalBadge\n  svg={svgText}\n  finish=\"original\"\n  autoRotate\n  style={{ height: 420 }}\n/>",
+    "setup": "Adapted from the local china-university SchoolMedalPreview. Converts solid filled SVG paths into metallic relief. Drag to rotate and scroll to zoom. Original enamel colors, gold, silver and copper finishes. Corrected hidden geometry and dense-layer overlaps; model replacement reuses WebGL, errors recover on valid input, and rendering suspends when idle or hidden. Outline strokes/text and flatten clipping/masks first; unsupported SVG features produce an actionable error. Includes Three.js MIT license. See docs/metal-badge.md and docs/metal-badge-review.md.",
+    "stack": "React, Three.js SVGLoader, ExtrudeGeometry and OrbitControls",
+    "dependencies": [
+      "three",
+      "@types/three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/metal-badge.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/metal-badge.tsx"
+      },
+      {
+        "path": "components/ui/metal-badge.css",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge.css"
+      },
+      {
+        "path": "components/ui/metal-badge/model.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/model.ts"
+      },
+      {
+        "path": "components/ui/metal-badge/runtime.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/runtime.ts"
+      },
+      {
+        "path": "components/ui/metal-badge/viewport.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/viewport.ts"
+      },
+      {
+        "path": "components/ui/metal-badge/svg.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/svg.ts"
+      },
+      {
+        "path": "components/ui/metal-badge/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/SOURCES.md"
+      },
+      {
+        "path": "components/ui/metal-badge/THREE.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/metal-badge/THREE.LICENSE.txt"
+      }
+    ]
   }
 ]

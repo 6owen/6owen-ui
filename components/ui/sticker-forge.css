@@ -1,0 +1,6 @@
+/* Sticker Forge React surface. The rendering engine retains its bundled MIT license. */
+.sticker-forge { position: relative; width: 100%; height: 420px; min-width: 0; overflow: hidden; isolation: isolate; }
+.sticker-forge__surface { position: absolute; inset: 0; }
+.sticker-forge__surface canvas:focus-visible { outline: 2px solid var(--sticker-forge-focus, #4879e7); outline-offset: -4px; border-radius: inherit; }
+.sticker-forge__message { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 24px; color: inherit; font: 13px/1.6 system-ui, sans-serif; text-align: center; pointer-events: none; }
+.sticker-forge[data-status="error"] .sticker-forge__surface { visibility: hidden; }

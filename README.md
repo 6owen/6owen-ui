@@ -118,6 +118,8 @@ Components
   Template
     BoAI Agent Template
     Tonal Workspace Template
+  Mockup
+    Glass Phone Mockup
 ```
 
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
@@ -208,6 +210,10 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 [Gallery Folder](docs/gallery-folder.md) extracts the translucent folder and spring-driven sticker stack from [CatsJuice/sticker-forge](https://github.com/CatsJuice/sticker-forge). Hover or focus opens the previews; color, size, artwork and expansion are configurable. Includes the upstream MIT license and reduced-motion support, with no animation-library dependency. Preview: `detail.html?t=gallery-folder`; install: `r/gallery-folder.json`. Run `npm run test:gallery-folder` for interaction and animation cleanup checks.
 
 [Zoom Gallery](docs/zoom-gallery.md) ports the local Postly image gallery with masonry, print tilt, corner marks and FLIP zoom. The grid loads lightweight thumbnails; original images load only after activation, with a thumbnail placeholder, keyboard dismissal and focus restoration. The demo uses separate local replacement photographs. Preview: `detail.html?t=zoom-gallery`; install: `r/zoom-gallery.json`. Run `npm run test:zoom-gallery` for loading, focus, portals and cleanup checks.
+
+## Phone mockups
+
+[Glass Phone Mockup](docs/glass-phone-mockup.md) adapts the glass phone from [wabi.ai](https://wabi.ai/) as a single transparent mockup with a chromatic rim and a custom home screen. Width, brand and screen content are configurable. Preview: `detail.html?t=glass-phone-mockup`; install: `r/glass-phone-mockup.json`. Replacement Unsplash photos and original SVG cards are embedded for standalone installation; [source notes](components/ui/glass-phone/SOURCES.md) record their origin.
 
 ## Add another style
 

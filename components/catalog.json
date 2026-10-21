@@ -2397,5 +2397,42 @@
         "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
       }
     ]
+  },
+  {
+    "id": "glass-phone-mockup",
+    "title": "Glass Phone Mockup",
+    "category": "Mockup",
+    "description": "Transparent glass phone · Custom home screen",
+    "source": "https://wabi.ai/",
+    "component": "components/ui/glass-phone-mockup.tsx",
+    "stylesheet": "components/ui/glass-phone-mockup.css",
+    "preview": "components/preview/glass-phone-mockup-preview.tsx",
+    "exportName": "GlassPhoneMockup",
+    "usage": "<GlassPhoneMockup phoneWidth={320} />",
+    "setup": "A single phone mockup with a transparent frosted-glass body, chromatic rim, Dynamic Island, widget grid and fading chat list. Accepts custom profile content, imagery, brand and width. The default screen uses replacement Unsplash photos and original SVG cards, embedded for a self-contained install. See docs/glass-phone-mockup.md.",
+    "stack": "React and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/glass-phone-mockup.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/glass-phone-mockup.tsx"
+      },
+      {
+        "path": "components/ui/glass-phone-mockup.css",
+        "type": "registry:file",
+        "target": "~/components/ui/glass-phone-mockup.css"
+      },
+      {
+        "path": "components/ui/glass-phone-assets.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/glass-phone-assets.ts"
+      },
+      {
+        "path": "components/ui/glass-phone/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/glass-phone/SOURCES.md"
+      }
+    ]
   }
 ]

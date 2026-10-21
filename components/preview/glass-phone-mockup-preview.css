@@ -1,0 +1,6 @@
+.glass-phone-preview { padding: 24px 18px 28px; background: transparent; }
+.glass-phone-preview-stage { display: grid; place-items: center; min-height: 670px; overflow: hidden; }
+.glass-phone-preview .preview-customize { max-width: 560px; margin: 0 auto; }
+.glass-phone-preview.compact { display: grid; place-items: center; height: 260px; padding: 10px; overflow: hidden; }
+.glass-phone-preview.compact .glass-phone-preview-stage { min-height: 0; width: 100%; }
+@media (max-width: 560px) { .glass-phone-preview { padding: 20px 4px; } .glass-phone-preview-stage { min-height: 0; } }

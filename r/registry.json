@@ -2037,6 +2037,35 @@
           "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
         }
       ]
+    },
+    {
+      "name": "glass-phone-mockup",
+      "type": "registry:ui",
+      "title": "Glass Phone Mockup",
+      "description": "Transparent glass phone · Custom home screen",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/glass-phone-mockup.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/glass-phone-mockup.tsx"
+        },
+        {
+          "path": "components/ui/glass-phone-mockup.css",
+          "type": "registry:file",
+          "target": "~/components/ui/glass-phone-mockup.css"
+        },
+        {
+          "path": "components/ui/glass-phone-assets.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/glass-phone-assets.ts"
+        },
+        {
+          "path": "components/ui/glass-phone/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/glass-phone/SOURCES.md"
+        }
+      ]
     }
   ]
 }

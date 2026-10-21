@@ -1,3 +1,18 @@
 [build]
   command = "npm run build:site"
   publish = "dist"
+
+[[headers]]
+  for = "/assets/components/chunks/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/components/source/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/components/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

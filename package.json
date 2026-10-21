@@ -25,6 +25,7 @@
     "test:tactile": "node build/test-tactile.mjs",
     "test:sticker-forge": "node build/test-sticker-forge.mjs",
     "test:metal-badge": "node build/test-metal-badge.mjs",
+    "test:preview-loading": "node build/test-preview-loading.mjs",
     "test:tonal": "node build/test-tonal-workspace-template.mjs"
   },
   "dependencies": {

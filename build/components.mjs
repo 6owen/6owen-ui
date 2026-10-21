@@ -1,7 +1,8 @@
 import { build } from 'esbuild'
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { readFile, mkdir, writeFile, rm } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { resolve, dirname, extname } from 'node:path'
 
 const catalog = JSON.parse(await readFile('components/catalog.json', 'utf8'))
 const identifiers = new Set()
@@ -16,23 +17,45 @@ for (const item of catalog) {
 if (!catalog.length) throw new Error('The component catalog is empty.')
 await mkdir('assets/components', { recursive: true })
 await mkdir('r', { recursive: true })
+await rm('assets/components/chunks', { recursive: true, force: true })
+await rm('assets/components/source', { recursive: true, force: true })
+await rm('assets/components/media', { recursive: true, force: true })
+await mkdir('assets/components/source', { recursive: true })
+await mkdir('assets/components/media', { recursive: true })
 const byId = {}
 const aliases = {}
 const imports = ['import { mountPreviews } from "./components/preview/mount";']
 const previews = []
+const previewModules = new Map()
+const media = new Map()
+function externalizeMedia(source) {
+  return source.replace(/data:((?:image|font|application)\/[\w.+-]+);base64,([A-Za-z0-9+/=]{1024,})/g, (original, mime, encoded) => {
+    const extensions = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'image/svg+xml': 'svg', 'font/woff': 'woff', 'font/woff2': 'woff2', 'font/ttf': 'ttf', 'font/otf': 'otf', 'application/font-woff': 'woff', 'application/font-woff2': 'woff2', 'application/x-font-ttf': 'ttf', 'application/x-font-opentype': 'otf' }
+    if (!extensions[mime]) return original
+    const bytes = Buffer.from(encoded, 'base64')
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20)
+    const file = `${hash}.${extensions[mime]}`
+    media.set(file, bytes)
+    return `/assets/components/media/${file}`
+  })
+}
 for (const [index, item] of catalog.entries()) {
   const css = await readFile(item.stylesheet, 'utf8')
   const react = await readFile(item.component, 'utf8')
-  byId[item.id] = { name: item.title, category: item.category, subcategory: item.subcategory, description: item.description, source: item.source, stack: item.stack, css, react, usage: item.usage, vars: [], registry: `r/${item.id}.json` }
+  const source = JSON.stringify({ css, react })
+  const sourceHash = createHash('sha256').update(source).digest('hex').slice(0, 12)
+  const sourceFile = `assets/components/source/${item.id}-${sourceHash}.json`
+  await writeFile(sourceFile, source + '\n')
+  byId[item.id] = { name: item.title, category: item.category, subcategory: item.subcategory, description: item.description, source: item.source, stack: item.stack, sourceFile, usage: item.usage, vars: [], registry: `r/${item.id}.json` }
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
     input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@import "./${item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
-  imports.push(`import Preview${index} from ${JSON.stringify('./' + item.preview)};`)
-  imports.push(`import css${index} from ${JSON.stringify('./' + cssPath)};`)
-  previews.push(`${JSON.stringify(item.id)}: { Preview: Preview${index}, css: css${index} }`)
+  await writeFile(cssPath, externalizeMedia(await readFile(cssPath, 'utf8')))
+  previewModules.set(item.id, `import Preview from ${JSON.stringify('./' + item.preview)};\nimport css from ${JSON.stringify('./' + cssPath)};\nexport { Preview, css };`)
+  previews.push(`${JSON.stringify(item.id)}: () => import(${JSON.stringify('component-preview:' + item.id)})`)
   const files = await Promise.all(item.files.map(async file => ({ ...file, content: await readFile(file.path, 'utf8') })))
   await writeFile(`r/${item.id}.json`, JSON.stringify({
     $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: item.id, type: item.registryType || 'registry:ui', title: item.title,
@@ -41,11 +64,23 @@ for (const [index, item] of catalog.entries()) {
 }
 await build({
   stdin: { contents: imports.join('\n') + `\nmountPreviews({${previews.join(',')}});`, resolveDir: process.cwd(), loader: 'tsx' },
-  outfile: 'assets/components/preview.js', bundle: true, minify: true, jsx: 'automatic', loader: { '.css': 'text' },
+  outdir: 'assets/components', entryNames: 'preview', chunkNames: 'chunks/[name]-[hash]', format: 'esm', splitting: true,
+  bundle: true, minify: true, jsx: 'automatic', loader: { '.css': 'text' },
+  plugins: [{ name: 'component-previews', setup(build) {
+    build.onResolve({ filter: /^component-preview:/ }, args => ({ path: args.path.slice('component-preview:'.length), namespace: 'component-preview' }))
+    build.onLoad({ filter: /.*/, namespace: 'component-preview' }, args => ({ contents: previewModules.get(args.path), resolveDir: process.cwd(), loader: 'tsx' }))
+    build.onLoad({ filter: /\.(tsx?|jsx?|json|css)$/ }, async args => {
+      if (!args.path.startsWith(resolve('components') + '/')) return
+      const loader = extname(args.path).slice(1)
+      return { contents: externalizeMedia(await readFile(args.path, 'utf8')), loader: loader === 'css' ? 'text' : loader, resolveDir: dirname(args.path) }
+    })
+  } }],
   supported: { 'template-literal': false },
   define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
 })
-await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n')
+await Promise.all([...media].map(([file, bytes]) => writeFile(`assets/components/media/${file}`, bytes)))
+const catalogClient = await build({ entryPoints: ['components/catalog-client.ts'], bundle: true, write: false, minify: true, format: 'iife' })
+await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n' + catalogClient.outputFiles[0].text)
 await writeFile('r/registry.json', JSON.stringify({
   $schema: 'https://ui.shadcn.com/schema/registry.json', name: '6owen-ui', homepage: 'https://github.com/6owen/6owen-ui',
   items: catalog.map(item => ({ name: item.id, type: item.registryType || 'registry:ui', title: item.title, description: item.description, dependencies: item.dependencies, files: item.files })),
@@ -69,6 +104,7 @@ function renderCard(item, index, compact) {
 for (const page of ['index.html', 'detail.html']) {
   let html = await readFile(page, 'utf8')
   html = html.replace(/assets\/components\/(catalog\.js|preview\.js)(?:\?v=[a-z0-9]+)?/g, (_, name) => `assets/components/${name}?v=${assetVersions[name]}`)
+  html = html.replace(/<script(?: defer| type="module")? src="(assets\/components\/preview\.js[^\"]*)"><\/script>/, '<script type="module" src="$1"></script>')
   const cards = /(<section class="cards"[^>]*>)[\s\S]*?(<\/section>)/
   if (!cards.test(html)) throw new Error(`Missing cards container in ${page}`)
   html = html.replace(cards, (_, open, close) => open + catalog.map((item, index) => renderCard(item, index, page === 'index.html')).join('\n') + '\n    ' + close)

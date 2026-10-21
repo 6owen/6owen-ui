@@ -1,8 +1,9 @@
-import { createContext, useContext } from "react"
+import { useContext } from "react"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
+import { PreviewSelectPortalContext } from "./preview-select-context"
 
 /** The preview mount supplies a styled, themed portal outside clipped component tiles. */
-export const PreviewSelectPortalContext = createContext<HTMLElement | null>(null)
+export { PreviewSelectPortalContext } from "./preview-select-context"
 
 export interface PreviewSelectOption {
   value: string

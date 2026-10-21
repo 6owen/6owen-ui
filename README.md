@@ -49,6 +49,8 @@ Configuration references: [Netlify](https://docs.netlify.com/build/configure-bui
 
 `components/catalog.json` is the source of truth for categories, names, source references, preview modules, component files and registry dependencies. The build generates the homepage cards, grouped documentation navigation data, installation instructions, source panels and one registry item per style.
 
+Previews load per component: detail pages initialize only the selected component, and homepage cards load near the viewport. Source code is fetched separately, and preview fonts/images are cached as independent assets. See [preview performance](docs/preview-performance.md). Run `npm run test:preview-loading` after the build to check loading behavior and payload budgets.
+
 ```text
 Components
   Hero

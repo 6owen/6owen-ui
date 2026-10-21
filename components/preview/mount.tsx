@@ -136,7 +136,7 @@ function mountPreview(host: HTMLElement, entry: PreviewEntry): MountedPreview {
   const portalShadow = portalHost.attachShadow({ mode: "open" })
   portalShadow.addEventListener("click", stopControlClick)
   const portalStyle = document.createElement("style")
-  const overlayCSS = id === "tonal-workspace-template" ? entry.css.replace(/@font-face\s*\{[^}]+\}/g, "") + `@layer properties{*,::before,::after{${initialValues}}}` : ""
+  const overlayCSS = ["tonal-workspace-template", "zoom-gallery"].includes(id) ? entry.css.replace(/@font-face\s*\{[^}]+\}/g, "") + `@layer properties{*,::before,::after{${initialValues}}}` : ""
   portalStyle.textContent = ':host{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*,::before,::after{box-sizing:border-box}' + selectStyles + overlayCSS
   const portalContainer = document.createElement("div")
   portalShadow.append(portalStyle, portalContainer)

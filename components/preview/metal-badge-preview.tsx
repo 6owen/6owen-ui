@@ -16,7 +16,7 @@ export default function MetalBadgePreview({ compact = false }: { compact?: boole
     <style>{styles}</style>
     <div className="metal-badge-preview-stage" onClick={event => { if (!compact) event.stopPropagation() }}>
       <MetalBadge ref={badge} svg={source} finish={finish} roughness={roughness} autoRotate={autoRotate && !compact} title="Studio seal" />
-      {!compact && <><span className="metal-badge-preview-label">Cast from a vector.</span><span className="metal-badge-preview-hint">Drag to rotate · Scroll to zoom</span><img className="metal-badge-preview-original" src={`data:image/svg+xml,${encodeURIComponent(source)}`} alt="Original SVG artwork" /></>}
+      {!compact && <p className="metal-badge-preview-hint">Drag to rotate · Scroll to zoom</p>}
     </div>
     {!compact && <>
       <PreviewCustomize name="Metal Badge">

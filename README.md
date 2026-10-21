@@ -111,6 +111,10 @@ Components
     Sticker Forge
   Badge
     Metal Badge
+  Folder
+    Gallery Folder
+  Gallery
+    Zoom Gallery
   Template
     BoAI Agent Template
     Tonal Workspace Template
@@ -198,6 +202,12 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 ## Metal badges
 
 [Metal Badge](docs/metal-badge.md) adds a Three.js SVG relief component under **Badge**, adapted from the local SchoolMedalPreview. It includes enamel/gold/silver/copper finishes, rotation, an SVG editor and explicit errors for unsupported artwork. Hidden-layer and dense-layer conversion issues are corrected; source replacement reuses the renderer and disposes old geometry. Preview: `detail.html?t=metal-badge`; install: `r/metal-badge.json`. See the [code review](docs/metal-badge-review.md) and run `npm run test:metal-badge`.
+
+## Gallery folders
+
+[Gallery Folder](docs/gallery-folder.md) extracts the translucent folder and spring-driven sticker stack from [CatsJuice/sticker-forge](https://github.com/CatsJuice/sticker-forge). Hover or focus opens the previews; color, size, artwork and expansion are configurable. Includes the upstream MIT license and reduced-motion support, with no animation-library dependency. Preview: `detail.html?t=gallery-folder`; install: `r/gallery-folder.json`. Run `npm run test:gallery-folder` for interaction and animation cleanup checks.
+
+[Zoom Gallery](docs/zoom-gallery.md) ports the local Postly image gallery with masonry, print tilt, corner marks and FLIP zoom. The grid loads lightweight thumbnails; original images load only after activation, with a thumbnail placeholder, keyboard dismissal and focus restoration. The demo uses separate local replacement photographs. Preview: `detail.html?t=zoom-gallery`; install: `r/zoom-gallery.json`. Run `npm run test:zoom-gallery` for loading, focus, portals and cleanup checks.
 
 ## Add another style
 

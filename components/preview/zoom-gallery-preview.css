@@ -1,0 +1,8 @@
+.zoom-gallery-demo { padding: 20px; }
+.zoom-gallery-demo .zoom-gallery { padding: 24px 0; }
+.zoom-gallery-preview-hint { margin: 0; color: #888; font-size: 12px; text-align: center; }
+.zoom-gallery-demo .preview-customize { margin-top: 24px; }
+.zoom-gallery-demo.compact { display: grid; align-items: center; height: 260px; padding: 20px; overflow: hidden; }
+.zoom-gallery-demo.compact .zoom-gallery { padding: 0; }
+.zoom-gallery-demo.compact .zoom-gallery-grid { columns: 3; }
+@media(max-width:540px) { .zoom-gallery-demo { padding: 12px; } }

@@ -1959,6 +1959,84 @@
           "target": "~/components/ui/metal-badge/THREE.LICENSE.txt"
         }
       ]
+    },
+    {
+      "name": "gallery-folder",
+      "type": "registry:ui",
+      "title": "Gallery Folder",
+      "description": "Glass folder · Spring-loaded sticker previews",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/gallery-folder.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/gallery-folder.tsx"
+        },
+        {
+          "path": "components/ui/gallery-folder.css",
+          "type": "registry:file",
+          "target": "~/components/ui/gallery-folder.css"
+        },
+        {
+          "path": "components/ui/gallery-folder/spring.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/gallery-folder/spring.ts"
+        },
+        {
+          "path": "components/ui/gallery-folder/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/gallery-folder/LICENSE.md"
+        },
+        {
+          "path": "components/ui/gallery-folder/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/gallery-folder/SOURCES.md"
+        }
+      ]
+    },
+    {
+      "name": "zoom-gallery",
+      "type": "registry:ui",
+      "title": "Zoom Gallery",
+      "description": "Masonry photographs · Thumbnail-to-original zoom",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/zoom-gallery.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/zoom-gallery.tsx"
+        },
+        {
+          "path": "components/ui/zoom-gallery.css",
+          "type": "registry:file",
+          "target": "~/components/ui/zoom-gallery.css"
+        },
+        {
+          "path": "components/ui/zoom-gallery/zoom-image.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/zoom-gallery/zoom-image.tsx"
+        },
+        {
+          "path": "components/ui/zoom-gallery/geometry.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/zoom-gallery/geometry.ts"
+        },
+        {
+          "path": "components/ui/zoom-gallery/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/zoom-gallery/SOURCES.md"
+        },
+        {
+          "path": "components/ui/zoom-gallery/CALI_LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/zoom-gallery/CALI_LICENSE.md"
+        },
+        {
+          "path": "components/ui/zoom-gallery/POSTLY_LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
+        }
+      ]
     }
   ]
 }

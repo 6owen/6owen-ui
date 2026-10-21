@@ -2303,5 +2303,99 @@
         "target": "~/components/ui/metal-badge/THREE.LICENSE.txt"
       }
     ]
+  },
+  {
+    "id": "gallery-folder",
+    "title": "Gallery Folder",
+    "category": "Folder",
+    "description": "Glass folder · Spring-loaded sticker previews",
+    "source": "https://github.com/CatsJuice/sticker-forge/blob/main/app/GalleryFolder.tsx",
+    "component": "components/ui/gallery-folder.tsx",
+    "stylesheet": "components/ui/gallery-folder.css",
+    "preview": "components/preview/gallery-folder-preview.tsx",
+    "exportName": "GalleryFolder",
+    "usage": "<GalleryFolder items={stickers} color=\"#59b0d8\" size={112} onClick={openGallery} />",
+    "setup": "Adapted from CatsJuice/sticker-forge under MIT. Preserves the translucent folder, seeded sticker stack, hover/focus expansion and spring entrance from gallery-folder-slot-motion. Accepts caller-provided image URLs, color, size, forced expansion, native button props and ref. Respects reduced motion and releases animation frames on unmount. Leave space above for the expanded stack. Includes upstream source notes and MIT license. See docs/gallery-folder.md.",
+    "stack": "React, SVG, CSS glass layers and damped springs",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/gallery-folder.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/gallery-folder.tsx"
+      },
+      {
+        "path": "components/ui/gallery-folder.css",
+        "type": "registry:file",
+        "target": "~/components/ui/gallery-folder.css"
+      },
+      {
+        "path": "components/ui/gallery-folder/spring.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/gallery-folder/spring.ts"
+      },
+      {
+        "path": "components/ui/gallery-folder/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/gallery-folder/LICENSE.md"
+      },
+      {
+        "path": "components/ui/gallery-folder/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/gallery-folder/SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "zoom-gallery",
+    "title": "Zoom Gallery",
+    "category": "Gallery",
+    "description": "Masonry photographs · Thumbnail-to-original zoom",
+    "source": "docs/zoom-gallery.md",
+    "component": "components/ui/zoom-gallery.tsx",
+    "stylesheet": "components/ui/zoom-gallery.css",
+    "preview": "components/preview/zoom-gallery-preview.tsx",
+    "exportName": "ZoomGallery",
+    "usage": "<ZoomGallery images={photos} columns={3} gap={12} />",
+    "setup": "Ported from your local Postly gallery. Preserves masonry, print tilt, calibration corners and FLIP zoom. Each image provides a lightweight src thumbnail, a fullSrc original, intrinsic width/height and alt text. Originals load only after activation, retaining the thumbnail as a placeholder. Includes keyboard/reduced-motion support, focus restoration, recoverable image errors, Shadow DOM portals and animation cleanup. Includes Postly/Cali MIT source notices. Demo photographs are separate local assets. See docs/zoom-gallery.md.",
+    "stack": "React, CSS columns and transform-based FLIP animation",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/zoom-gallery.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/zoom-gallery.tsx"
+      },
+      {
+        "path": "components/ui/zoom-gallery.css",
+        "type": "registry:file",
+        "target": "~/components/ui/zoom-gallery.css"
+      },
+      {
+        "path": "components/ui/zoom-gallery/zoom-image.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/zoom-gallery/zoom-image.tsx"
+      },
+      {
+        "path": "components/ui/zoom-gallery/geometry.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/zoom-gallery/geometry.ts"
+      },
+      {
+        "path": "components/ui/zoom-gallery/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/zoom-gallery/SOURCES.md"
+      },
+      {
+        "path": "components/ui/zoom-gallery/CALI_LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/zoom-gallery/CALI_LICENSE.md"
+      },
+      {
+        "path": "components/ui/zoom-gallery/POSTLY_LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
+      }
+    ]
   }
 ]

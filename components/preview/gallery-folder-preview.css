@@ -1,0 +1,8 @@
+.gallery-folder-demo { padding: 20px; }
+.gallery-folder-preview-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 360px; padding-bottom: 36px; }
+.gallery-folder-demo .gallery-folder-preview { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 2.5px 3.5px rgba(19,26,43,.2)); }
+.gallery-folder-preview-hint { margin: 0; text-align: center; color: #888; font-size: 12px; }
+.gallery-folder-demo .preview-customize { margin-top: 24px; }
+.gallery-folder-demo.compact { padding: 0; }
+.gallery-folder-demo.compact .gallery-folder-preview-stage { height: 260px; padding-bottom: 48px; }
+@media (max-width: 540px) { .gallery-folder-demo { padding: 12px; } }

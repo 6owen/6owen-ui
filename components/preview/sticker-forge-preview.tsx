@@ -25,7 +25,6 @@ const defaults = { artwork: "badge", material: "original" as StickerMaterialType
 export default function StickerForgePreview({ compact = false }: { compact?: boolean }) {
   const [settings, setSettings] = useState(defaults)
   const [text, setText] = useState("STAY CURIOUS")
-  const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState(false)
   const sticker = useRef<StickerForgeHandle>(null)
   const source = useMemo<StickerSource>(() => settings.artwork === "badge" ? badge : settings.artwork === "image"
@@ -44,17 +43,11 @@ export default function StickerForgePreview({ compact = false }: { compact?: boo
   return <div className={`demo sticker-forge-demo${compact ? " compact" : ""}`}>
     <style>{previewStyles}</style>
     <div className="sticker-forge-preview-stage" onClick={event => { if (!compact) event.stopPropagation() }}>
-      <span className="sticker-forge-preview-caption" aria-hidden="true">A little room for play.</span>
       <StickerForge ref={sticker} source={source} options={options} className="sticker-forge-preview-canvas"
-        onReady={() => setReady(true)} onError={() => setReady(false)} onPeelChange={setProgress} />
-      {!compact && <div className="sticker-forge-preview-hint"><span>Drag an edge to peel. Pull further to release.</span><output aria-label="Peel progress">{Math.round(progress * 100)}%</output></div>}
+        onReady={() => setReady(true)} onError={() => setReady(false)} />
+      {!compact && <p className="sticker-forge-preview-hint">Drag an edge to peel. Pull further to release.</p>}
     </div>
     {!compact && <>
-      <div className="sticker-forge-preview-actions">
-        <span>Focus the sticker: arrow keys to peel · Space to reset</span>
-        <div><button type="button" disabled={!ready} onClick={() => sticker.current?.reset()}>Reset peel</button>
-          <button type="button" disabled={!ready} onClick={() => sticker.current?.reappear()}>Replay entrance</button></div>
-      </div>
       <PreviewCustomize name="Sticker Forge">
         <PreviewChoice label="Artwork" value={settings.artwork} options={[{ value: "badge", label: "SVG badge" }, { value: "text", label: "Text" }, { value: "image", label: "Image" }]} onChange={value => change("artwork", value)} />
         <PreviewChoice label="Finish" value={settings.material} options={finishes} onChange={value => change("material", value as StickerMaterialType)} />
@@ -66,7 +59,7 @@ export default function StickerForgePreview({ compact = false }: { compact?: boo
         <PreviewRange label="Outline" value={settings.outline} min={0} max={32} step={1} suffix="px" onChange={value => change("outline", value)} />
         <PreviewToggle label="Adhesive residue" checked={settings.residue} onChange={value => change("residue", value)} />
         <PreviewToggle label="Surface shadow" checked={settings.surfaceShadow} onChange={value => change("surfaceShadow", value)} />
-        <div className="sticker-forge-preview-footer"><span>Text, SVG or your own transparent image.</span><button type="button" onClick={() => { setSettings(defaults); setText("STAY CURIOUS"); sticker.current?.reset() }}>Reset all</button></div>
+        <div className="sticker-forge-preview-footer"><div><button type="button" disabled={!ready} onClick={() => sticker.current?.reset()}>Reset peel</button><button type="button" disabled={!ready} onClick={() => sticker.current?.reappear()}>Replay entrance</button></div><button type="button" onClick={() => { setSettings(defaults); setText("STAY CURIOUS"); sticker.current?.reset() }}>Reset all</button></div>
       </PreviewCustomize>
     </>}
   </div>

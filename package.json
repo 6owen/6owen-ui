@@ -26,7 +26,9 @@
     "test:sticker-forge": "node build/test-sticker-forge.mjs",
     "test:metal-badge": "node build/test-metal-badge.mjs",
     "test:preview-loading": "node build/test-preview-loading.mjs",
-    "test:tonal": "node build/test-tonal-workspace-template.mjs"
+    "test:tonal": "node build/test-tonal-workspace-template.mjs",
+    "test:gallery-folder": "node build/test-gallery-folder.mjs",
+    "test:zoom-gallery": "node build/test-zoom-gallery.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

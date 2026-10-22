@@ -2066,6 +2066,25 @@
           "target": "~/components/ui/glass-phone/SOURCES.md"
         }
       ]
+    },
+    {
+      "name": "safari",
+      "type": "registry:ui",
+      "title": "Safari",
+      "description": "Magic UI browser mockup · Original SVG",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/safari.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/safari.tsx"
+        },
+        {
+          "path": "components/ui/safari/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/safari/LICENSE.md"
+        }
+      ]
     }
   ]
 }

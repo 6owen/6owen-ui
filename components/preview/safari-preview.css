@@ -1,0 +1,7 @@
+.safari-preview { padding: 34px 20px 28px; background: transparent; }
+.safari-preview-stage { display: grid; place-items: center; min-height: 500px; }
+.safari-preview-size { max-width: 100%; }
+.safari-preview .preview-customize { max-width: 720px; margin: 12px auto 0; }
+.safari-preview.compact { display: grid; place-items: center; height: 260px; padding: 10px; overflow: hidden; }
+.safari-preview.compact .safari-preview-stage { min-height: 0; width: 100%; }
+@media (max-width: 560px) { .safari-preview { padding: 28px 4px; } .safari-preview-stage { min-height: 0; } }

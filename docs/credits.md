@@ -10,6 +10,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 - **Glass Phone Mockup:** the single glass phone shape and layout are visually adapted from the `dcard` mockup on [wabi.ai](https://wabi.ai/). The frame is implemented locally in CSS and React. The default screen uses replacement Unsplash photography, a project portrait and original SVG cards. See [source notes](../components/ui/glass-phone/SOURCES.md) and [usage](glass-phone-mockup.md).
 
+- **Safari:** the component is copied from [Magic UI's Safari source](https://github.com/magicuidesign/magicui/blob/efe76fc5755eca1142dd4f74c1d6f0ace2887e3c/apps/www/registry/magicui/safari.tsx), revision `efe76fc`, under MIT. Its [license](../components/ui/safari/LICENSE.md) ships with the registry item. See [usage](safari.md).
+
 - **Metal Badge:** adapted from the user's local `china-university` SchoolMedalPreview, model builder and viewport helper. Preserves its metallic relief, dimensions, camera and neutral light settings, with conversion and lifecycle corrections described in the [review](metal-badge-review.md). Three.js MIT notice is bundled; demo seals are locally authored synthetic vectors. See [source map](../components/ui/metal-badge/SOURCES.md).
 
 - **Sticker Forge:** the eight engine modules are copied unchanged from the user's local `china-university/apps/web/src/lib/sticker-forge`, which vendors [CatsJuice/sticker-forge](https://github.com/CatsJuice/sticker-forge/tree/068caa49), revision `068caa49`, under MIT. Original headers and license are bundled. The React adapter and SVG badge are authored locally; the image preview reuses the existing local robot artwork. See [source notes](../components/ui/sticker-forge/SOURCES.md) and [usage](sticker-forge.md).

@@ -2434,5 +2434,32 @@
         "target": "~/components/ui/glass-phone/SOURCES.md"
       }
     ]
+  },
+  {
+    "id": "safari",
+    "title": "Safari",
+    "category": "Mockup",
+    "description": "Magic UI browser mockup · Original SVG",
+    "source": "https://magicui.design/docs/components/safari",
+    "component": "components/ui/safari.tsx",
+    "stylesheet": "components/ui/safari.css",
+    "preview": "components/preview/safari-preview.tsx",
+    "exportName": "Safari",
+    "usage": "<div style={{ width: 900 }}><Safari url=\"google.com\" /></div>",
+    "setup": "Magic UI's original Safari component, copied from its MIT-licensed source. SVG window with default and simple modes; accepts imageSrc or videoSrc. The parent controls width and the component keeps a 1203:753 aspect ratio. See docs/safari.md and the included license.",
+    "stack": "React and Tailwind CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/safari.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/safari.tsx"
+      },
+      {
+        "path": "components/ui/safari/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/safari/LICENSE.md"
+      }
+    ]
   }
 ]

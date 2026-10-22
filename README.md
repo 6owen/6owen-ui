@@ -124,6 +124,7 @@ Components
 
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
 - `components/ui/soft-button.css` — Soft Button surface tokens and themes.
+    Safari
 - `components/preview/soft-button-preview.tsx` — this style's variants, sizes and state controls.
 - `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
 - `build/components.mjs` — catalog-driven build.
@@ -211,7 +212,7 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 
 [Zoom Gallery](docs/zoom-gallery.md) ports the local Postly image gallery with masonry, print tilt, corner marks and FLIP zoom. The grid loads lightweight thumbnails; original images load only after activation, with a thumbnail placeholder, keyboard dismissal and focus restoration. The demo uses separate local replacement photographs. Preview: `detail.html?t=zoom-gallery`; install: `r/zoom-gallery.json`. Run `npm run test:zoom-gallery` for loading, focus, portals and cleanup checks.
 
-## Phone mockups
+## Device mockups
 
 [Glass Phone Mockup](docs/glass-phone-mockup.md) adapts the glass phone from [wabi.ai](https://wabi.ai/) as a single transparent mockup with a chromatic rim and a custom home screen. Width, brand and screen content are configurable. Preview: `detail.html?t=glass-phone-mockup`; install: `r/glass-phone-mockup.json`. Replacement Unsplash photos and original SVG cards are embedded for standalone installation; [source notes](components/ui/glass-phone/SOURCES.md) record their origin.
 
@@ -219,6 +220,8 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 
 1. Add its component and stylesheet, such as `components/ui/texture-button.tsx` and `texture-button.css`. Keep CSS selectors and custom tokens scoped to that style.
 2. Add a preview module exporting a default React component accepting `{ compact?: boolean }`. Each preview owns its variant and size options.
+[Safari](docs/safari.md) copies the MIT-licensed [Magic UI Safari component](https://magicui.design/docs/components/safari): its SVG window, 1203:753 proportions, default and simple modes, and image/video slots. The wrapper controls its width. Preview: `detail.html?t=safari`; install: `r/safari.json`.
+
 3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Soft Button entry as the schema example.
 4. Run `npm run build` and `npm run check:components`.
 

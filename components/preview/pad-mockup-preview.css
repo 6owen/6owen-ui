@@ -1,6 +1,0 @@
-.pad-mockup-preview { padding: 36px 20px 28px; background: transparent; }
-.pad-mockup-preview-stage { display: grid; place-items: center; min-height: 570px; padding-bottom: 90px; }
-.pad-mockup-preview .preview-customize { max-width: 720px; margin: 0 auto; }
-.pad-mockup-preview.compact { display: grid; place-items: center; height: 260px; padding: 10px; overflow: hidden; }
-.pad-mockup-preview.compact .pad-mockup-preview-stage { min-height: 0; width: 100%; padding: 0 0 30px; }
-@media (max-width: 560px) { .pad-mockup-preview { padding: 24px 4px; } .pad-mockup-preview-stage { min-height: 0; padding-bottom: 48px; } }

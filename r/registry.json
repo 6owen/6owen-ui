@@ -2068,6 +2068,25 @@
       ]
     },
     {
+      "name": "glass-pad-mockup",
+      "type": "registry:ui",
+      "title": "Glass Pad Mockup",
+      "description": "Glass tablet frame · Replaceable screen",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/glass-pad-mockup.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/glass-pad-mockup.tsx"
+        },
+        {
+          "path": "components/ui/glass-pad-mockup.css",
+          "type": "registry:file",
+          "target": "~/components/ui/glass-pad-mockup.css"
+        }
+      ]
+    },
+    {
       "name": "safari",
       "type": "registry:ui",
       "title": "Safari",
@@ -2106,21 +2125,21 @@
       ]
     },
     {
-      "name": "pad-mockup",
+      "name": "pad",
       "type": "registry:ui",
       "title": "Pad",
       "description": "Static black tablet frame · Replaceable screen",
       "dependencies": [],
       "files": [
         {
-          "path": "components/ui/pad-mockup.tsx",
+          "path": "components/ui/pad.tsx",
           "type": "registry:ui",
-          "target": "~/components/ui/pad-mockup.tsx"
+          "target": "~/components/ui/pad.tsx"
         },
         {
-          "path": "components/ui/pad-mockup.css",
+          "path": "components/ui/pad.css",
           "type": "registry:file",
-          "target": "~/components/ui/pad-mockup.css"
+          "target": "~/components/ui/pad.css"
         }
       ]
     }

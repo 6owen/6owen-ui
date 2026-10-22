@@ -1,0 +1,117 @@
+.glass-pad-mockup {
+  /* Match the 320px Glass Phone bezel at the Pad's default 720px width. */
+  --glass-pad-mockup-frame-scale: 44.444444cqw;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.glass-pad-mockup, .glass-pad-mockup * { box-sizing: border-box; }
+
+.glass-pad-mockup__device {
+  --glass-pad-mockup-screen-inset: calc(var(--glass-pad-mockup-frame-scale) * .048);
+  --glass-pad-mockup-contour-inset: calc(var(--glass-pad-mockup-frame-scale) * .032);
+  --glass-pad-mockup-screen-radius: 5px;
+  /* Each inner contour shares the screen's corner center. */
+  --glass-pad-mockup-contour-radius: calc(var(--glass-pad-mockup-screen-radius) + var(--glass-pad-mockup-screen-inset) - var(--glass-pad-mockup-contour-inset));
+  --glass-pad-mockup-rim-inset: calc(var(--glass-pad-mockup-frame-scale) * .023);
+  --glass-pad-mockup-rim-radius: calc(var(--glass-pad-mockup-screen-radius) + var(--glass-pad-mockup-screen-inset) - var(--glass-pad-mockup-rim-inset));
+  --glass-pad-mockup-line: min(1px, calc(var(--glass-pad-mockup-frame-scale) * .003125));
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: 0 30px 48px -30px #27344042, 0 9px 16px -11px #27344038,
+    inset 0 0 0 1px #94a6b68c, inset 0 0 0 2px #ffffffb0;
+}
+.glass-pad-mockup__device::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: var(--glass-pad-mockup-screen-inset);
+  border-radius: var(--glass-pad-mockup-screen-radius);
+  background: transparent;
+  -webkit-backdrop-filter: blur(calc(var(--glass-pad-mockup-frame-scale) * .078)) saturate(1.15);
+  backdrop-filter: blur(calc(var(--glass-pad-mockup-frame-scale) * .078)) saturate(1.15);
+  box-shadow: inset 0 1px 2px #fff9, inset 0 0 14px #d9edff36;
+}
+.glass-pad-mockup__screen {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  inset: var(--glass-pad-mockup-screen-inset);
+  overflow: hidden;
+  border-radius: var(--glass-pad-mockup-screen-radius);
+  background: transparent;
+  color: #14171a;
+  container-type: inline-size;
+}
+.glass-pad-mockup__screen::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--glass-pad-mockup-line);
+  background: conic-gradient(from 20deg, #a8d9eb, #d9b7f2 20%, #9ad8e5 39%, #f0c69d 57%, #a6d8c7 73%, #c6b8ed 88%, #a8d9eb);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .8;
+  pointer-events: none;
+}
+.glass-pad-mockup__rim {
+  /* The rim aperture follows the inner contours, independently of the shell's 12px corners. */
+  --glass-pad-mockup-rim-corner: radial-gradient(circle closest-side, #fff calc(100% - .5px), transparent 100%);
+  --glass-pad-mockup-rim-diameter: calc(var(--glass-pad-mockup-rim-radius) * 2);
+  --glass-pad-mockup-rim-mask:
+    linear-gradient(#fff 0 0) 0 0 / 100% 100%,
+    linear-gradient(#fff 0 0) center / calc(100% - (var(--glass-pad-mockup-rim-inset) + var(--glass-pad-mockup-rim-radius)) * 2) calc(100% - var(--glass-pad-mockup-rim-inset) * 2),
+    linear-gradient(#fff 0 0) center / calc(100% - var(--glass-pad-mockup-rim-inset) * 2) calc(100% - (var(--glass-pad-mockup-rim-inset) + var(--glass-pad-mockup-rim-radius)) * 2),
+    var(--glass-pad-mockup-rim-corner) left var(--glass-pad-mockup-rim-inset) top var(--glass-pad-mockup-rim-inset) / var(--glass-pad-mockup-rim-diameter) var(--glass-pad-mockup-rim-diameter),
+    var(--glass-pad-mockup-rim-corner) right var(--glass-pad-mockup-rim-inset) top var(--glass-pad-mockup-rim-inset) / var(--glass-pad-mockup-rim-diameter) var(--glass-pad-mockup-rim-diameter),
+    var(--glass-pad-mockup-rim-corner) left var(--glass-pad-mockup-rim-inset) bottom var(--glass-pad-mockup-rim-inset) / var(--glass-pad-mockup-rim-diameter) var(--glass-pad-mockup-rim-diameter),
+    var(--glass-pad-mockup-rim-corner) right var(--glass-pad-mockup-rim-inset) bottom var(--glass-pad-mockup-rim-inset) / var(--glass-pad-mockup-rim-diameter) var(--glass-pad-mockup-rim-diameter);
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  background: conic-gradient(from 155deg, #f4fcffb0, #506a8070 11%, #fff 19%, #d8f0ff60 25%, #f5fcff30 34%, #efcfae80 45%, #fff 48%, #637c9470 53%, #e4f3ff40 65%, #a1acb380 77%, #fff 84%, #f4fcffb0);
+  -webkit-mask: var(--glass-pad-mockup-rim-mask);
+  mask: var(--glass-pad-mockup-rim-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor, source-over, source-over, source-over, source-over, source-over, source-over;
+  mask-composite: exclude, add, add, add, add, add, add;
+  -webkit-backdrop-filter: blur(2px) saturate(1.35);
+  backdrop-filter: blur(2px) saturate(1.35);
+  pointer-events: none;
+}
+.glass-pad-mockup__device::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: var(--glass-pad-mockup-contour-inset);
+  border: calc(var(--glass-pad-mockup-line) * 1.5) solid #1d252cdb;
+  border-radius: var(--glass-pad-mockup-contour-radius);
+  box-shadow: 0 0 0 var(--glass-pad-mockup-line) #fff, 0 0 0 calc(var(--glass-pad-mockup-line) * 2) #9dcde250,
+    inset 0 0 0 var(--glass-pad-mockup-line) #fff, inset 0 0 0 calc(var(--glass-pad-mockup-line) * 2) #9ac7dd6b;
+  pointer-events: none;
+}
+
+.glass-pad-mockup__screen:empty { background: #e5e5e5; }
+
+.glass-pad-mockup__screen > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (forced-colors: active) {
+  .glass-pad-mockup__device { outline: 2px solid CanvasText; }
+}

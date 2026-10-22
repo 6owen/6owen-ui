@@ -120,13 +120,14 @@ Components
     Tonal Workspace Template
   Mockup
     Glass Phone Mockup
+    Glass Pad Mockup
+    Safari
+    iPhone
+    Pad
 ```
 
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
 - `components/ui/soft-button.css` — Soft Button surface tokens and themes.
-    Safari
-    iPhone
-    Pad
 - `components/preview/soft-button-preview.tsx` — this style's variants, sizes and state controls.
 - `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
 - `build/components.mjs` — catalog-driven build.
@@ -218,16 +219,18 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 
 [Glass Phone Mockup](docs/glass-phone-mockup.md) adapts the glass phone from [wabi.ai](https://wabi.ai/) as a single transparent mockup with a chromatic rim and a custom home screen. Width, brand and screen content are configurable. Preview: `detail.html?t=glass-phone-mockup`; install: `r/glass-phone-mockup.json`. Replacement Unsplash photos and original SVG cards are embedded for standalone installation; [source notes](components/ui/glass-phone/SOURCES.md) record their origin.
 
+[Glass Pad Mockup](docs/glass-pad-mockup.md) offers a separate transparent tablet with the glass shell and refractive rim from Glass Phone Mockup, plus concentric inner contours and a chromatic screen edge. Preview: `detail.html?t=glass-pad-mockup`; install: `r/glass-pad-mockup.json`.
+
+[Safari](docs/safari.md) copies the MIT-licensed [Magic UI Safari component](https://magicui.design/docs/components/safari): its SVG window, 1203:753 proportions, default and simple modes, and image/video slots. The wrapper controls its width. Preview: `detail.html?t=safari`; install: `r/safari.json`.
+
+[iPhone](docs/iphone.md) adapts the MIT-licensed [Magic UI iPhone component](https://magicui.design/docs/components/iphone): its SVG phone frame, 433:882 proportions and image/video slots, plus an optional Dynamic Island that is shown by default. The wrapper controls its width. Preview: `detail.html?t=iphone`; install: `r/iphone.json`.
+
+[Pad](docs/pad.md) preserves the original dark tablet bezel, inset screen and layered shadow from the local tanplate `ContainerScroll` card, without scroll animation. The screen accepts an image or custom React content, and uses `#e5e5e5` when empty. Preview: `detail.html?t=pad`; install: `r/pad.json`.
+
 ## Add another style
 
 1. Add its component and stylesheet, such as `components/ui/texture-button.tsx` and `texture-button.css`. Keep CSS selectors and custom tokens scoped to that style.
 2. Add a preview module exporting a default React component accepting `{ compact?: boolean }`. Each preview owns its variant and size options.
-[Safari](docs/safari.md) copies the MIT-licensed [Magic UI Safari component](https://magicui.design/docs/components/safari): its SVG window, 1203:753 proportions, default and simple modes, and image/video slots. The wrapper controls its width. Preview: `detail.html?t=safari`; install: `r/safari.json`.
-
-[iPhone](docs/iphone.md) adapts the MIT-licensed [Magic UI iPhone component](https://magicui.design/docs/components/iphone): its SVG phone frame, 433:882 proportions and image/video slots, plus an optional Dynamic Island that is off by default. The wrapper controls its width. Preview: `detail.html?t=iphone`; install: `r/iphone.json`.
-
-[Pad](docs/pad-mockup.md) adapts the static black tablet frame from the local tanplate `ContainerScroll` card without its scroll animation. The screen accepts an image or custom React content. Preview: `detail.html?t=pad-mockup`; install: `r/pad-mockup.json`.
-
 3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Soft Button entry as the schema example.
 4. Run `npm run build` and `npm run check:components`.
 

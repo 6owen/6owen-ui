@@ -2436,6 +2436,33 @@
     ]
   },
   {
+    "id": "glass-pad-mockup",
+    "title": "Glass Pad Mockup",
+    "category": "Mockup",
+    "description": "Glass tablet frame · Replaceable screen",
+    "source": "docs/glass-pad-mockup.md",
+    "component": "components/ui/glass-pad-mockup.tsx",
+    "stylesheet": "components/ui/glass-pad-mockup.css",
+    "preview": "components/preview/glass-pad-mockup-preview.tsx",
+    "exportName": "GlassPadMockup",
+    "usage": "<div style={{ width: 720 }}><GlassPadMockup src=\"/your-image.webp\" alt=\"Screen preview\" /></div>",
+    "setup": "Static landscape tablet using the Glass Phone Mockup shell layers: transparent body, refractive rim, fine inner contour and a chromatic screen edge. Preserves the Pad's original 12px outer corners and 5px screen corners, with concentric inner contours derived from the screen inset. Supply src and alt for an image, or children for arbitrary screen content. An empty screen uses #e5e5e5. No scroll animation or Motion dependency. The preview photograph is not included in the installable component. See docs/glass-pad-mockup.md.",
+    "stack": "React and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/glass-pad-mockup.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/glass-pad-mockup.tsx"
+      },
+      {
+        "path": "components/ui/glass-pad-mockup.css",
+        "type": "registry:file",
+        "target": "~/components/ui/glass-pad-mockup.css"
+      }
+    ]
+  },
+  {
     "id": "safari",
     "title": "Safari",
     "category": "Mockup",
@@ -2472,8 +2499,8 @@
     "stylesheet": "components/ui/iphone.css",
     "preview": "components/preview/iphone-preview.tsx",
     "exportName": "Iphone",
-    "usage": "<div style={{ width: 320 }}><Iphone showDynamicIsland={false} /></div>",
-    "setup": "Adapted from Magic UI's MIT-licensed iPhone source. SVG phone frame with optional src image or videoSrc video. The optional showDynamicIsland prop defaults to false; set it to true to restore the original camera island. The parent controls width and the component keeps a 433:882 aspect ratio. See docs/iphone.md and the included license.",
+    "usage": "<div style={{ width: 320 }}><Iphone /></div>",
+    "setup": "Adapted from Magic UI's MIT-licensed iPhone source. SVG phone frame with optional src image or videoSrc video. The optional showDynamicIsland prop defaults to true; set it to false to hide the camera island. The parent controls width and the component keeps a 433:882 aspect ratio. See docs/iphone.md and the included license.",
     "stack": "React and Tailwind CSS",
     "dependencies": [],
     "files": [
@@ -2490,30 +2517,33 @@
     ]
   },
   {
-    "id": "pad-mockup",
+    "id": "pad",
     "title": "Pad",
     "category": "Mockup",
     "description": "Static black tablet frame · Replaceable screen",
-    "source": "docs/pad-mockup.md",
-    "component": "components/ui/pad-mockup.tsx",
-    "stylesheet": "components/ui/pad-mockup.css",
-    "preview": "components/preview/pad-mockup-preview.tsx",
-    "exportName": "PadMockup",
-    "usage": "<div style={{ width: 720 }}><PadMockup src=\"/your-image.webp\" alt=\"Screen preview\" /></div>",
-    "setup": "Static tablet frame adapted from your local tanplate ContainerScroll card. Preserves the black bezel, inset screen, landscape proportions and layered shadow without scroll animation or Motion. Supply src and alt for an image, or children for arbitrary screen content. The preview uses a replacement lake photograph; the installable component does not include demo photography. See docs/pad-mockup.md.",
+    "source": "docs/pad.md",
+    "component": "components/ui/pad.tsx",
+    "stylesheet": "components/ui/pad.css",
+    "preview": "components/preview/pad-preview.tsx",
+    "exportName": "Pad",
+    "usage": "<div style={{ width: 720 }}><Pad src=\"/your-image.webp\" alt=\"Screen preview\" /></div>",
+    "setup": "Static tablet frame adapted from your local tanplate ContainerScroll card. Preserves the black bezel, inset screen, landscape proportions and layered shadow without scroll animation or Motion. Supply src and alt for an image, or children for arbitrary screen content. An empty screen uses #e5e5e5. The preview uses a replacement lake photograph; the installable component does not include demo photography. See docs/pad.md.",
     "stack": "React and scoped CSS",
     "dependencies": [],
     "files": [
       {
-        "path": "components/ui/pad-mockup.tsx",
+        "path": "components/ui/pad.tsx",
         "type": "registry:ui",
-        "target": "~/components/ui/pad-mockup.tsx"
+        "target": "~/components/ui/pad.tsx"
       },
       {
-        "path": "components/ui/pad-mockup.css",
+        "path": "components/ui/pad.css",
         "type": "registry:file",
-        "target": "~/components/ui/pad-mockup.css"
+        "target": "~/components/ui/pad.css"
       }
+    ],
+    "aliases": [
+      "pad-mockup"
     ]
   }
 ]

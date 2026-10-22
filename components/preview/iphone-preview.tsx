@@ -11,7 +11,7 @@ const contentOptions = [
 export default function IphonePreview({ compact = false }: { compact?: boolean }) {
   const [width, setWidth] = useState(320)
   const [content, setContent] = useState("frame")
-  const [showDynamicIsland, setShowDynamicIsland] = useState(false)
+  const [showDynamicIsland, setShowDynamicIsland] = useState(true)
 
   return <div className={`demo iphone-preview${compact ? " compact" : ""}`}>
     <style>{styles}</style>

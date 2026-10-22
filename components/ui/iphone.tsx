@@ -25,7 +25,7 @@ export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
 export function Iphone({
   src,
   videoSrc,
-  showDynamicIsland = false,
+  showDynamicIsland = true,
   className,
   style,
   ...props

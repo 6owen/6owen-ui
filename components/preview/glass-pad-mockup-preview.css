@@ -1,0 +1,6 @@
+.glass-pad-mockup-preview { padding: 36px 20px 28px; background: transparent; }
+.glass-pad-mockup-preview-stage { display: grid; place-items: center; min-height: 570px; padding-bottom: 90px; }
+.glass-pad-mockup-preview .preview-customize { max-width: 720px; margin: 0 auto; }
+.glass-pad-mockup-preview.compact { display: grid; place-items: center; height: 260px; padding: 10px; overflow: hidden; }
+.glass-pad-mockup-preview.compact .glass-pad-mockup-preview-stage { min-height: 0; width: 100%; padding: 0 0 30px; }
+@media (max-width: 560px) { .glass-pad-mockup-preview { padding: 24px 4px; } .glass-pad-mockup-preview-stage { min-height: 0; padding-bottom: 48px; } }

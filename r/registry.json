@@ -2085,6 +2085,44 @@
           "target": "~/components/ui/safari/LICENSE.md"
         }
       ]
+    },
+    {
+      "name": "iphone",
+      "type": "registry:ui",
+      "title": "iPhone",
+      "description": "Magic UI phone mockup · Optional Dynamic Island",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/iphone.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/iphone.tsx"
+        },
+        {
+          "path": "components/ui/iphone/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/iphone/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "name": "pad-mockup",
+      "type": "registry:ui",
+      "title": "Pad Mockup",
+      "description": "Static black tablet frame · Replaceable screen",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/pad-mockup.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/pad-mockup.tsx"
+        },
+        {
+          "path": "components/ui/pad-mockup.css",
+          "type": "registry:file",
+          "target": "~/components/ui/pad-mockup.css"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,7 @@
+.iphone-preview { padding: 24px 18px 28px; background: transparent; }
+.iphone-preview-stage { display: grid; place-items: center; min-height: 670px; }
+.iphone-preview-size { max-width: 100%; }
+.iphone-preview .preview-customize { max-width: 720px; margin: 0 auto; }
+.iphone-preview.compact { display: grid; place-items: center; height: 260px; padding: 10px; overflow: hidden; }
+.iphone-preview.compact .iphone-preview-stage { min-height: 0; width: 100%; }
+@media (max-width: 560px) { .iphone-preview { padding: 20px 4px; } .iphone-preview-stage { min-height: 0; } }

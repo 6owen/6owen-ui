@@ -2461,5 +2461,59 @@
         "target": "~/components/ui/safari/LICENSE.md"
       }
     ]
+  },
+  {
+    "id": "iphone",
+    "title": "iPhone",
+    "category": "Mockup",
+    "description": "Magic UI phone mockup · Optional Dynamic Island",
+    "source": "https://magicui.design/docs/components/iphone",
+    "component": "components/ui/iphone.tsx",
+    "stylesheet": "components/ui/iphone.css",
+    "preview": "components/preview/iphone-preview.tsx",
+    "exportName": "Iphone",
+    "usage": "<div style={{ width: 320 }}><Iphone showDynamicIsland={false} /></div>",
+    "setup": "Adapted from Magic UI's MIT-licensed iPhone source. SVG phone frame with optional src image or videoSrc video. The optional showDynamicIsland prop defaults to false; set it to true to restore the original camera island. The parent controls width and the component keeps a 433:882 aspect ratio. See docs/iphone.md and the included license.",
+    "stack": "React and Tailwind CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/iphone.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/iphone.tsx"
+      },
+      {
+        "path": "components/ui/iphone/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/iphone/LICENSE.md"
+      }
+    ]
+  },
+  {
+    "id": "pad-mockup",
+    "title": "Pad Mockup",
+    "category": "Mockup",
+    "description": "Static black tablet frame · Replaceable screen",
+    "source": "docs/pad-mockup.md",
+    "component": "components/ui/pad-mockup.tsx",
+    "stylesheet": "components/ui/pad-mockup.css",
+    "preview": "components/preview/pad-mockup-preview.tsx",
+    "exportName": "PadMockup",
+    "usage": "<div style={{ width: 720 }}><PadMockup src=\"/your-image.webp\" alt=\"Screen preview\" /></div>",
+    "setup": "Static tablet frame adapted from your local tanplate ContainerScroll card. Preserves the black bezel, inset screen, landscape proportions and layered shadow without scroll animation or Motion. Supply src and alt for an image, or children for arbitrary screen content. The preview uses a replacement lake photograph; the installable component does not include demo photography. See docs/pad-mockup.md.",
+    "stack": "React and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/pad-mockup.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/pad-mockup.tsx"
+      },
+      {
+        "path": "components/ui/pad-mockup.css",
+        "type": "registry:file",
+        "target": "~/components/ui/pad-mockup.css"
+      }
+    ]
   }
 ]

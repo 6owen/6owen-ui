@@ -125,6 +125,8 @@ Components
 - `components/ui/soft-button.tsx` — `SoftButton`, `softButtonVariants`, 11 variants and 3 sizes.
 - `components/ui/soft-button.css` — Soft Button surface tokens and themes.
     Safari
+    iPhone
+    Pad Mockup
 - `components/preview/soft-button-preview.tsx` — this style's variants, sizes and state controls.
 - `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
 - `build/components.mjs` — catalog-driven build.
@@ -221,6 +223,10 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 1. Add its component and stylesheet, such as `components/ui/texture-button.tsx` and `texture-button.css`. Keep CSS selectors and custom tokens scoped to that style.
 2. Add a preview module exporting a default React component accepting `{ compact?: boolean }`. Each preview owns its variant and size options.
 [Safari](docs/safari.md) copies the MIT-licensed [Magic UI Safari component](https://magicui.design/docs/components/safari): its SVG window, 1203:753 proportions, default and simple modes, and image/video slots. The wrapper controls its width. Preview: `detail.html?t=safari`; install: `r/safari.json`.
+
+[iPhone](docs/iphone.md) adapts the MIT-licensed [Magic UI iPhone component](https://magicui.design/docs/components/iphone): its SVG phone frame, 433:882 proportions and image/video slots, plus an optional Dynamic Island that is off by default. The wrapper controls its width. Preview: `detail.html?t=iphone`; install: `r/iphone.json`.
+
+[Pad Mockup](docs/pad-mockup.md) adapts the static black tablet frame from the local tanplate `ContainerScroll` card without its scroll animation. The screen accepts an image or custom React content. Preview: `detail.html?t=pad-mockup`; install: `r/pad-mockup.json`.
 
 3. Add an entry to `components/catalog.json` with a unique `id`, `category: "Button"`, file paths, exported component name, usage, dependencies and registry files. Use the Soft Button entry as the schema example.
 4. Run `npm run build` and `npm run check:components`.

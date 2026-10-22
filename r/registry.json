@@ -2108,7 +2108,7 @@
     {
       "name": "pad-mockup",
       "type": "registry:ui",
-      "title": "Pad Mockup",
+      "title": "Pad",
       "description": "Static black tablet frame · Replaceable screen",
       "dependencies": [],
       "files": [

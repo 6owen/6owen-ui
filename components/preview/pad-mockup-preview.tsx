@@ -22,7 +22,7 @@ export default function PadMockupPreview({ compact = false }: { compact?: boolea
         alt="Mountain lake viewed from a wooden boat"
       />
     </div>
-    {!compact && <PreviewCustomize name="Pad Mockup">
+    {!compact && <PreviewCustomize name="Pad">
       <PreviewRange label="Pad width" value={width} min={480} max={900} step={20} suffix="px" onChange={setWidth} />
       <PreviewChoice label="Content" value={content} options={contentOptions} onChange={setContent} />
     </PreviewCustomize>}

@@ -1,4 +1,4 @@
-# Pad Mockup
+# Pad
 
 A static tablet mockup adapted from the frame in your local `tanplate/apps/web/src/components/ui/container-scroll-animation.tsx`. It keeps the dark bezel, inset screen and layered shadow. It has no scroll animation or Motion dependency.
 

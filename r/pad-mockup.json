@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pad-mockup",
   "type": "registry:ui",
-  "title": "Pad Mockup",
+  "title": "Pad",
   "description": "Static black tablet frame · Replaceable screen",
   "dependencies": [],
   "files": [
@@ -16,7 +16,7 @@
       "path": "components/ui/pad-mockup.css",
       "type": "registry:file",
       "target": "~/components/ui/pad-mockup.css",
-      "content": ".pad-mockup {\n  box-sizing: border-box;\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 10;\n  padding: max(6px, 2%);\n  border: 4px solid #4a4a4a;\n  border-radius: 12px;\n  background: #0a0a0a;\n  box-shadow: 0 0 0 1px #00000020, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a;\n}\n\n.pad-mockup__screen {\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  border-radius: 5px;\n  background: #171717;\n}\n\n.pad-mockup__screen > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n"
+      "content": ".pad-mockup {\n  box-sizing: border-box;\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 10;\n  padding: max(6px, 2%);\n  border: 4px solid #4a4a4a;\n  border-radius: 12px;\n  background: #0a0a0a;\n  box-shadow: 0 0 0 1px #00000020, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a;\n}\n\n.pad-mockup__screen {\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  border-radius: 5px;\n  background: #e5e5e5;\n}\n\n.pad-mockup__screen > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n"
     }
   ]
 }

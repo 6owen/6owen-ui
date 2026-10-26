@@ -383,6 +383,81 @@
       ]
     },
     {
+      "name": "seek",
+      "type": "registry:ui",
+      "title": "Search",
+      "description": "Search icon to field · Spring width",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/seek.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/seek.tsx"
+        },
+        {
+          "path": "components/ui/seek.css",
+          "type": "registry:file",
+          "target": "~/components/ui/seek.css"
+        },
+        {
+          "path": "components/ui/bencho-motion.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/bencho-motion.ts"
+        },
+        {
+          "path": "components/ui/seek/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/seek/LICENSE.md"
+        },
+        {
+          "path": "components/ui/seek/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/seek/SOURCES.md"
+        }
+      ]
+    },
+    {
+      "name": "sound",
+      "type": "registry:ui",
+      "title": "Now Playing",
+      "description": "Expanding player · One continuous morph",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sound.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/sound.tsx"
+        },
+        {
+          "path": "components/ui/sound.css",
+          "type": "registry:file",
+          "target": "~/components/ui/sound.css"
+        },
+        {
+          "path": "components/ui/bencho-motion.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/bencho-motion.ts"
+        },
+        {
+          "path": "components/ui/sound-demo.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/sound-demo.ts"
+        },
+        {
+          "path": "components/ui/sound/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/sound/LICENSE.md"
+        },
+        {
+          "path": "components/ui/sound/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/sound/SOURCES.md"
+        }
+      ]
+    },
+    {
       "name": "glossy-bubble",
       "type": "registry:ui",
       "title": "Glossy Bubble",
@@ -1512,6 +1587,40 @@
       ]
     },
     {
+      "name": "eye-tracker",
+      "type": "registry:ui",
+      "title": "Eye Tracker",
+      "description": "Curious eyes · Follow, blink and poke to talk",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/eye-tracker.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/eye-tracker.tsx"
+        },
+        {
+          "path": "components/ui/eye-tracker.css",
+          "type": "registry:file",
+          "target": "~/components/ui/eye-tracker.css"
+        },
+        {
+          "path": "components/ui/eye-tracker/geometry.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/eye-tracker/geometry.ts"
+        },
+        {
+          "path": "components/ui/eye-tracker/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/eye-tracker/LICENSE.md"
+        },
+        {
+          "path": "components/ui/eye-tracker/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/eye-tracker/SOURCES.md"
+        }
+      ]
+    },
+    {
       "name": "curly-cursor",
       "type": "registry:ui",
       "title": "Curly Cursor",
@@ -2035,6 +2144,74 @@
           "path": "components/ui/zoom-gallery/POSTLY_LICENSE.txt",
           "type": "registry:file",
           "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Curved image divider · Drag and flick to compare",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/image-compare.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/image-compare.tsx"
+        },
+        {
+          "path": "components/ui/image-compare.css",
+          "type": "registry:file",
+          "target": "~/components/ui/image-compare.css"
+        },
+        {
+          "path": "components/ui/image-compare-demo.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/image-compare-demo.ts"
+        },
+        {
+          "path": "components/ui/image-compare/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/image-compare/LICENSE.md"
+        },
+        {
+          "path": "components/ui/image-compare/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/image-compare/SOURCES.md"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Floating photo ring · Endless drag and flick",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/carousel.tsx"
+        },
+        {
+          "path": "components/ui/carousel.css",
+          "type": "registry:file",
+          "target": "~/components/ui/carousel.css"
+        },
+        {
+          "path": "components/ui/carousel-demo.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/carousel-demo.ts"
+        },
+        {
+          "path": "components/ui/carousel/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/carousel/LICENSE.md"
+        },
+        {
+          "path": "components/ui/carousel/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/carousel/SOURCES.md"
         }
       ]
     },

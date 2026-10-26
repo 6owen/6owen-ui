@@ -1,0 +1,19 @@
+.eye-tracker-demo { padding: 20px; }
+.eye-tracker-preview-stage {
+  --eye-tracker-body: #fff;
+  --eye-tracker-ink: #17181a;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  border-radius: 16px;
+  background: rgb(23 24 26 / 6%);
+}
+.eye-tracker-preview-hint { position: absolute; bottom: 22px; left: 12px; right: 12px; margin: 0; color: #777; font-size: 12px; text-align: center; pointer-events: none; }
+.eye-tracker-demo .preview-customize { margin-top: 24px; }
+.eye-tracker-demo.compact { padding: 0; }
+.eye-tracker-demo.compact .eye-tracker-preview-stage { min-height: 260px; border-radius: 0; }
+:host([data-theme="dark"]) .eye-tracker-preview-stage,
+.dark .eye-tracker-preview-stage,
+[data-theme="dark"] .eye-tracker-preview-stage { --eye-tracker-body: #2b2c30; --eye-tracker-ink: #fbfbfa; background: rgb(255 255 255 / 5%); }
+@media (max-width: 540px) { .eye-tracker-demo { padding: 12px; } .eye-tracker-demo.compact { padding: 0; } }

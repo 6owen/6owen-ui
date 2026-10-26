@@ -1,6 +1,6 @@
 # 6owen-ui
 
-A personal collection of React components and application templates, organized as **category → visual style → variants**. Preview each style, copy the source, or install it through the shadcn registry.
+A personal collection of React components, application templates, and reusable website design systems. Components are organized as **category → visual style → variants**. Preview each style, copy the source, or install it through the shadcn registry. Design systems provide standalone prompts and DESIGN.md references for generating pages in a consistent visual language.
 
 ```sh
 npm install
@@ -9,6 +9,10 @@ npm run dev
 ```
 
 Open http://127.0.0.1:4173/detail.html?t=soft-button. The previous `?t=button` URL resolves to Soft Button.
+
+Open http://127.0.0.1:4173/design-systems.html for the design collection: a style list on the left, a Preview / Files Studio in the center, and style details on the right. Files contains DESIGN.md and Prompt, each usable directly in an Agent. The first study is [Fieldwork — Terminal editorial](design-systems/pierre/DESIGN-preview.html), independently researched from pierre.computer on 2026-10-22. **Copy prompt** copies the standalone style prompt. Typography, composition, theme behavior, responsive rules, and adaptations are documented with concrete values. See [Design systems](docs/design-systems.md) for usage, authoring, and validation boundaries.
+
+Run `npm run build:design-systems` to rebuild this collection alone; `npm run build` and `npm run build:site` include it. `npm run test:design-systems` checks artifact generation, navigation, and the copy/tab/preview interactions.
 
 ## Deployment
 
@@ -63,6 +67,10 @@ Components
     Zed Button
     Neumorphic Button
     Game Button
+  Search
+    Search
+  Media
+    Now Playing
   Chat Input
     Chat Composer
   Bubble
@@ -104,6 +112,7 @@ Components
     Texture Card
   Cursor
     Pixel Cat
+    Eye Tracker
     Curly Cursor
     Mouse Tail GSAP
     Mouse Tail
@@ -115,6 +124,8 @@ Components
     Gallery Folder
   Gallery
     Zoom Gallery
+    Image Compare
+    Carousel
   Template
     BoAI Agent Template
     Tonal Workspace Template
@@ -215,6 +226,10 @@ Noise and ColorBends retain the independently verified React Bits MIT + Commons 
 
 [Zoom Gallery](docs/zoom-gallery.md) ports the local Postly image gallery with masonry, print tilt, corner marks and FLIP zoom. The grid loads lightweight thumbnails; original images load only after activation, with a thumbnail placeholder, keyboard dismissal and focus restoration. The demo uses separate local replacement photographs. Preview: `detail.html?t=zoom-gallery`; install: `r/zoom-gallery.json`. Run `npm run test:zoom-gallery` for loading, focus, portals and cleanup checks.
 
+[Image Compare](docs/image-compare.md) adapts Bencho's MIT-licensed comparison slider with a curved divider, matching image mask and flick-to-edge glide. Images, labels, corner and dimensions are configurable; keyboard and reduced-motion support are included. The default example embeds a replacement Unsplash photograph. Preview: `detail.html?t=image-compare`; install: `r/image-compare.json`.
+
+[Carousel](docs/carousel.md) adapts Bencho's MIT ring of floating photo cards, with endless swiping, inertial settling, inward pointer tilt and configurable depth, spread and motion. Includes local demo images, custom image lists, responsive sizing, keyboard navigation and reduced-motion support. Preview: `detail.html?t=carousel`; install: `r/carousel.json`. Run `npm run test:carousel` for focused interaction and lifecycle checks.
+
 ## Device mockups
 
 [Glass Phone Mockup](docs/glass-phone-mockup.md) adapts the glass phone from [wabi.ai](https://wabi.ai/) as a single transparent mockup with a chromatic rim and a custom home screen. Width, brand and screen content are configurable. Preview: `detail.html?t=glass-phone-mockup`; install: `r/glass-phone-mockup.json`. Replacement Unsplash photos and original SVG cards are embedded for standalone installation; [source notes](components/ui/glass-phone/SOURCES.md) record their origin.
@@ -291,6 +306,14 @@ Run `npm run test:glossy-chat` to check live-source outline fixtures, responsive
 
 [Pixel Cat](docs/pixel-cat.md) ports [the upstream project by 0xdhrv](components/ui/pixel-cat/SOURCES.md) into the Cursor collection, including the original pixel-cat engine, 24 embedded coats, thoughts, naps, touch input, petting, optional sounds and keep-out zones. The preview cat follows the pointer across the whole page; the standard Customize card offers live settings and JSX export. The installable React 19 component mounts directly in your app. Preview: `detail.html?t=pixel-cat`; install: `r/pixel-cat.json`. Run `npm run test:pixel-cat` for lifecycle, interaction, skin and accessibility checks.
 
+## Eye Tracker
+
+[Eye Tracker](docs/eye-tracker.md) adapts Bencho's MIT character with spherical eyes, scoped cursor following, blinking, shape morphing and poke-to-talk bubbles. Shape, eye style, size, follow and bounce are configurable; keyboard, reduced-motion and idle modes are supported. Preview: `detail.html?t=eye-tracker`; install: `r/eye-tracker.json`. Run `npm run test:eye-tracker` for focused interaction and lifecycle checks.
+
 ## Game Button and Porthole Avatar
 
 [Game Button and Porthole Avatar](docs/tactile.md) extract the channel’s shallow game button and the boarding-pass porthole avatar. Their previews use the standard Customize card. Button preserves the original press, hover and color variants; Avatar retains the inset frame and glass, with local replacement portraits. Preview: `detail.html?t=game-button` and `detail.html?t=porthole-avatar`. Run `npm run test:tactile` for activation, loading and image fallback checks.
+
+## Now Playing and Search
+
+[Now Playing](docs/sound.md) adds Bencho's expanding playback controls; [Search](docs/seek.md) adds the spring-driven icon-to-field interaction. Both include MIT notices, scoped theme defaults, host callbacks and responsive/reduced-motion support. Previews: `detail.html?t=sound` and `detail.html?t=seek`; registry items: `r/sound.json` and `r/seek.json`. Run `npm run test:bencho-controls` for focused interaction and cleanup checks.

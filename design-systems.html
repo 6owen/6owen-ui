@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fieldwork design system — 6owen-ui</title>
+  <meta name="description" content="A small, left-aligned document. Monospaced type, Markdown-like headings, quiet neutrals, and room to think.">
+  <link rel="icon" href="/assets/6owen-mark.svg" type="image/svg+xml">
+  <script>try{var p=localStorage.getItem('6owen-ui:theme');document.documentElement.dataset.theme=(p==='dark'||p==='light')?p:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+  <link rel="stylesheet" href="/assets/design-systems.css?v=f3d98269a16d">
+  <script type="module" src="/assets/design-systems.js?v=07a1aa6a43e4"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="site-nav"><div class="site-nav-left"><a class="brand" href="/" aria-label="6owen-ui home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 3.5H10A5.5 5.5 0 0 0 4.5 9v6a5.5 5.5 0 0 0 5.5 5.5h4a5.5 5.5 0 0 0 0-11h-4.5v6a1.5 1.5 0 0 0 1.5 1.5h2a1.5 1.5 0 0 0 0-3h-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="brand-word"><span class="brand-word-strong">6owen</span><span class="brand-word-dim">-ui</span></span>
+          </a><nav class="site-nav-menu" aria-label="Primary"><a class="nav-pill" href="/detail.html">Components</a><a class="nav-pill" aria-current="page" href="/design-systems.html">Design Systems</a><a class="nav-pill" href="/detail.html?doc=introduction">Docs</a></nav></div><div class="site-nav-right"><a class="nav-pill" href="https://github.com/6owen/6owen-ui" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">◐</button></div></header>
+    <main id="main"><div class="design-workspace">
+  <aside class="design-sidebar" aria-label="Design systems">
+    <div class="sidebar-label">Design Systems <span>1</span></div>
+    <nav class="design-list" aria-label="Choose a design system"><a class="design-list-item is-active" href="/design-systems/pierre/DESIGN-preview.html" aria-current="page">Fieldwork</a></nav>
+  </aside>
+  <div class="design-main"><header class="study-heading detail-head">
+  <div class="study-titles detail-titles"><h1 class="detail-title">Fieldwork</h1><p class="detail-sub">Terminal editorial</p></div>
+  <a class="reference-link" href="https://pierre.computer/" target="_blank" rel="noopener noreferrer">Visit reference <span aria-hidden="true">↗</span></a>
+  <div class="studio-toolbar detail-head-row">
+    <div class="view-tabs detail-tabs proto-modal-tabs" role="tablist" aria-label="Studio view">
+      <span class="proto-modal-tabs-indicator" aria-hidden="true"></span>
+      <button type="button" role="tab" id="view-preview" aria-controls="preview-view" aria-selected="true" tabindex="0" data-view="preview">Preview</button>
+      <button type="button" role="tab" id="view-files" aria-controls="files-view" aria-selected="false" tabindex="-1" data-view="files">Files</button>
+    </div>
+    <div class="studio-actions">
+      <button class="copy-prompt" type="button" data-copy="agent-context" title="Copy the standalone style prompt for your agent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="3" width="10" height="11" rx="2"/><rect x="3" y="7" width="10" height="11" rx="2" fill="var(--surface)"/></svg><span>Copy prompt</span></button>
+    </div>
+  </div>
+</header>
+<section class="studio detail-body" aria-label="Fieldwork design studio">
+  <div id="preview-view" class="preview-view" role="tabpanel" aria-labelledby="view-preview">
+    <div class="preview-controls">
+      <div class="control-group proto-modal-tabs" role="group" aria-label="Preview device"><span class="proto-modal-tabs-indicator" aria-hidden="true"></span><button type="button" data-width="fluid" aria-pressed="true">Web</button><button type="button" data-width="mobile" aria-pressed="false">Mobile</button></div>
+      <div class="preview-controls-right">
+        <div class="control-group proto-modal-tabs" role="group" aria-label="Example theme"><span class="proto-modal-tabs-indicator" aria-hidden="true"></span><button type="button" data-example-theme="light" aria-pressed="true">Light</button><button type="button" data-example-theme="dark" aria-pressed="false">Dark</button></div>
+        <button class="icon-button" type="button" id="reload-preview" aria-label="Reload preview" title="Reload preview"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1.4 5.1M3.5 3.5V9H9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <a class="icon-button" href="/design-systems/pierre/preview/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open example in a new tab" title="Open example"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 3h6v6M17 3l-9 9M8 4H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="example-stage" data-width="fluid"><div class="example-screen"><iframe id="example-frame" title="Fieldwork style — original example content" src="/design-systems/pierre/preview/index.html" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" loading="eager"></iframe></div></div>
+  </div>
+  <div id="files-view" class="files-view" role="tabpanel" aria-labelledby="view-files" hidden>
+    <div class="files-surface">
+      <div class="files-toolbar"><div class="file-tabs proto-modal-tabs" role="tablist" aria-label="Design files"><span class="proto-modal-tabs-indicator" aria-hidden="true"></span><button type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="true" tabindex="0" data-file="/design-systems/pierre/DESIGN.md">DESIGN.md</button><button type="button" role="tab" id="tab-prompt" aria-controls="panel-prompt" aria-selected="false" tabindex="-1" data-file="/design-systems/pierre/PROMPT.md">Prompt</button></div><div class="file-actions"><a id="download-active" class="icon-button" href="/design-systems/pierre/DESIGN.md" download aria-label="Download selected file" title="Download file"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 14v3h12v-3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" id="copy-active" class="icon-button" aria-label="Copy selected file" title="Copy file"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="3" width="10" height="11" rx="2"/><rect x="3" y="7" width="10" height="11" rx="2" fill="var(--soft)"/></svg></button></div></div>
+      <div class="source-scroll"><pre class="line-numbers" aria-hidden="true"></pre><pre class="source-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" tabindex="0"># Fieldwork — Terminal Editorial Design System
+
+Independent design research by 6owen-ui. Observed on 2026-10-22 at [pierre.computer](https://pierre.computer/), with [On Highlighting Code](https://pierre.computer/writing/on-highlighting-code) as a secondary article reference. This describes the current site, rather than an earlier Pierre marketing site. It is not an official Pierre specification.
+
+This self-contained rulebook separates **observed** website behavior from **adaptation** choices for a fresh implementation. Give it directly to an Agent as style context, or use the shorter, standalone `PROMPT.md`. No Skill installation or companion source files are required. The preview is an original example for visually reviewing the style.
+
+## 1. Visual Theme &amp; Atmosphere
+
+Pierre&#39;s current homepage reads like a small corporate README opened in a terminal. A short masthead sits at the upper left of a nearly empty page. The entire document uses small monospaced text. Uppercase headings, hash prefixes, literal Markdown-style link punctuation, and hyphenated lists supply the hierarchy. The content column stays narrow as the viewport grows, leaving most of a wide screen unused. This combination feels technical, personal, direct, and unhurried. The intent is a readable document rather than a large promotional composition.
+
+The atmosphere comes from deliberate constraints: one font size, a short line length, visible text syntax, a strong line rhythm, and very few moving parts. Do not translate “minimal” into a centered hero, oversized typography, or a grid of rounded cards. Preserve the composition as well as the palette.
+
+### Key Characteristics
+
+- Left-anchored, single-column document: 480px maximum on the homepage.
+- Uniform 12px monospaced text on a 20px baseline; 18px line height in the masthead.
+- Headings use weight and textual prefixes instead of a larger font size.
+- Near-white and near-black themes follow the operating system.
+- Underlined links remain visible as links, surrounded by optional literal Markdown punctuation.
+- Large empty space around a small amount of content; flat surfaces and square geometry.
+- A small block cursor is the homepage&#39;s only observed recurring animation.
+
+## 2. Color Palette &amp; Roles
+
+| Role | Semantic Name | Value | Usage |
+| --- | --- | --- | --- |
+| Light canvas | Paper | #F7F7F8 | Entire page in light mode |
+| Dark canvas | Carbon | #151516 | Entire page in dark mode |
+| Light text | Ink | #070707 | Approximate sRGB conversion of the source color mix |
+| Dark text | Chalk | #E8E8EA | Approximate sRGB conversion of the source color mix |
+| Syntax marker | Quiet gray | #8E8E95 | Approximate sRGB conversion of oklch(65% 0.01 286) |
+| Selection background | Highlight yellow | #FFFF00 | Selected text only |
+| Selection text | Black | #000000 | Text on yellow selection |
+| Article secondary text, light | Reading gray | #5E5E66 | Byline and captions in the article reference |
+| Article secondary text, dark | Reading gray inverse | #BFBFC5 | Article byline and captions in dark mode |
+| Article border, light | Rule | #DEDEE2 | Article code-block border |
+| Article border, dark | Rule inverse | #363638 | Article code-block border in dark mode |
+
+### Primary
+
+There is no colored brand action on the homepage. Text and links share the foreground color. Yellow belongs to text selection, not to buttons, panels, or a hero background.
+
+### Interactive
+
+- Homepage links inherit foreground color and retain the browser&#39;s underline.
+- Homepage hover has no custom color, transform, or transition rule.
+- Homepage keyboard focus was observed as the browser&#39;s blue automatic outline.
+- The article reference explicitly sets a 2px focus outline with 5px offset: `#005FCC` in light mode and `#B6DAFF` in dark mode. Its links brighten to black or white on hover.
+- **Adaptation:** use that explicit article focus treatment for all links in a new semantic implementation. Keep it out of the resting-state palette.
+
+### Neutral Scale
+
+The homepage source defines its gray as `oklch(65% 0.01 286)`. Its light foreground is `color-mix(in srgb, black 95%, var(--color-gray))`; its dark foreground is `color-mix(in srgb, white 80%, var(--color-gray))`. These formulas and the table above supply the color specification directly. The hex foreground values above are rounded fallbacks, not separately observed source tokens.
+
+### Surface &amp; Overlay
+
+- Surface: the page canvas itself; homepage content has no separate card fill.
+- Overlay: none observed on the homepage.
+- Article code: a very subtle foreground tint for inline code; outlined, square code blocks.
+
+### Theme Modes
+
+#### Light Mode
+
+- Background: #F7F7F8.
+- Text: approximately #070707.
+- Syntax: oklch(65% 0.01 286).
+- Notes: `color-scheme: light dark` and `light-dark()` select the system preference.
+
+#### Dark Mode
+
+- Background: #151516.
+- Text: approximately #E8E8EA.
+- Syntax: the same gray as light mode.
+- Notes: no on-page appearance switch was present. The review board&#39;s Light / Dark controls are preview tools added by 6owen-ui.
+
+### Shadows &amp; Depth
+
+- Border/ring treatment: no borders around homepage sections.
+- Card shadow stack: none.
+- Focus treatment: visible outline; do not remove it to preserve visual quietness.
+
+## 3. Typography Rules
+
+### Font Family
+
+- Primary: the live site declares `BerkeleyMono`, loaded from its `BerkeleyMonoVariable.woff2` with a 100–900 weight range.
+- Monospace: `&quot;BerkeleyMono&quot;, ui-monospace, &quot;SF Mono&quot;, &quot;SFMono-Regular&quot;, Menlo, Monaco, &quot;Cascadia Mono&quot;, Consolas, &quot;Liberation Mono&quot;, monospace`.
+- OpenType Features: no custom feature settings were observed on the homepage.
+- Font delivery: [Berkeley Mono](https://usgraphics.com/products/berkeley-mono) is distributed by U.S. Graphics Company. This kit includes no proprietary font files and makes no request to Pierre&#39;s font URL. Use your own licensed webfont or the system fallback. The fallback changes glyph shapes and may change line breaks.
+- Chinese content: **adaptation**, append `&quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;` before the generic fallback and check wrapping; the original English layout does not establish Chinese font metrics.
+
+### Hierarchy
+
+| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Homepage masthead | Berkeley Mono | 12px | 400 | 18px | normal | Three short uppercase lines; block cursor on the first |
+| Homepage main heading | Berkeley Mono | 12px | 700 | 20px | normal | Uppercase; muted `# ` prefix |
+| Homepage section heading | Berkeley Mono | 12px | 700 | 20px | normal | Uppercase; muted `## ` prefix |
+| Body and links | Berkeley Mono | 12px | 400 | 20px | normal | Same metrics across paragraphs and lists |
+| Article heading | Berkeley Mono | 12px | 600 | 20px | normal | Uppercase h1/h2; headings stay body-sized |
+| Article byline | Berkeley Mono | 12px | 400 | 20px | normal | Muted; separate from main copy |
+| Article figure caption | Berkeley Mono | 10px | 400 | 16px | normal | Specific to the observed article |
+
+### Principles
+
+- Keep font sizes, line heights, and weights in shared tokens; do not scatter independent sizes through components.
+- Distinguish homepage headings with weight 700 and markers, rather than scaling them up.
+- Keep normal tracking. This system does not use the tight negative tracking common in large marketing headlines.
+- Preserve the modest reading scale for faithful English pages. Increasing it for another audience is an explicit adaptation that needs a new wrapping check.
+
+## 4. Component Stylings
+
+### Buttons and Links
+
+- **Primary CTA:** an ordinary underlined text anchor, often part of a sentence or list. No filled CTA was observed on the homepage.
+- **Secondary CTA:** another text anchor; priority comes from placement and copy.
+- Text links: homepage text displays a link as `[Label](URL)`, with the URL as the actual anchor. For new content, use a real reachable destination and an accessible link name; do not use dead `href=&quot;#&quot;` placeholders.
+- Hover and active feel: immediate, quiet, and native. There is no homepage hover lift, shimmer, scaling, spring, or animated underline.
+- Forms and disabled buttons: absent from the homepage; do not invent a supposedly observed pattern for them.
+
+### Cards and Containers
+
+- Surface style: an unboxed text section on the page canvas.
+- Radius: 0px.
+- Border: none on homepage sections.
+- Shadow or elevation: none.
+- Internal spacing: use document spacing rather than card padding.
+- **Adaptation:** if a task calls for a collection, use stacked text entries with headings, descriptions, and links. A collection does not require a tile grid.
+
+### Inputs and Interactive Controls
+
+There are no homepage form controls. If a product brief requires a form, treat its styling as an extension: shared mono type, a square 1px neutral border, a clear label, and the explicit visible focus outline. Do not represent this extension as an observed Pierre form system.
+
+### Navigation
+
+- Structure: short masthead, then content links grouped by topic. No separate horizontal navigation bar on the homepage.
+- Background treatment: identical to the canvas.
+- Link style: inline and underlined.
+- Sticky or scroll behavior: normal document flow; no sticky header or scroll-triggered transformation observed.
+
+### Image Treatment
+
+The homepage has no content imagery. The article reference includes bespoke interactive artwork; that artwork is a page-specific exception, not a default visual asset or required effect. This kit does not reproduce it. New article figures should fit the reading column and have a small mono caption.
+
+### Distinctive Components
+
+- Masthead: organization name, document type, and year, in three 18px lines. Keep it small and left aligned.
+- Separator: one short line of typographic ornaments; its homepage wrapper adds an 80px top margin after the masthead&#39;s normal line flow.
+- Markdown headings: muted hash prefix, foreground uppercase text, equal type size.
+- Resource list: literal hyphen or semantic list with a hyphen marker, one item per line.
+- Cursor: `█` after the organization name; original homepage animation is 1s, opaque through 50%, transparent from 51% to 100%. **Adaptation:** disable it for reduced motion and hide the glyph from assistive technology.
+
+## 5. Layout Principles
+
+### Spacing System
+
+- Base unit: 20px reading line, with a separate 18px masthead rhythm.
+- Repeated spacing values: 20px, 40px, 80px.
+- Homepage gaps: a blank text line separates paragraphs and section groups; preserve the visual line rhythm.
+- Article paragraphs: 20px block margins. Article h1/h2: 40px top margin and `1ch` bottom margin.
+- Do not force a 4px or 8px grid onto evidence that is driven by line height.
+
+### Grid &amp; Container
+
+- Grid logic: one column; all content anchored to the left.
+- Max content width: 480px homepage; 576px article at the observed 12px root size (`48rem`).
+- Page inset: homepage uses 40px on all sides, including the observed mobile viewport.
+- Section spacing: generally the 20px document rhythm; use the one distinctive 80px masthead pause rather than giant gaps everywhere.
+- A 1280px viewport leaves the homepage column at x=40 with 480px width; a 390px viewport leaves 310px available.
+
+### Whitespace Philosophy
+
+Empty space belongs to the composition. Do not center the small column, stretch it to fill a wide monitor, add a second column, or fill the right-hand emptiness with decoration. Keep long URLs breakable so the document can remain narrow.
+
+### Border Radius Scale
+
+- Micro: 0px.
+- Standard: 0px.
+- Large: 0px.
+- Pill: not used in the homepage system.
+
+## 6. Depth &amp; Elevation
+
+| Level | Treatment | Use |
+| --- | --- | --- |
+| Flat | Canvas plus text; no shadow | Homepage and ordinary reading sections |
+| Ring | Square 1px neutral border | Article code blocks only |
+| Card | Not observed | Do not introduce as a homepage default |
+| Focus | Explicit 2px outline and 5px offset | Adaptation based on the observed article |
+
+### Depth Principles
+
+Use typography and spacing to communicate structure. Blur, translucent glass, floating surfaces, gradient backgrounds, and soft card shadows are outside the homepage language. Article code blocks may have a boundary because it separates technical content, rather than giving it elevation.
+
+## 7. Do&#39;s and Don&#39;ts
+
+### Do
+
+- Anchor the document to the upper left and preserve its maximum width.
+- Use real headings, paragraphs, lists, and anchors while matching the original preformatted visual rhythm.
+- Keep headings small, uppercase, and weighted; use quiet textual prefixes.
+- Support both system themes and break long strings safely.
+- Use the user&#39;s organization, facts, content, and destinations.
+- Identify extensions and unavailable source details as such.
+
+### Don&#39;t
+
+- Turn the page into a centered SaaS hero with a giant title and pill buttons.
+- Add card grids, stock photographs, glows, or gradients to occupy the empty canvas.
+- Add scroll reveals, smooth scrolling, loaders, or typewriter effects by default.
+- Copy Pierre&#39;s identity, article artwork, proprietary fonts, contact information, or product claims into a fresh site.
+- Assume the documentation, preview, or a prompt guarantees identical results from every model.
+
+## 8. Responsive Behavior
+
+### Breakpoints
+
+| Name | Width | Key Changes |
+| --- | --- | --- |
+| Homepage mobile | Observed at 390px | Same 40px inset and 12px/20px type; 310px column; text wraps |
+| Homepage tablet | Observed at 768px | Same 40px inset; column capped at 480px |
+| Homepage desktop | Observed at 1280px | Same 40px inset and 480px column; right-side whitespace grows |
+| Article mobile | At or below 600px | Padding becomes 24px 20px, heading top margins 32px, code padding 14px |
+
+### Touch Targets
+
+Homepage anchors are native inline text links, not 44px button components. **Adaptation:** when links become a primary touch navigation, add sufficient separation or a larger clickable wrapper while preserving the visible small type. Keep keyboard access and browser zoom functional.
+
+### Collapsing Strategy
+
+- Desktop behavior: one narrow reading column.
+- Tablet behavior: identical structure; no new navigation mode.
+- Mobile behavior: text and URLs wrap; no horizontal page scrolling.
+- Homepage source uses `white-space: pre-wrap` and `overflow-wrap: anywhere`, with no media queries.
+- Semantic adaptations may use normal paragraph flow with `overflow-wrap: anywhere`. Do not put a complete document in a code block solely to force line breaks.
+
+## 9. Agent Prompt Guide
+
+### Quick Color Reference
+
+- Primary CTA: foreground text with an underline.
+- Background: #F7F7F8 light / #151516 dark.
+- Heading text: approximately #070707 light / #E8E8EA dark.
+- Body text: same foreground as headings.
+- Border or ring: none on homepage sections.
+- Accent: #FFFF00 only for selection.
+
+### Quick Summary
+
+Build a small corporate README as a real web document. Keep it left aligned with 40px padding and a 480px maximum width. Set mono type to 12px/20px, masthead to 12px/18px, and uppercase hash-prefixed headings to weight 700. Use neutral light/dark canvases, plain underlined anchors, and line-based spacing. Keep the right side empty. Retain semantic HTML and real links.
+
+### Example Component Prompts
+
+- Hero: “Create a three-line organization / document type / year masthead at 12px/18px, with one optional reduced-motion-aware cursor. Add a short ornament after the masthead pause. Keep the document at x=40 and no wider than 480px.”
+- Card: “Represent each project as an unboxed text entry in a vertical list. Use a small uppercase section heading, one sentence, and an underlined destination. Keep the canvas continuous.”
+- Navigation: “Group real text links under hash-prefixed topic headings in the document. Use the content list itself as navigation.”
+- Button or badge: “Express the action as an underlined mono anchor or a textual status. Keep the same type scale; add a form control only when the brief requires one and label that as an extension.”
+
+### Ready-to-Use Prompt
+
+Use this Fieldwork terminal editorial design system to build a webpage for the brief below. Preserve the composition, typography, spacing, palette, link syntax, and native document behavior. Implement the concrete values in this document using the project&#39;s own style system. Replace all organization names, copy, and destinations with the brief&#39;s own facts. Deliver working source and check it at 390px and 1280px in both themes, with keyboard focus and reduced motion. Report deviations or unavailable checks. Brief: [describe the actual organization, page purpose, sections, and destinations].
+
+### Iteration Guide
+
+1. Establish the small left-aligned document and shared tokens before adding content.
+2. Check width, inset, font metrics, heading weight, and line rhythm first.
+3. Check wrapping in both themes and at mobile and desktop widths; different font fallbacks can change line breaks.
+4. Confirm links work, focus is visible, and reduced motion stops the cursor.
+5. Revise against these constraints and the example. Change the style only when the brief explicitly requests it.
+
+## Observed Pages &amp; Evidence Notes
+
+- [Homepage](https://pierre.computer/): live DOM, complete readable stylesheet, font-loading state, computed styles, full-page scrolling, link hover/focus, selection, and 390px / 768px / 1280px viewports. Both system color schemes were measured. Homepage content is a `pre &gt; code` document with span headings; the semantic HTML in the example is an intentional adaptation.
+- [Article](https://pierre.computer/writing/on-highlighting-code): inspected as a secondary layout and typography reference. It establishes the 576px reading column, responsive inset, muted metadata, explicit focus styling, and code borders. The interactive artwork was not activated or reproduced; its animation is not part of the default recipe.
+- [Berkeley Mono](https://usgraphics.com/products/berkeley-mono): font vendor reference. Typeface files are not distributed with this kit.
+- No homepage buttons, form fields, dropdown navigation, sticky header, card grid, or application dashboard was observed. This document does not invent state specifications for them.
+- Stability comes from concrete constraints, reusable CSS, a working reference, and validation. Model/version differences, the actual brief, and font availability can still change generated output. No cross-model repeatability benchmark has been run.
+</pre>
+<pre class="source-panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0" hidden># Build with Fieldwork&#39;s terminal editorial language
+
+Build a working webpage for this brief:
+
+- Organization / product: [your name and actual purpose]
+- Audience and page goal: [who is reading and what they should do]
+- Sections and factual copy: [your content]
+- Destinations: [real links, email addresses, and internal routes]
+- Stack: [use the existing project&#39;s stack, unless specified]
+
+Use the following complete style specification to implement the brief&#39;s own content in the chosen stack. Paste it directly into an Agent after filling in the brief above. DESIGN.md is an optional longer reference.
+
+Preserve these constraints:
+
+1. A single left-aligned column, 480px maximum width, with 40px page padding. At 390px the column is 310px wide. Leave the right side of desktop screens empty.
+2. Monospaced type, 12px/20px. Masthead: 12px/18px, three short uppercase lines. Headings: the same 12px size, weight 700, uppercase, with muted # / ## prefixes. Use this font stack: BerkeleyMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace. Centralize the typography values in the project&#39;s own style system.
+3. Light canvas #F7F7F8 with approximately #070707 text; dark canvas #151516 with approximately #E8E8EA text. Muted heading prefixes are approximately #8E8E95. For exact source colors, define the gray as oklch(65% 0.01 286), light foreground as 95% black mixed with 5% of that gray in sRGB, and dark foreground as 80% white mixed with 20% gray. Follow the system theme. Yellow #FFFF00 with black text is reserved for text selection.
+4. Ordinary underlined anchors and vertical text lists. Use 20px / 40px line-based spacing and one 80px masthead pause. Keep surfaces flat and square.
+5. No centered oversized hero, pill CTA, card grid, decorative gradients, shadowed panels, or scroll reveal. If the brief requires a form or other unobserved pattern, describe it as an extension.
+6. Use semantic headings, paragraphs, lists, and anchors. Wrap long URLs. Use the user&#39;s real names and facts. Do not borrow Pierre&#39;s identity, contact details, product claims, or artwork.
+7. Use a licensed Berkeley Mono webfont only if the project already provides one; otherwise keep the system mono fallback. Do not hotlink Pierre&#39;s font. A fallback is an approximation and needs a line-wrap check.
+8. A block cursor may blink at 1s; disable it for reduced motion and hide it from assistive technology. Keep links usable by keyboard with a visible 2px focus outline and 5px offset, blue #005FCC in light mode and #B6DAFF in dark mode.
+
+For a long-form article, use a 576px column, 600-weight body-sized headings, 20px paragraph margins, and a 24px 20px mobile inset at or below 600px. Keep this variation specific to article pages.
+
+Deliver runnable source. Check 390px and 1280px widths, light and dark themes, horizontal overflow, keyboard focus, and reduced motion when browser tooling is available. Report checks actually performed and deviations from the design rules. If the brief is incomplete, state the assumptions; do not invent product facts.
+</pre></div>
+      <div class="file-status"><span id="active-filename">DESIGN.md</span><span>Read-only <span aria-hidden="true">·</span> <span id="line-count"></span> lines</span></div>
+    </div>
+  </div>
+</section>
+<div class="study-footer"><p>Paste the prompt into your agent and add your brief.</p><a href="/design-systems/pierre/PROMPT.md" download>Download prompt ↓</a></div>
+<script type="application/json" id="agent-context">"# Build with Fieldwork's terminal editorial language\n\nBuild a working webpage for this brief:\n\n- Organization / product: [your name and actual purpose]\n- Audience and page goal: [who is reading and what they should do]\n- Sections and factual copy: [your content]\n- Destinations: [real links, email addresses, and internal routes]\n- Stack: [use the existing project's stack, unless specified]\n\nUse the following complete style specification to implement the brief's own content in the chosen stack. Paste it directly into an Agent after filling in the brief above. DESIGN.md is an optional longer reference.\n\nPreserve these constraints:\n\n1. A single left-aligned column, 480px maximum width, with 40px page padding. At 390px the column is 310px wide. Leave the right side of desktop screens empty.\n2. Monospaced type, 12px/20px. Masthead: 12px/18px, three short uppercase lines. Headings: the same 12px size, weight 700, uppercase, with muted # / ## prefixes. Use this font stack: BerkeleyMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace. Centralize the typography values in the project's own style system.\n3. Light canvas #F7F7F8 with approximately #070707 text; dark canvas #151516 with approximately #E8E8EA text. Muted heading prefixes are approximately #8E8E95. For exact source colors, define the gray as oklch(65% 0.01 286), light foreground as 95% black mixed with 5% of that gray in sRGB, and dark foreground as 80% white mixed with 20% gray. Follow the system theme. Yellow #FFFF00 with black text is reserved for text selection.\n4. Ordinary underlined anchors and vertical text lists. Use 20px / 40px line-based spacing and one 80px masthead pause. Keep surfaces flat and square.\n5. No centered oversized hero, pill CTA, card grid, decorative gradients, shadowed panels, or scroll reveal. If the brief requires a form or other unobserved pattern, describe it as an extension.\n6. Use semantic headings, paragraphs, lists, and anchors. Wrap long URLs. Use the user's real names and facts. Do not borrow Pierre's identity, contact details, product claims, or artwork.\n7. Use a licensed Berkeley Mono webfont only if the project already provides one; otherwise keep the system mono fallback. Do not hotlink Pierre's font. A fallback is an approximation and needs a line-wrap check.\n8. A block cursor may blink at 1s; disable it for reduced motion and hide it from assistive technology. Keep links usable by keyboard with a visible 2px focus outline and 5px offset, blue #005FCC in light mode and #B6DAFF in dark mode.\n\nFor a long-form article, use a 576px column, 600-weight body-sized headings, 20px paragraph margins, and a 24px 20px mobile inset at or below 600px. Keep this variation specific to article pages.\n\nDeliver runnable source. Check 390px and 1280px widths, light and dark themes, horizontal overflow, keyboard focus, and reduced motion when browser tooling is available. Report checks actually performed and deviations from the design rules. If the brief is incomplete, state the assumptions; do not invent product facts.\n"</script>
+</div>
+  <aside class="style-details" aria-label="About this style">
+    <h2>About this style</h2>
+    <p class="details-style">Terminal editorial</p>
+    <p class="details-description">A small, left-aligned document. Monospaced type, Markdown-like headings, quiet neutrals, and room to think.</p>
+    <div class="tags"><span class="tag">Monospace</span><span class="tag">Text first</span><span class="tag">Light + dark</span></div>
+    <dl class="style-metadata"><div><dt>Typeface</dt><dd>Berkeley Mono</dd></div></dl>
+    <section class="details-section"><h3>Palette</h3><div class="palette"><span class="swatch" style="background:#F7F7F8" role="img" aria-label="Light canvas: #F7F7F8" title="Light canvas: #F7F7F8"></span><span class="swatch" style="background:#151516" role="img" aria-label="Dark canvas: #151516" title="Dark canvas: #151516"></span><span class="swatch" style="background:#070707" role="img" aria-label="Light text: #070707" title="Light text: #070707"></span><span class="swatch" style="background:#E8E8EA" role="img" aria-label="Dark text: #E8E8EA" title="Dark text: #E8E8EA"></span><span class="swatch" style="background:#8E8E95" role="img" aria-label="Syntax marker: #8E8E95" title="Syntax marker: #8E8E95"></span><span class="swatch" style="background:#FFFF00" role="img" aria-label="Selection background: #FFFF00" title="Selection background: #FFFF00"></span><span class="swatch" style="background:#000000" role="img" aria-label="Selection text: #000000" title="Selection text: #000000"></span></div></section>
+    <section class="details-section"><h3>Type &amp; layout</h3><dl class="spec-list"><div><dt>Homepage main heading</dt><dd>12px / 20px<br>700 weight</dd></div><div><dt>Body and links</dt><dd>12px / 20px<br>400 weight</dd></div><div><dt>Max content width</dt><dd>480px</dd></div><div><dt>Page inset</dt><dd>40px</dd></div><div><dt>Repeated spacing values</dt><dd>20px / 40px / 80px</dd></div></dl></section>
+    <section class="details-section"><h3>Use with your agent</h3><p>Paste the prompt and add your brief, or attach DESIGN.md for the complete style rules.</p><div class="download-links" aria-label="Download design documents"><a href="/design-systems/pierre/DESIGN.md" download>DESIGN.md ↓</a><a href="/design-systems/pierre/PROMPT.md" download>PROMPT.md ↓</a></div></section>
+  </aside>
+</div>
+</main>
+    <footer class="footer"><p>Collected, studied, and made personal.</p><nav aria-label="Footer"><a href="/detail.html">Components</a><a href="/design-systems.html">Design Systems</a><a href="https://github.com/6owen/6owen-ui" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></footer>
+  </div>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

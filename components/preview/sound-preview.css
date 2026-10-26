@@ -1,0 +1,8 @@
+.sound-demo { padding: 20px; }
+.sound-preview-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 320px; padding: 20px; }
+.sound-preview-hint { margin: 0; text-align: center; font-size: 12px; color: #888; }
+.sound-demo .preview-customize { margin-top: 24px; }
+.sound-demo.compact { padding: 0; }
+.sound-demo.compact .sound-preview-stage { min-height: 260px; padding: 12px; }
+.dark .sound-demo { --sound-surface: #2b2c30; --sound-ink: #fbfbfa; --sound-muted: #b0b1b7; --sound-on-ink: #17181a; }
+@media (max-width: 540px) { .sound-demo { padding: 12px; } .sound-preview-stage { padding: 12px; } .sound-demo.compact { padding: 0; } }

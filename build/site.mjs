@@ -1,13 +1,15 @@
-import './components.mjs'
 import { cp, glob, mkdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+
+await import('./components.mjs')
+await import('./design-systems.mjs')
 
 // Publish only the active component library, not the repository or upstream demos.
 const output = 'dist'
 await rm(output, { recursive: true, force: true })
 await mkdir(output, { recursive: true })
 
-for (const path of ['index.html', 'detail.html', 'robots.txt', 'site.webmanifest', 'assets', 'r', 'docs']) {
+for (const path of ['index.html', 'detail.html', 'design-systems.html', 'design-systems', 'robots.txt', 'site.webmanifest', 'assets', 'r', 'docs']) {
   await cp(path, join(output, path), {
     recursive: true,
     filter: source => !source.split(/[\\/]/).some(part => part.startsWith('.')),

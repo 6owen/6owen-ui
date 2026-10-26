@@ -1,0 +1,8 @@
+.seek-demo { padding: 20px; }
+.seek-preview-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 300px; padding: 16px; }
+.seek-preview-hint { margin: 0; font-size: 12px; color: #888; text-align: center; overflow-wrap: anywhere; }
+.seek-demo .preview-customize { margin-top: 24px; }
+.seek-demo.compact { padding: 0; }
+.seek-demo.compact .seek-preview-stage { min-height: 260px; padding: 12px; }
+.dark .seek-demo { --seek-surface: #2b2c30; --seek-ink: #fbfbfa; --seek-muted: #b0b1b7; }
+@media (max-width: 540px) { .seek-demo { padding: 12px; } .seek-preview-stage { padding: 12px; } .seek-demo.compact { padding: 0; } }

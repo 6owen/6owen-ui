@@ -3,8 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build/components.mjs",
+    "build": "node build/components.mjs && node build/design-systems.mjs",
     "build:site": "node build/site.mjs",
+    "build:design-systems": "node build/design-systems.mjs",
+    "test:design-systems": "node build/test-design-systems.mjs",
     "build:button": "npm run build:components",
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
     "check:button": "tsc -p components/tsconfig.json",
@@ -28,7 +30,11 @@
     "test:preview-loading": "node build/test-preview-loading.mjs",
     "test:tonal": "node build/test-tonal-workspace-template.mjs",
     "test:gallery-folder": "node build/test-gallery-folder.mjs",
-    "test:zoom-gallery": "node build/test-zoom-gallery.mjs"
+    "test:zoom-gallery": "node build/test-zoom-gallery.mjs",
+    "test:image-compare": "node build/test-image-compare.mjs",
+    "test:eye-tracker": "node build/test-eye-tracker.mjs",
+    "test:carousel": "node build/test-carousel.mjs",
+    "test:bencho-controls": "node build/test-bencho-controls.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

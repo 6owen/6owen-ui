@@ -450,6 +450,97 @@
     ]
   },
   {
+    "id": "seek",
+    "title": "Search",
+    "category": "Search",
+    "description": "Search icon to field · Spring width",
+    "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/seek",
+    "component": "components/ui/seek.tsx",
+    "stylesheet": "components/ui/seek.css",
+    "preview": "components/preview/seek-preview.tsx",
+    "exportName": "Seek",
+    "usage": "<Seek onSearch={handleSearch} />",
+    "setup": "Adapted from the MIT-licensed Bencho Seek. Preserves the original morph interaction with scoped styles, standalone theme defaults, live reduced motion, responsive layout and host callbacks. See docs/seek.md.",
+    "stack": "React and CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/seek.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/seek.tsx"
+      },
+      {
+        "path": "components/ui/seek.css",
+        "type": "registry:file",
+        "target": "~/components/ui/seek.css"
+      },
+      {
+        "path": "components/ui/bencho-motion.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/bencho-motion.ts"
+      },
+      {
+        "path": "components/ui/seek/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/seek/LICENSE.md"
+      },
+      {
+        "path": "components/ui/seek/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/seek/SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "sound",
+    "title": "Now Playing",
+    "category": "Media",
+    "description": "Expanding player · One continuous morph",
+    "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/sound",
+    "component": "components/ui/sound.tsx",
+    "stylesheet": "components/ui/sound.css",
+    "preview": "components/preview/sound-preview.tsx",
+    "exportName": "Sound",
+    "usage": "<Sound morph={50} corner={16} />",
+    "setup": "Adapted from the MIT-licensed Bencho Sound. Preserves the original morph interaction with scoped styles, standalone theme defaults, live reduced motion, responsive layout and host callbacks. See docs/sound.md.",
+    "stack": "React and CSS with Lucide icons",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/sound.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/sound.tsx"
+      },
+      {
+        "path": "components/ui/sound.css",
+        "type": "registry:file",
+        "target": "~/components/ui/sound.css"
+      },
+      {
+        "path": "components/ui/bencho-motion.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/bencho-motion.ts"
+      },
+      {
+        "path": "components/ui/sound-demo.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/sound-demo.ts"
+      },
+      {
+        "path": "components/ui/sound/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/sound/LICENSE.md"
+      },
+      {
+        "path": "components/ui/sound/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/sound/SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "glossy-bubble",
     "title": "Glossy Bubble",
     "category": "Bubble",
@@ -1798,6 +1889,48 @@
     ]
   },
   {
+    "id": "eye-tracker",
+    "title": "Eye Tracker",
+    "category": "Cursor",
+    "description": "Curious eyes · Follow, blink and poke to talk",
+    "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/eye-tracker",
+    "component": "components/ui/eye-tracker.tsx",
+    "stylesheet": "components/ui/eye-tracker.css",
+    "preview": "components/preview/eye-tracker-preview.tsx",
+    "exportName": "Watcher",
+    "usage": "<Watcher shape=\"Cube\" eyes=\"Slant\" follow={60} bounce={30} size={100} />",
+    "setup": "Adapted from Bencho's MIT-licensed Eye Tracker. Preserves spherical eye perspective, spring following, blinks, shape morphs and poke speech bubbles. Watcher and EyeTracker are equivalent exports. Place inside data-eye-tracker-scope to track a surrounding card; otherwise tracking is local to the component. Configurable shape, eyes, follow, bounce, size and idle mode. Includes keyboard poke, reduced motion, pause and hidden/offscreen suspension. React-only, with SVG geometry and scoped CSS. See docs/eye-tracker.md.",
+    "stack": "React, SVG and CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/eye-tracker.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/eye-tracker.tsx"
+      },
+      {
+        "path": "components/ui/eye-tracker.css",
+        "type": "registry:file",
+        "target": "~/components/ui/eye-tracker.css"
+      },
+      {
+        "path": "components/ui/eye-tracker/geometry.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/eye-tracker/geometry.ts"
+      },
+      {
+        "path": "components/ui/eye-tracker/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/eye-tracker/LICENSE.md"
+      },
+      {
+        "path": "components/ui/eye-tracker/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/eye-tracker/SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "curly-cursor",
     "title": "Curly Cursor",
     "category": "Cursor",
@@ -2395,6 +2528,90 @@
         "path": "components/ui/zoom-gallery/POSTLY_LICENSE.txt",
         "type": "registry:file",
         "target": "~/components/ui/zoom-gallery/POSTLY_LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "image-compare",
+    "title": "Image Compare",
+    "category": "Gallery",
+    "description": "Curved image divider · Drag and flick to compare",
+    "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/image-compare",
+    "component": "components/ui/image-compare.tsx",
+    "stylesheet": "components/ui/image-compare.css",
+    "preview": "components/preview/image-compare-preview.tsx",
+    "exportName": "Compare",
+    "usage": "<Compare labels corner={20} />",
+    "setup": "Adapted from Bencho's MIT-licensed Image Compare. Preserves the spring-driven curved divider, matching image mask and flick-to-edge glide. Accepts beforeSrc, afterSrc, labels, corner, width and height; ImageCompare is an alias of Compare. The default example embeds a replacement Unsplash photograph and shows its grayscale and color treatments. Supports keyboard arrows, Home/End, responsive sizing, pointer capture and reduced motion. Includes the upstream MIT notice and source notes. See docs/image-compare.md.",
+    "stack": "React, SVG and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/image-compare.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/image-compare.tsx"
+      },
+      {
+        "path": "components/ui/image-compare.css",
+        "type": "registry:file",
+        "target": "~/components/ui/image-compare.css"
+      },
+      {
+        "path": "components/ui/image-compare-demo.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/image-compare-demo.ts"
+      },
+      {
+        "path": "components/ui/image-compare/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/image-compare/LICENSE.md"
+      },
+      {
+        "path": "components/ui/image-compare/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/image-compare/SOURCES.md"
+      }
+    ]
+  },
+  {
+    "id": "carousel",
+    "title": "Carousel",
+    "category": "Gallery",
+    "description": "Floating photo ring · Endless drag and flick",
+    "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/carousel",
+    "component": "components/ui/carousel.tsx",
+    "stylesheet": "components/ui/carousel.css",
+    "preview": "components/preview/carousel-preview.tsx",
+    "exportName": "Carousel",
+    "usage": "<Carousel orbit={138} depth={100} corner={20} float={15} sink={50} settle={50} />",
+    "setup": "Adapted from Bencho's MIT Carousel. Preserves the endless circular arrangement, floating cards, inward hover press and swipe settling. Accepts custom items with id, src and alt, plus spread, depth, corner and motion settings. Defaults to five embedded local Unsplash photographs. Responsive fitting, keyboard navigation, live reduced motion, optional spin and hidden/offscreen suspension are included. React-only. See docs/carousel.md.",
+    "stack": "React, CSS transforms and animation",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/carousel.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/carousel.tsx"
+      },
+      {
+        "path": "components/ui/carousel.css",
+        "type": "registry:file",
+        "target": "~/components/ui/carousel.css"
+      },
+      {
+        "path": "components/ui/carousel-demo.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/carousel-demo.ts"
+      },
+      {
+        "path": "components/ui/carousel/LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/carousel/LICENSE.md"
+      },
+      {
+        "path": "components/ui/carousel/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/carousel/SOURCES.md"
       }
     ]
   },

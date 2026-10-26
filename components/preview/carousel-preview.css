@@ -1,0 +1,12 @@
+.carousel-demo { padding: 20px; }
+.carousel-preview-stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 392px; padding: 24px; box-sizing: border-box; }
+.carousel-preview-hint { margin: 0; color: #888; font-size: 12px; text-align: center; }
+.carousel-demo .preview-customize { margin-top: 24px; }
+.carousel-demo.compact { padding: 0; }
+.carousel-demo.compact .carousel-preview-stage { min-height: 260px; padding: 14px; }
+.carousel-demo.compact .carousel { width: min(324px, 100%); }
+@media (max-width: 540px) {
+  .carousel-demo { padding: 12px; }
+  .carousel-preview-stage { min-height: 280px; padding: 20px 16px; }
+  .carousel-demo.compact { padding: 0; }
+}

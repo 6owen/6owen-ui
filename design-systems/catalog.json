@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pierre",
+    "title": "Fieldwork",
+    "style": "Terminal editorial",
+    "description": "A small, left-aligned document. Monospaced type, Markdown-like headings, quiet neutrals, and room to think.",
+    "source": "https://pierre.computer/",
+    "traits": ["Monospace", "Text first", "Light + dark"],
+    "font": "Berkeley Mono",
+    "preview": "preview/index.html",
+    "files": {
+      "design": "DESIGN.md",
+      "prompt": "PROMPT.md"
+    }
+  }
+]

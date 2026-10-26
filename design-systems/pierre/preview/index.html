@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Fieldwork — a terminal editorial example</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { background: var(--pierre-bg); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: var(--pierre-page-inset); color: var(--pierre-fg); font: var(--pierre-weight-body) var(--pierre-text)/var(--pierre-leading) var(--pierre-font-mono); }
+    main { max-width: var(--pierre-home-width); overflow-wrap: anywhere; }
+    .masthead { line-height: var(--pierre-masthead-leading); }
+    .masthead p { margin: 0; }
+    .ornament { margin: var(--pierre-space-pause) 0 var(--pierre-space-line); }
+    h1, h2 { margin: 0 0 var(--pierre-space-line); font: inherit; font-weight: var(--pierre-weight-heading); text-transform: uppercase; }
+    .marker { color: var(--pierre-gray); font-weight: var(--pierre-weight-body); }
+    p, ul { margin: 0 0 var(--pierre-space-line); }
+    ul { padding: 0; list-style: none; }
+    .dash { padding-inline-end: 1ch; }
+    a { color: inherit; text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--pierre-focus); outline-offset: 5px; }
+    ::selection { background: var(--pierre-selection-bg); color: var(--pierre-selection-fg); }
+    .cursor { animation: flash var(--pierre-cursor-duration) infinite; }
+    @keyframes flash { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  </style>
+</head>
+<body>
+  <main aria-label="Fieldwork studio example">
+    <header class="masthead">
+      <p>FIELDWORK STUDIO <span class="cursor" aria-hidden="true">█</span><br>AN EXAMPLE DOCUMENT<br>2026</p>
+    </header>
+    <p class="ornament" aria-hidden="true">~*~ Small tools. Thoughtful interfaces. ~*~</p>
+    <section aria-labelledby="about">
+      <h1 id="about"><span class="marker" aria-hidden="true"># </span>About this example</h1>
+      <p>Fieldwork is a fictional studio. This page demonstrates a quiet, text-first design system with original content.</p>
+      <p>Built from a narrow column, a monospaced voice, and the space between lines.</p>
+    </section>
+    <section aria-labelledby="resources">
+      <h2 id="resources"><span class="marker" aria-hidden="true">## </span>Resources</h2>
+      <ul role="list">
+        <li><span class="dash" aria-hidden="true">-</span>[Design rules](<a href="../DESIGN.md">DESIGN.md</a>)</li>
+        <li><span class="dash" aria-hidden="true">-</span>[Style prompt](<a href="../PROMPT.md">PROMPT.md</a>)</li>
+      </ul>
+    </section>
+    <section aria-labelledby="notes">
+      <h2 id="notes"><span class="marker" aria-hidden="true">## </span>Field notes</h2>
+      <p>A document can be an interface. Keep its hierarchy in the words, its rhythm in the lines, and its links easy to find.</p>
+    </section>
+    <section aria-labelledby="colophon">
+      <h2 id="colophon"><span class="marker" aria-hidden="true">## </span>Colophon</h2>
+      <p>Independent study by 6owen-ui. System monospace is used here; the original site's typeface is Berkeley Mono.</p>
+      <p>[Original reference](<a href="https://pierre.computer/" target="_blank" rel="noopener noreferrer">pierre.computer</a>)</p>
+    </section>
+  </main>
+</body>
+</html>

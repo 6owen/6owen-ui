@@ -4,6 +4,12 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `carousel.tsx/css` → Gallery: Bencho's MIT circular photo carousel. `Carousel` supports configurable images, endless drag/flick navigation, depth, floating, hover press and optional spin. Includes responsive fitting, keyboard navigation, reduced-motion and hidden/offscreen suspension. Default local photographs are embedded in `carousel-demo.ts`. See `../../docs/carousel.md`.
+
+- `eye-tracker.tsx/css` → Cursor: Bencho's MIT Eye Tracker. `Watcher` / `EyeTracker` offers sphere-projected eyes, spring following, blinking, shape morphing and a keyboard-accessible poke bubble. Configure shape, eyes, follow, bounce, size and idle mode. Tracking stays within the nearest `data-eye-tracker-scope` or its own frame. Includes reduced-motion, pause and hidden/offscreen suspension. See `../../docs/eye-tracker.md`.
+
+- `image-compare.tsx/css` → Gallery: Bencho's MIT-licensed curved image comparison slider. Exports `Compare` and `ImageCompare`; configurable images, labels, corner and frame size, spring divider, flick-to-edge, keyboard control and reduced-motion support. The embedded replacement photograph in `image-compare-demo.ts` keeps the default example portable. Upstream license and provenance are in `image-compare/`. See `../../docs/image-compare.md`.
+
 - `metal-badge.tsx/css` → Badge: metallic SVG relief adapted from SchoolMedalPreview. Renderer reuse, hidden-geometry filtering, bounded distinct layers, error recovery, render suspension and GPU disposal. Filled vector artwork only; strokes/text/clipping require preprocessing. See `../../docs/metal-badge.md` and `../../docs/metal-badge-review.md`.
 
 - `boai-agent-template.tsx`, `boai-agent-template.css`: Template category. BoAI Agent's unified Soft visual system and application shell, including light/dark tokens, rail, sidebar, main content, toolbar and optional details. Exports `BoaiAgentTemplate`, `BoaiAgentShell`, Sidebar/Content/Detail parts and matching Button/Card/Input/Textarea/Select/Toggle/Tabs/Separator/Icon controls. The local example accepts conversation data and callbacks; shell slots accept arbitrary application content. React-only; scoped stylesheet. `boai-agent-template-font.css` embeds the original Geist font with its OFL notice. See `../../docs/boai-agent-template.md`.
@@ -52,3 +58,7 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 - `grid-hero.tsx/css`, `grid-hero-header.tsx/css` → Hero: framed 20px cutting mat, responsive header, local Base UI language menu, pan and Organize. `GridHero` takes header options, height, children and onOrganize; `GridHeroItem` adds optional dragging and keyboard movement. Includes Motion and the independent button component. See `../../docs/grid-hero.md`.
 - `capsule-button.tsx/css` → Button: Base UI + CVA, Soft-style semantic colors/surfaces plus original `glass`; sizes `sm` / `md` / `lg` and icon sizes. Default is primary/md; default/dark variant aliases retain the original surfaces. Exports `CapsuleButton` and `capsuleButtonVariants` for semantic link styling. 28px/32px/40px heights with the original capsule outline, blur and inset shadows.
 - `../preview/paper-craft-demo-data.ts`: fictional receipt content, reserved example.com contacts, generated rabbit illustration and abstract company marks; used by Receipt previews. The Hero preview contains only three simple mock cards.
+
+- `sound.tsx/css` → Media: `Sound` now-playing UI with morph, metadata, controlled playback/like/progress and transport callbacks. Default progress is a demonstration clock, without audio playback. See `../../docs/sound.md`.
+- `seek.tsx/css` → Search: `Seek` expanding search input with scoped pointer attraction, controlled/local value, Enter submission and Escape/focus handling. See `../../docs/seek.md`.
+- `bencho-motion.ts` shares live reduced-motion and element-width observation for Sound/Seek. Both registry items include it.

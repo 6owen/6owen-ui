@@ -1,0 +1,52 @@
+/* Pierre terminal editorial, independently researched by 6owen-ui, 2026-10-22.
+   Reusable values; homepage and article layout rules are in DESIGN.md.
+   Berkeley Mono is optional and must be supplied under your own license. */
+:root {
+  color-scheme: light dark;
+  --pierre-gray: oklch(65% 0.01 286);
+  --pierre-ink: color-mix(in srgb, black 95%, var(--pierre-gray));
+  --pierre-chalk: color-mix(in srgb, white 80%, var(--pierre-gray));
+  --pierre-bg: #f7f7f8;
+  --pierre-fg: #070707;
+  --pierre-muted: #5e5e66;
+  --pierre-border: #dedee2;
+  --pierre-focus: #005fcc;
+  --pierre-selection-bg: #ffff00;
+  --pierre-selection-fg: #000000;
+  --pierre-font-mono: "BerkeleyMono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --pierre-text: 12px;
+  --pierre-caption: 10px;
+  --pierre-leading: 20px;
+  --pierre-masthead-leading: 18px;
+  --pierre-caption-leading: 16px;
+  --pierre-weight-body: 400;
+  --pierre-weight-heading: 700;
+  --pierre-weight-article-heading: 600;
+  --pierre-space-line: 20px;
+  --pierre-space-section: 40px;
+  --pierre-space-pause: 80px;
+  --pierre-page-inset: 40px;
+  --pierre-home-width: 480px;
+  --pierre-article-width: 576px;
+  --pierre-radius: 0px;
+  --pierre-shadow: none;
+  --pierre-cursor-duration: 1s;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pierre-bg: #151516;
+    --pierre-fg: #e8e8ea;
+    --pierre-muted: #bfbfc5;
+    --pierre-border: #363638;
+    --pierre-focus: #b6daff;
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --pierre-bg: light-dark(#f7f7f8, #151516);
+    --pierre-fg: light-dark(var(--pierre-ink), var(--pierre-chalk));
+    --pierre-muted: light-dark(#5e5e66, #bfbfc5);
+    --pierre-border: light-dark(#dedee2, #363638);
+    --pierre-focus: light-dark(#005fcc, #b6daff);
+  }
+}

@@ -1,0 +1,7 @@
+.image-compare-demo { padding: 20px; }
+.image-compare-preview-stage { display: flex; justify-content: center; align-items: center; min-height: 392px; padding: 16px 0; }
+.image-compare-preview-hint { margin: 0; color: #888; font-size: 12px; text-align: center; }
+.image-compare-demo .preview-customize { margin-top: 24px; }
+.image-compare-demo.compact { padding: 0; }
+.image-compare-demo.compact .image-compare-preview-stage { height: 260px; min-height: 0; padding: 10px; box-sizing: border-box; }
+@media (max-width: 540px) { .image-compare-demo { padding: 12px; } .image-compare-demo.compact { padding: 0; } }

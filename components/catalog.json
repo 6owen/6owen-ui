@@ -402,6 +402,42 @@
     ]
   },
   {
+    "id": "view-transition-theme-toggler",
+    "aliases": [
+      "animated-theme-toggler",
+      "blueprint-theme-toggler"
+    ],
+    "title": "View Transition Theme Toggler",
+    "category": "Button",
+    "description": "Blueprint flip · Eight reveal variants · One theme toggle",
+    "source": "docs/view-transition-theme-toggler.md",
+    "component": "components/ui/view-transition-theme-toggler.tsx",
+    "stylesheet": "components/ui/view-transition-theme-toggler.css",
+    "preview": "components/preview/view-transition-theme-toggler-preview.tsx",
+    "exportName": "ViewTransitionThemeToggler",
+    "usage": "<ViewTransitionThemeToggler variant=\"blueprint\" />",
+    "setup": "One component with blueprint, circle, square, triangle, diamond, rectangle, hexagon, star and diagonal variants. The Blueprint scene contains direct theme-toggle buttons for every shape. Diagonal uses opposite reveal directions for light/dark with a 700ms default. Configure duration, scale and fromCenter; pair theme with onThemeChange for providers. Includes inline SVG, reduced-motion fallback and both upstream MIT notices. See docs/view-transition-theme-toggler.md.",
+    "stack": "React, inline SVG, View Transitions API and CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/view-transition-theme-toggler.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/view-transition-theme-toggler.tsx"
+      },
+      {
+        "path": "components/ui/view-transition-theme-toggler.css",
+        "type": "registry:file",
+        "target": "~/components/ui/view-transition-theme-toggler.css"
+      },
+      {
+        "path": "components/ui/view-transition-theme-toggler.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/view-transition-theme-toggler.LICENSE.md"
+      }
+    ]
+  },
+  {
     "id": "chat-composer",
     "title": "Chat Composer",
     "category": "Chat Input",
@@ -807,6 +843,40 @@
         "path": "components/lib/utils.ts",
         "type": "registry:lib",
         "target": "~/components/lib/utils.ts"
+      }
+    ]
+  },
+  {
+    "id": "coverflow-cd-shelf",
+    "title": "Coverflow CD Shelf",
+    "category": "Shelf",
+    "description": "Infinite cover flow · Reflections · Drag and browse",
+    "source": "https://codepen.io/jh3y/pen/WNRvqJP",
+    "component": "components/ui/coverflow-cd-shelf.tsx",
+    "stylesheet": "components/ui/coverflow-cd-shelf.css",
+    "preview": "components/preview/coverflow-cd-shelf-preview.tsx",
+    "exportName": "CoverflowCDShelf",
+    "usage": "<CoverflowCDShelf items={records} />",
+    "setup": "Adapted from Jhey’s Infinite Cover Flow (MIT). Tilted album covers, reflections, center pop and continuous wrapping. Pass items with title, artist, optional art and url; existing VinylRecord collections also work. Supports local drag, wheel, keyboard and previous/next controls. Customize coverSize, duration and reflection. Includes reduced-motion handling and cleanup; no document scroll pinning. The preview uses existing local CD covers. See docs/coverflow-cd-shelf.md.",
+    "stack": "React, GSAP and scoped CSS",
+    "dependencies": [
+      "gsap@^3.15.0"
+    ],
+    "files": [
+      {
+        "path": "components/ui/coverflow-cd-shelf.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/coverflow-cd-shelf.tsx"
+      },
+      {
+        "path": "components/ui/coverflow-cd-shelf.css",
+        "type": "registry:file",
+        "target": "~/components/ui/coverflow-cd-shelf.css"
+      },
+      {
+        "path": "components/ui/coverflow-cd-shelf.LICENSE.md",
+        "type": "registry:file",
+        "target": "~/components/ui/coverflow-cd-shelf.LICENSE.md"
       }
     ]
   },

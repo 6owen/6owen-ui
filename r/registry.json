@@ -343,6 +343,30 @@
       ]
     },
     {
+      "name": "view-transition-theme-toggler",
+      "type": "registry:ui",
+      "title": "View Transition Theme Toggler",
+      "description": "Blueprint flip · Eight reveal variants · One theme toggle",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/view-transition-theme-toggler.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/view-transition-theme-toggler.tsx"
+        },
+        {
+          "path": "components/ui/view-transition-theme-toggler.css",
+          "type": "registry:file",
+          "target": "~/components/ui/view-transition-theme-toggler.css"
+        },
+        {
+          "path": "components/ui/view-transition-theme-toggler.LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/view-transition-theme-toggler.LICENSE.md"
+        }
+      ]
+    },
+    {
       "name": "chat-composer",
       "type": "registry:ui",
       "title": "Chat Composer",
@@ -684,6 +708,32 @@
           "path": "components/lib/utils.ts",
           "type": "registry:lib",
           "target": "~/components/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "coverflow-cd-shelf",
+      "type": "registry:ui",
+      "title": "Coverflow CD Shelf",
+      "description": "Infinite cover flow · Reflections · Drag and browse",
+      "dependencies": [
+        "gsap@^3.15.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/coverflow-cd-shelf.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/coverflow-cd-shelf.tsx"
+        },
+        {
+          "path": "components/ui/coverflow-cd-shelf.css",
+          "type": "registry:file",
+          "target": "~/components/ui/coverflow-cd-shelf.css"
+        },
+        {
+          "path": "components/ui/coverflow-cd-shelf.LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/coverflow-cd-shelf.LICENSE.md"
         }
       ]
     },

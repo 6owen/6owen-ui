@@ -62,3 +62,6 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 - `sound.tsx/css` → Media: `Sound` now-playing UI with morph, metadata, controlled playback/like/progress and transport callbacks. Default progress is a demonstration clock, without audio playback. See `../../docs/sound.md`.
 - `seek.tsx/css` → Search: `Seek` expanding search input with scoped pointer attraction, controlled/local value, Enter submission and Escape/focus handling. See `../../docs/seek.md`.
 - `bencho-motion.ts` shares live reduced-motion and element-width observation for Sound/Seek. Both registry items include it.
+
+- `view-transition-theme-toggler.tsx/css` → Button: one component with Blueprint flip, seven shape reveals and a diagonal reveal, sharing theme state and lifecycle. See `../../docs/view-transition-theme-toggler.md`.
+- `coverflow-cd-shelf.tsx/css` → Shelf: Jhey’s infinite GSAP Cover Flow with local collection data, tilted covers, reflection and scoped drag/wheel/keyboard navigation. See `../../docs/coverflow-cd-shelf.md`.

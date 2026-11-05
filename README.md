@@ -67,6 +67,7 @@ Components
     Zed Button
     Neumorphic Button
     Game Button
+    View Transition Theme Toggler
   Search
     Search
   Media
@@ -81,6 +82,7 @@ Components
   Shelf
     Bookshelf
     CD Shelf
+    Coverflow CD Shelf
   Receipt
     Profile Receipt
     Career Receipt
@@ -158,6 +160,10 @@ import { SoftButton } from "@/components/ui/soft-button"
 
 [Zed Button](docs/zed-button.md) uses the primary, secondary and ghost button surfaces extracted from [zed.dev](https://zed.dev/), extended with Soft Button-inspired ink, info, warning and danger colors. All seven variants appear together, with 32px/36px sizes, leading/trailing icons and optional key hints. Preview: `detail.html?t=zed-button`; install: `r/zed-button.json`. Includes iA Writer Quattro S Regular and its SIL OFL license.
 
+## View Transition Theme Toggler
+
+[View Transition Theme Toggler](docs/view-transition-theme-toggler.md) combines the Blueprint page flip, seven shape reveals and a diagonal light/dark reveal in one component. The preview keeps the Blueprint scene, with shape buttons below that each switch the same theme. Preview: `detail.html?t=view-transition-theme-toggler`; install: `r/view-transition-theme-toggler.json`. The previous two detail URLs remain aliases.
+
 ## Chat input
 
 [Chat Composer](docs/chat-composer.md) follows assistant-ui composer primitives and uses a capsule surface. Its runtime is supplied by the host application. Open `detail.html?t=chat-composer` for a local interactive demonstration; install via `r/chat-composer.json`.
@@ -169,6 +175,8 @@ Run `npm run test:composer` to check the interaction behavior.
 [Bookshelf and CD Shelf](docs/shelves.md) are ported from the original Postly components, preserving the wooden shelves, 3D covers, selection and motion. Both accept collection data through `items`. The previews include the original 11 books, 15 tracks and local cover images.
 
 Open `detail.html?t=bookshelf` or `detail.html?t=vinyl-shelf`; install independently using `r/bookshelf.json` or `r/vinyl-shelf.json`. Run `npm run test:shelves` for keyboard selection, links and collection replacement checks.
+
+[Coverflow CD Shelf](docs/coverflow-cd-shelf.md) adds Jhey’s infinite cover flow as another Shelf style: tilted covers, reflections and centered enlargement, with local drag, wheel and keyboard browsing. It reuses the existing local CD collection. Preview: `detail.html?t=coverflow-cd-shelf`; install: `r/coverflow-cd-shelf.json`.
 
 ## Backgrounds
 

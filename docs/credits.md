@@ -8,6 +8,10 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **View Transition Theme Toggler:** includes the user-supplied diagonal reveal and combines [Magic UI’s shape reveals](https://magicui.design/docs/components/animated-theme-toggler) and [Jhey’s Blueprint flip](https://codepen.io/jh3y/pen/GRaWZrw), retaining supplied SVGs and [both MIT notices](../components/ui/view-transition-theme-toggler.LICENSE.md).
+- **Coverflow CD Shelf:** adapts [Jhey’s Infinite Cover Flow](https://codepen.io/jh3y/pen/WNRvqJP), preserving the GSAP pose curves and reflections. [MIT notice](../components/ui/coverflow-cd-shelf.LICENSE.md); demo artwork reuses the library’s local CD collection.
+
+
 - **Glass Phone Mockup:** the single glass phone shape and layout are visually adapted from the `dcard` mockup on [wabi.ai](https://wabi.ai/). The frame is implemented locally in CSS and React. The default screen uses replacement Unsplash photography, a project portrait and original SVG cards. See [source notes](../components/ui/glass-phone/SOURCES.md) and [usage](glass-phone-mockup.md).
 
 - **Safari:** the component is copied from [Magic UI's Safari source](https://github.com/magicuidesign/magicui/blob/efe76fc5755eca1142dd4f74c1d6f0ace2887e3c/apps/www/registry/magicui/safari.tsx), revision `efe76fc`, under MIT. Its [license](../components/ui/safari/LICENSE.md) ships with the registry item. See [usage](safari.md).

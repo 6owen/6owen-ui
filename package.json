@@ -34,7 +34,8 @@
     "test:image-compare": "node build/test-image-compare.mjs",
     "test:eye-tracker": "node build/test-eye-tracker.mjs",
     "test:carousel": "node build/test-carousel.mjs",
-    "test:bencho-controls": "node build/test-bencho-controls.mjs"
+    "test:bencho-controls": "node build/test-bencho-controls.mjs",
+    "test:theme-toggler": "node build/test-theme-toggler.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

@@ -129,6 +129,7 @@ Components
   Template
     BoAI Agent Template
     Tonal Workspace Template
+    Template Landing Page
   Mockup
     Glass Phone Mockup
     Glass Pad Mockup
@@ -143,6 +144,8 @@ Components
 - `components/preview/mount.tsx` — shared isolated preview mounting and theme synchronization.
 - `build/components.mjs` — catalog-driven build.
 - `r/soft-button.json` — independent shadcn installation entry.
+
+[Template Landing Page](docs/template-landing-page.md) ports the current `downloader-frontend` marketing page, including its local images, chat demos, navigation and Footer. Preview: `detail.html?t=template-landing-page`; install: `r/template-landing-page.json`. The gallery runs the full page in an isolated document; the registry provides editable React source for a dedicated route.
 
 ```tsx
 import { SoftButton } from "@/components/ui/soft-button"

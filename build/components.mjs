@@ -39,6 +39,13 @@ function externalizeMedia(source) {
     return `/assets/components/media/${file}`
   })
 }
+const componentSourcePlugin = { name: 'component-source', setup(build) {
+  build.onLoad({ filter: /\.(tsx?|jsx?|json|css)$/ }, async args => {
+    if (!args.path.startsWith(resolve('components') + '/')) return
+    const loader = extname(args.path).slice(1)
+    return { contents: externalizeMedia(await readFile(args.path, 'utf8')), loader: loader === 'css' ? 'text' : loader, resolveDir: dirname(args.path) }
+  })
+} }
 for (const [index, item] of catalog.entries()) {
   const css = await readFile(item.stylesheet, 'utf8')
   const react = await readFile(item.component, 'utf8')
@@ -50,7 +57,7 @@ for (const [index, item] of catalog.entries()) {
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
-    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@import "./${item.stylesheet}";\n`,
+    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@source not "./components/ui/template-landing-page";\n@import "./${item.previewStylesheet || item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
   await writeFile(cssPath, externalizeMedia(await readFile(cssPath, 'utf8')))
@@ -69,15 +76,27 @@ await build({
   plugins: [{ name: 'component-previews', setup(build) {
     build.onResolve({ filter: /^component-preview:/ }, args => ({ path: args.path.slice('component-preview:'.length), namespace: 'component-preview' }))
     build.onLoad({ filter: /.*/, namespace: 'component-preview' }, args => ({ contents: previewModules.get(args.path), resolveDir: process.cwd(), loader: 'tsx' }))
-    build.onLoad({ filter: /\.(tsx?|jsx?|json|css)$/ }, async args => {
-      if (!args.path.startsWith(resolve('components') + '/')) return
-      const loader = extname(args.path).slice(1)
-      return { contents: externalizeMedia(await readFile(args.path, 'utf8')), loader: loader === 'css' ? 'text' : loader, resolveDir: dirname(args.path) }
-    })
-  } }],
+  } }, componentSourcePlugin],
   supported: { 'template-literal': false },
   define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
 })
+// Complete page templates keep fixed navigation, media queries and portals in their own document.
+for (const item of catalog.filter(item => item.previewDocument)) {
+  const prefix = `assets/components/${item.id}-document`
+  execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', `${prefix}.css`, '--minify'], {
+    input: `@import "tailwindcss" source(none);\n@import "./${item.stylesheet}";\n`,
+    stdio: ['pipe', 'inherit', 'inherit'],
+  })
+  await writeFile(`${prefix}.css`, externalizeMedia(await readFile(`${prefix}.css`, 'utf8')))
+  await build({
+    entryPoints: [item.previewDocument.entry], outfile: `${prefix}.js`, bundle: true, minify: true,
+    format: 'esm', jsx: 'automatic', loader: { '.css': 'text' }, plugins: [componentSourcePlugin],
+    define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
+  })
+  const version = createHash('sha256').update(await readFile(`${prefix}.js`)).update(await readFile(`${prefix}.css`)).digest('hex').slice(0, 12)
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  await writeFile(`assets/components/${item.id}.html`, `<!doctype html>\n<html lang="${escapeHTML(item.previewDocument.lang || 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHTML(item.title)}</title><link rel="stylesheet" href="./${item.id}-document.css?v=${version}"></head><body><div id="root"></div><script type="module" src="./${item.id}-document.js?v=${version}"></script></body></html>\n`)
+}
 await Promise.all([...media].map(([file, bytes]) => writeFile(`assets/components/media/${file}`, bytes)))
 const catalogClient = await build({ entryPoints: ['components/catalog-client.ts'], bundle: true, write: false, minify: true, format: 'iife' })
 await writeFile('assets/components/catalog.js', 'window.ComponentCatalog = ' + JSON.stringify({ byId, aliases }) + ';\n' + catalogClient.outputFiles[0].text)

@@ -20,6 +20,7 @@
     "test:cursor": "node build/test-cursor.mjs",
     "test:paper-craft": "node build/test-paper-craft.mjs",
     "test:template": "node build/test-boai-agent-template.mjs",
+    "test:template-landing-page": "node build/test-template-landing-page.mjs",
     "test:sketchbook": "node build/test-sketchbook.mjs",
     "test:glossy-chat": "node build/test-glossy-chat.mjs",
     "test:leaf-book": "node build/test-leaf-book.mjs",

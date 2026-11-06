@@ -1,0 +1,7 @@
+/* Complete page styles; use on a dedicated route. Source: template-landing-page/SOURCES.md. */
+@import "./template-landing-page/styles.css";
+@import "./template-landing-page/ui/soft-button.css";
+@source "./template-landing-page.tsx";
+@source "./template-landing-page";
+
+.cromma-page { position: relative; width: 100%; overflow-x: clip; }

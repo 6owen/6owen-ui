@@ -1,0 +1,63 @@
+.coverflow-cd-shelf {
+  --coverflow-background: #1a1a1a;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--coverflow-background);
+  color: #f0f0f0;
+  isolation: isolate;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.coverflow-cd-shelf *, .coverflow-cd-shelf *::before, .coverflow-cd-shelf *::after { box-sizing: border-box; }
+.coverflow-cd-viewport {
+  --coverflow-render-size: min(var(--coverflow-size, 200px), 36cqw);
+  position: relative;
+  width: 100%;
+  height: calc(var(--coverflow-render-size) * 2 + 70px);
+  min-height: 240px;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  overflow: hidden;
+}
+.coverflow-cd-viewport:active { cursor: grabbing; }
+.coverflow-cd-cover {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: var(--coverflow-render-size);
+  height: var(--coverflow-render-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: #333;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  cursor: pointer;
+}
+.coverflow-cd-cover[aria-current="true"] { opacity: 1; }
+.coverflow-cd-cover > img, .coverflow-cd-reflection > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.coverflow-cd-reflection { position: absolute; left: 0; top: calc(100% + 4px); width: 100%; height: 100%; pointer-events: none; mask-image: linear-gradient(to bottom, #000a, transparent 75%); }
+.coverflow-cd-reflection > * { transform: scaleY(-1); }
+.coverflow-cd-placeholder { display: grid; place-items: center; width: 100%; height: 100%; padding: 12px; font-size: 12px; text-align: center; background: radial-gradient(circle at 50% 45%, #151515 0 7%, #bbb 7.5% 9%, transparent 9.5%), conic-gradient(from 45deg, #a0b8cb, #535965, #d2c5b9, #6b7d91, #a0b8cb); color: white; text-shadow: 0 1px 4px #000; }
+.coverflow-cd-controls { position: relative; z-index: 1; display: grid; grid-template-columns: 48px minmax(0, 220px) 48px; align-items: center; justify-content: center; gap: 16px; padding: 0 16px 24px; }
+.coverflow-cd-caption { display: flex; flex-direction: column; min-width: 0; text-align: center; gap: 3px; }
+.coverflow-cd-caption a, .coverflow-cd-caption strong { color: inherit; font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.coverflow-cd-caption a:hover { text-decoration: underline; }
+.coverflow-cd-caption > span { font-size: 12px; color: #b3b3b3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverflow-cd-caption small { font-size: 10px; color: #999; }
+.coverflow-cd-step { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; background: none; color: #eee; cursor: pointer; }
+.coverflow-cd-step::before { content: ""; position: absolute; inset: 5px; border: 2px solid #e6e6e6; border-radius: 50%; background: linear-gradient(#ccc9, #000) #000; }
+.coverflow-cd-step:active::before { background: linear-gradient(#000, #ccc9) #000; }
+.coverflow-cd-step svg { position: relative; width: 14px; height: 14px; fill: currentColor; transform: translateX(1px); }
+.coverflow-cd-step:first-child svg { transform: rotate(180deg) translateX(1px); }
+.coverflow-cd-step:disabled { opacity: .35; cursor: default; }
+.coverflow-cd-shelf :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.coverflow-cd-viewport:focus-visible { outline-offset: -6px; }

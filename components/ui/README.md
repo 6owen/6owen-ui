@@ -65,3 +65,6 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 
 - `view-transition-theme-toggler.tsx/css` → Button: one component with Blueprint flip, seven shape reveals and a diagonal reveal, sharing theme state and lifecycle. See `../../docs/view-transition-theme-toggler.md`.
 - `coverflow-cd-shelf.tsx/css` → Shelf: Jhey’s infinite GSAP Cover Flow with local collection data, tilted covers, reflection and scoped drag/wheel/keyboard navigation. See `../../docs/coverflow-cd-shelf.md`.
+
+- `scroll-hide-header.tsx/css` → Header: Motion scroll-direction header; fixed/page or sticky/container scrolling, 150px threshold, focus reveal and reduced motion.
+- `scroll-fade-header.tsx/css` → Header: landing-page shell with header/main/footer; the main viewport uses the original shadcn scroll-fade utility and a measured browser fallback. See `../../docs/scroll-headers.md`.

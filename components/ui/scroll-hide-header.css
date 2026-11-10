@@ -1,0 +1,13 @@
+.scroll-hide-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  color: var(--scroll-header-foreground, #f5f5f5);
+  background: var(--scroll-header-background, rgb(11 16 17 / .9));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.scroll-hide-header[data-position="sticky"] { position: sticky; }
+.scroll-hide-header[data-hidden="true"] { pointer-events: none; }
+.scroll-hide-header:focus-within { pointer-events: auto; }

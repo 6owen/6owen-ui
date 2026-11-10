@@ -73,3 +73,8 @@ Source links, dependencies and installation files are listed per component in `c
 ## Pixel Cat
 
 - **Pixel Cat:** ported from [upstream project by 0xdhrv](https://github.com/0xdhrv/oneko), revision `2e25e51205a130f3de0817be13d83c3f4b68a824`. The original React shell, animation engine, 24 bundled sprite sheets and optional sound recordings are retained. Upstream MIT code license and separate artwork credits ship with the component. See [source notes](../components/ui/pixel-cat/SOURCES.md) and [skin credits](../components/ui/pixel-cat/SKINS.md).
+
+## Scroll headers
+
+- **Scroll Hide Header:** behavior adapted from Motion’s [Scroll Direction: Hide Header](https://motion.dev/examples/react-scroll-hide-header), inspected 2026-11-10. Preserves the 150px threshold, upward reveal, opacity/translation and 300ms ease-in-out. The Forma landing-page demo, content and mark are authored locally.
+- **Scroll Fade Header:** composes the [original shadcn scroll-fade utility](https://ui.shadcn.com/docs/utils/scroll-fade) from the MIT-licensed `shadcn` dependency; the utility is imported from `shadcn/tailwind.css`, not vendored. The header/main/footer shell and measured fallback are authored locally. The [upstream documentation source](https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/utils/scroll-fade.mdx) was inspected 2026-11-10.

@@ -139,6 +139,48 @@
       ]
     },
     {
+      "name": "scroll-hide-header",
+      "type": "registry:ui",
+      "title": "Scroll Hide Header",
+      "description": "Scroll down to hide · Scroll up to reveal",
+      "dependencies": [
+        "motion@^13.4.4"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-hide-header.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/scroll-hide-header.tsx"
+        },
+        {
+          "path": "components/ui/scroll-hide-header.css",
+          "type": "registry:file",
+          "target": "~/components/ui/scroll-hide-header.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade-header",
+      "type": "registry:ui",
+      "title": "Scroll Fade Header",
+      "description": "Landing page shell · Fixed header and footer · Fading content edges",
+      "dependencies": [
+        "shadcn@^4.22.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-fade-header.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/scroll-fade-header.tsx"
+        },
+        {
+          "path": "components/ui/scroll-fade-header.css",
+          "type": "registry:file",
+          "target": "~/components/ui/scroll-fade-header.css"
+        }
+      ]
+    },
+    {
       "name": "soft-button",
       "type": "registry:ui",
       "title": "Soft Button",

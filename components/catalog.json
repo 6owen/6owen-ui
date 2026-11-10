@@ -151,6 +151,64 @@
     ]
   },
   {
+    "id": "scroll-hide-header",
+    "title": "Scroll Hide Header",
+    "category": "Header",
+    "description": "Scroll down to hide · Scroll up to reveal",
+    "source": "https://motion.dev/examples/react-scroll-hide-header",
+    "component": "components/ui/scroll-hide-header.tsx",
+    "stylesheet": "components/ui/scroll-hide-header.css",
+    "preview": "components/preview/scroll-hide-header-preview.tsx",
+    "exportName": "ScrollHideHeader",
+    "usage": "<ScrollHideHeader><YourNavigation /></ScrollHideHeader>",
+    "setup": "Motion scroll-direction header. Hides after 150px of downward scrolling and returns on upward scroll or keyboard focus. Defaults to fixed positioning; use position=\"sticky\" and containerRef for an embedded scroll container. The preview is a complete landing page with header, main and footer. See docs/scroll-headers.md.",
+    "stack": "React, Motion and scoped CSS",
+    "dependencies": [
+      "motion@^13.4.4"
+    ],
+    "files": [
+      {
+        "path": "components/ui/scroll-hide-header.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/scroll-hide-header.tsx"
+      },
+      {
+        "path": "components/ui/scroll-hide-header.css",
+        "type": "registry:file",
+        "target": "~/components/ui/scroll-hide-header.css"
+      }
+    ]
+  },
+  {
+    "id": "scroll-fade-header",
+    "title": "Scroll Fade Header",
+    "category": "Header",
+    "description": "Landing page shell · Fixed header and footer · Fading content edges",
+    "source": "https://ui.shadcn.com/docs/utils/scroll-fade",
+    "component": "components/ui/scroll-fade-header.tsx",
+    "stylesheet": "components/ui/scroll-fade-header.css",
+    "preview": "components/preview/scroll-fade-header-preview.tsx",
+    "exportName": "ScrollFadeHeader",
+    "usage": "<ScrollFadeHeader header={<YourNavigation />} footer={<YourFooter />}><YourContent /></ScrollFadeHeader>",
+    "setup": "Landing-page container with a stationary header/footer and independently scrolling main. Uses the original shadcn scroll-fade utility; includes a measured fallback for browsers without CSS scroll timelines. Requires Tailwind CSS v4 with @import \"tailwindcss\" in your global CSS; the component stylesheet imports shadcn/tailwind.css. Header, content, footer, height and fade are customizable. Render as the page shell; avoid nesting its main inside another main. See docs/scroll-headers.md.",
+    "stack": "React, shadcn scroll-fade and Tailwind CSS v4",
+    "dependencies": [
+      "shadcn@^4.22.1"
+    ],
+    "files": [
+      {
+        "path": "components/ui/scroll-fade-header.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/scroll-fade-header.tsx"
+      },
+      {
+        "path": "components/ui/scroll-fade-header.css",
+        "type": "registry:file",
+        "target": "~/components/ui/scroll-fade-header.css"
+      }
+    ]
+  },
+  {
     "id": "soft-button",
     "title": "Soft Button",
     "category": "Button",

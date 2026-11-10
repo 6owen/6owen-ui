@@ -108,7 +108,7 @@ function mountPreview(host: HTMLElement, entry: PreviewEntry): MountedPreview {
     const faces = entry.css.match(/@font-face\s*\{[^}]+\}/g)
     if (faces?.length) { const fonts = document.createElement("style"); fonts.id = fontId; fonts.textContent = faces.join("\n"); document.head.append(fonts) }
   }
-  if (id === "tonal-workspace-template" && !document.getElementById("tonal-scroll-properties")) {
+  if (["tonal-workspace-template", "scroll-fade-header"].includes(id) && !document.getElementById("tonal-scroll-properties")) {
     const properties = entry.css.match(/@property\s+--scroll-fade[\s\S]*?\}/g)
     if (properties) { const registration = document.createElement("style"); registration.id = "tonal-scroll-properties"; registration.textContent = properties.join("\n"); document.head.append(registration) }
   }

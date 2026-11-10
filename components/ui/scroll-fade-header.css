@@ -1,0 +1,20 @@
+@import "shadcn/tailwind.css";
+
+.scroll-fade-header {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.scroll-fade-header-top, .scroll-fade-header-bottom { flex: none; }
+.scroll-fade-header-main {
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scroll-fade-header-main::-webkit-scrollbar { display: none; }
+.scroll-fade-header-main:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.scroll-fade-header-content { display: flow-root; }

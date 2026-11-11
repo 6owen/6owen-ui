@@ -1335,6 +1335,35 @@
       ]
     },
     {
+      "name": "svg-border-bottom-card",
+      "type": "registry:ui",
+      "title": "Border Bottom SVG Card",
+      "description": "Original Arc SVG · Repeating wave bottom edge",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svg-border-bottom-card.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/svg-border-bottom-card.tsx"
+        },
+        {
+          "path": "components/ui/svg-border-bottom-card.css",
+          "type": "registry:file",
+          "target": "~/components/ui/svg-border-bottom-card.css"
+        },
+        {
+          "path": "assets/svg/hero-edge.svg",
+          "type": "registry:file",
+          "target": "public/svg/hero-edge.svg"
+        },
+        {
+          "path": "components/ui/svg-border-bottom-card/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
+        }
+      ]
+    },
+    {
       "name": "pixel-cat",
       "type": "registry:ui",
       "title": "Pixel Cat",

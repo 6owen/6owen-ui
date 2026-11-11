@@ -63,6 +63,7 @@ Source links, dependencies and installation files are listed per component in `c
 ## Arc and local cursor additions
 
 - **Arc Noise:** the original [noise-light.png](https://arc.net/noise-light.png) is bundled unchanged. Dimensions, checksum and embedding details are recorded in [Arc Noise](arc-noise.md).
+- **Border Bottom SVG Card:** the original [Arc farewell hero-edge.svg](https://arc.net/farewell/assets/hero-edge.svg) is saved unchanged and embedded in CSS, using the user-supplied repeat and positioning. The React wrapper and preview are local adaptations. See [component documentation](svg-border-bottom-card.md) and [source notes](../components/ui/svg-border-bottom-card/SOURCES.md).
 - **Mouse Tail GSAP:** ported from the user’s `my-love/src/components/ui/MouseTailGSAP.tsx`, preserving the white ring and original GSAP follower chain.
 - **Mouse Tail:** converted from the user’s `arvin/src/components/normal/MouseTailBackground.vue` to React. Retains perfect-freehand, the 18px tapered stroke, currentColor at 10% opacity and Space visibility toggle. The source project’s MIT notice is preserved in `components/ui/mouse-tail.LICENSE.txt`.
 

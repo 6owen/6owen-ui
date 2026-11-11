@@ -1665,6 +1665,43 @@
     ]
   },
   {
+    "id": "svg-border-bottom-card",
+    "title": "Border Bottom SVG Card",
+    "category": "SVG",
+    "description": "Original Arc SVG · Repeating wave bottom edge",
+    "source": "components/ui/svg-border-bottom-card/SOURCES.md",
+    "component": "components/ui/svg-border-bottom-card.tsx",
+    "stylesheet": "components/ui/svg-border-bottom-card.css",
+    "preview": "components/preview/svg-border-bottom-card-preview.tsx",
+    "exportName": "SvgBorderBottomCard",
+    "usage": "<SvgBorderBottomCard>Your content</SvgBorderBottomCard>",
+    "setup": "Original Arc farewell SVG downloaded locally and embedded in CSS. Preserves bottom -48px, height 56px, -9px horizontal offset and 845px repeating tile. Use a white surrounding background and keep the card overflow visible. Card reserves 48px below the edge. Also exports SvgBorderBottomEdge for an existing positioned surface. See docs/svg-border-bottom-card.md.",
+    "stack": "React, SVG and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/svg-border-bottom-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/svg-border-bottom-card.tsx"
+      },
+      {
+        "path": "components/ui/svg-border-bottom-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/svg-border-bottom-card.css"
+      },
+      {
+        "path": "assets/svg/hero-edge.svg",
+        "type": "registry:file",
+        "target": "public/svg/hero-edge.svg"
+      },
+      {
+        "path": "components/ui/svg-border-bottom-card/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
+      }
+    ]
+  },
+  {
     "id": "pixel-cat",
     "title": "Pixel Cat",
     "category": "Cursor",

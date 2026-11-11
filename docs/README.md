@@ -30,6 +30,7 @@
 | Background · Noise | [Background Image Texture](bg-image-texture.md) · [Zed Noise](zed-noise.md) · [Noise](noise.md) · [Arc Noise](arc-noise.md) |
 | Background · Paper / Glass | [SVG Paper / Laper Paper / Black Paper](paper-backgrounds.md) · [Fluted Glass](fluted-glass.md) |
 | Card | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) |
+| SVG | [Border Bottom SVG Card](svg-border-bottom-card.md) |
 | Cursor | [Pixel Cat](pixel-cat.md) · [Eye Tracker](eye-tracker.md) · [Curly Cursor](curly-cursor.md) · [Mouse Tail GSAP / Mouse Tail](mouse-tails.md) |
 | Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) |
 | Sticker / Badge | [Sticker Forge](sticker-forge.md) · [Metal Badge](metal-badge.md)（[代码检查记录](metal-badge-review.md)） |

@@ -4,6 +4,8 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `svg-border-bottom-card.tsx/css` → SVG: black card with the original locally downloaded Arc farewell white SVG wave. Exports `SvgBorderBottomCard` and the standalone decorative `SvgBorderBottomEdge`; preserves the original 845px × 56px repeat and -9px offset. The SVG is embedded for portable installation, with the unchanged original at `assets/svg/hero-edge.svg`. See `../../docs/svg-border-bottom-card.md`.
+
 - `carousel.tsx/css` → Gallery: Bencho's MIT circular photo carousel. `Carousel` supports configurable images, endless drag/flick navigation, depth, floating, hover press and optional spin. Includes responsive fitting, keyboard navigation, reduced-motion and hidden/offscreen suspension. Default local photographs are embedded in `carousel-demo.ts`. See `../../docs/carousel.md`.
 
 - `eye-tracker.tsx/css` → Cursor: Bencho's MIT Eye Tracker. `Watcher` / `EyeTracker` offers sphere-projected eyes, spring following, blinking, shape morphing and a keyboard-accessible poke bubble. Configure shape, eyes, follow, bounce, size and idle mode. Tracking stays within the nearest `data-eye-tracker-scope` or its own frame. Includes reduced-motion, pause and hidden/offscreen suspension. See `../../docs/eye-tracker.md`.

@@ -4,6 +4,8 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `distortion-footer.tsx/css` → Footer: china-university's oversized 6owen-ui Distortion Footer shader panel with copyright, legal links and Light/System/Dark buttons. Exports `DistortionFooter` and standalone `DistortionTextPanel`. Includes local Outfit / Work Sans, static fallback, velocity decay, idle/offscreen pause and full lifecycle cleanup. See `../../docs/distortion-footer.md`.
+
 - `brickyard-footer.tsx/css` → Footer: original Brickyard procedural brick playground, rolling die and simulated cursor crew. Customizable brand and four link groups; Three.js and cannon-es, local Geist font, responsive containers, reduced-motion/static fallback and instance-local cleanup. See `../../docs/brickyard-footer.md` and `brickyard-footer/SOURCES.md`.
 
 - `svg-border-bottom-card.tsx/css` → SVG: black card with the original locally downloaded Arc farewell white SVG wave. Exports `SvgBorderBottomCard` and the standalone decorative `SvgBorderBottomEdge`; preserves the original 845px × 56px repeat and -9px offset. The SVG is embedded for portable installation, with the unchanged original at `assets/svg/hero-edge.svg`. See `../../docs/svg-border-bottom-card.md`.

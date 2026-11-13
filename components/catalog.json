@@ -264,6 +264,71 @@
     ]
   },
   {
+    "id": "distortion-footer",
+    "title": "Distortion Footer",
+    "category": "Footer",
+    "description": "Oversized brand text · Pointer distortion · Three-way theme switch",
+    "source": "components/ui/distortion-footer/SOURCES.md",
+    "component": "components/ui/distortion-footer.tsx",
+    "stylesheet": "components/ui/distortion-footer.css",
+    "preview": "components/preview/distortion-footer-preview.tsx",
+    "exportName": "DistortionFooter",
+    "usage": "<DistortionFooter text=\"6owen-ui Distortion Footer\" />",
+    "setup": "Adapted from the supplied china-university footer. Includes the copyright row, Light/System/Dark segmented control, configurable legal links and original 15×15 Three.js displacement shader. Also exports DistortionTextPanel for standalone use. Text, copyright, links, controlled/uncontrolled theme and paused are configurable. Theme changes are local; use onThemeChange to connect an application theme provider. Local Outfit and Work Sans fonts, accessible static fallback, reduced motion, idle/offscreen suspension and GPU cleanup included. See docs/distortion-footer.md.",
+    "stack": "React, Three.js, Lucide and scoped CSS",
+    "dependencies": [
+      "three@^0.186.0",
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/distortion-footer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/distortion-footer.tsx"
+      },
+      {
+        "path": "components/ui/distortion-footer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer.css"
+      },
+      {
+        "path": "components/ui/distortion-footer/panel.tsx",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/panel.tsx"
+      },
+      {
+        "path": "components/ui/distortion-footer/effect.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/effect.ts"
+      },
+      {
+        "path": "components/ui/distortion-footer/field.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/field.ts"
+      },
+      {
+        "path": "components/ui/distortion-footer/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/fonts.css"
+      },
+      {
+        "path": "components/ui/distortion-footer/WorkSans.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/WorkSans.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/distortion-footer/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/SOURCES.md"
+      },
+      {
+        "path": "components/ui/distortion-footer/Outfit.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/Outfit.LICENSE.txt"
+      }
+    ]
+  },
+  {
     "id": "soft-button",
     "title": "Soft Button",
     "category": "Button",

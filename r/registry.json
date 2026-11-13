@@ -228,6 +228,63 @@
       ]
     },
     {
+      "name": "distortion-footer",
+      "type": "registry:ui",
+      "title": "Distortion Footer",
+      "description": "Oversized brand text · Pointer distortion · Three-way theme switch",
+      "dependencies": [
+        "three@^0.186.0",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/distortion-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/distortion-footer.tsx"
+        },
+        {
+          "path": "components/ui/distortion-footer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer.css"
+        },
+        {
+          "path": "components/ui/distortion-footer/panel.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/panel.tsx"
+        },
+        {
+          "path": "components/ui/distortion-footer/effect.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/effect.ts"
+        },
+        {
+          "path": "components/ui/distortion-footer/field.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/field.ts"
+        },
+        {
+          "path": "components/ui/distortion-footer/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/fonts.css"
+        },
+        {
+          "path": "components/ui/distortion-footer/WorkSans.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/WorkSans.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/distortion-footer/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/SOURCES.md"
+        },
+        {
+          "path": "components/ui/distortion-footer/Outfit.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/Outfit.LICENSE.txt"
+        }
+      ]
+    },
+    {
       "name": "soft-button",
       "type": "registry:ui",
       "title": "Soft Button",

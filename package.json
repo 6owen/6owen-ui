@@ -38,7 +38,8 @@
     "test:bencho-controls": "node build/test-bencho-controls.mjs",
     "test:theme-toggler": "node build/test-theme-toggler.mjs",
     "test:headers": "node build/test-headers.mjs",
-    "test:brickyard-footer": "node build/test-brickyard-footer.mjs"
+    "test:brickyard-footer": "node build/test-brickyard-footer.mjs",
+    "test:distortion-footer": "node build/test-distortion-footer.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",

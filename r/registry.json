@@ -181,6 +181,53 @@
       ]
     },
     {
+      "name": "brickyard-footer",
+      "type": "registry:ui",
+      "title": "Brickyard Footer",
+      "description": "Physics bricks · Roll the die · A simulated building crew",
+      "dependencies": [
+        "three@^0.186.0",
+        "cannon-es@^0.20.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/brickyard-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/brickyard-footer.tsx"
+        },
+        {
+          "path": "components/ui/brickyard-footer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer.css"
+        },
+        {
+          "path": "components/ui/brickyard-footer/scene.js",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/scene.js"
+        },
+        {
+          "path": "components/ui/brickyard-footer/scene.d.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/scene.d.ts"
+        },
+        {
+          "path": "components/ui/brickyard-footer/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/SOURCES.md"
+        },
+        {
+          "path": "components/ui/boai-agent-template-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/boai-agent-template-font.css"
+        },
+        {
+          "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+        }
+      ]
+    },
+    {
       "name": "soft-button",
       "type": "registry:ui",
       "title": "Soft Button",

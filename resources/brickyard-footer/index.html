@@ -1,0 +1,77 @@
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brickyard Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="intro">
+    <p class="scroll">Scroll <span>↓</span></p>
+  </main>
+
+  <footer class="footer" id="footer">
+    <canvas id="scene" data-engine="three.js r170" width="1265" height="760"></canvas>
+
+    <div class="ui">
+      <nav class="cols cols-left">
+        <div class="col reveal" style="--d:1">
+          <h4>Studio</h4>
+          <a href="#">About</a>
+          <a href="#">Process</a>
+          <a href="#">Journal</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="col reveal" style="--d:2">
+          <h4>Work</h4>
+          <a href="#">Projects</a>
+          <a href="#">Playground</a>
+          <a href="#">Experiments</a>
+          <a href="#">Case studies</a>
+        </div>
+      </nav>
+
+      <div class="center">
+        <button class="logo reveal" id="die" style="--d:0" aria-label="Roll the die to build">
+          <span class="die-scene" aria-hidden="true"><canvas id="die-canvas" data-engine="three.js r170" width="96" height="96"></canvas></span>
+          <span class="word">Brickyard</span>
+        </button>
+      </div>
+
+      <nav class="cols cols-right">
+        <div class="col reveal" style="--d:2">
+          <h4>Elsewhere</h4>
+          <a href="#">Instagram</a>
+          <a href="#">X / Twitter</a>
+          <a href="#">GitHub</a>
+          <a href="#">Dribbble</a>
+        </div>
+        <div class="col reveal" style="--d:3">
+          <h4>Say hello</h4>
+          <a href="#">Email</a>
+          <a href="#">Book a call</a>
+          <a href="#">Start a project</a>
+          <a href="#">Press</a>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="cursors" id="cursors"></div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+
+
+</body></html>

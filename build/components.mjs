@@ -57,7 +57,7 @@ for (const [index, item] of catalog.entries()) {
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
-    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@source not "./components/ui/template-landing-page";\n@import "./${item.previewStylesheet || item.stylesheet}";\n`,
+    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@source not "./components/ui/template-landing-page";\n@source not "./components/ui/brickyard-footer";\n@import "./${item.previewStylesheet || item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
   await writeFile(cssPath, externalizeMedia(await readFile(cssPath, 'utf8')))

@@ -209,6 +209,61 @@
     ]
   },
   {
+    "id": "brickyard-footer",
+    "title": "Brickyard Footer",
+    "category": "Footer",
+    "description": "Physics bricks · Roll the die · A simulated building crew",
+    "source": "components/ui/brickyard-footer/SOURCES.md",
+    "component": "components/ui/brickyard-footer.tsx",
+    "stylesheet": "components/ui/brickyard-footer.css",
+    "preview": "components/preview/brickyard-footer-preview.tsx",
+    "exportName": "BrickyardFooter",
+    "usage": "<BrickyardFooter />",
+    "setup": "Adapted from brickyard-footer.vercel.app. Preserves the original procedural Three.js bricks, cannon-es physics, drag/toss, rolling die and simulated crew assembling a smiley, heart or flower. Customize brandName, four groups of links, height via style, and paused. Includes offline Geist font, scoped DOM and responsive container queries. WebGL is required for the scene; links remain available if initialization fails. Offscreen and hidden scenes pause; reduced motion shows a static pile. See docs/brickyard-footer.md.",
+    "stack": "React, Three.js, cannon-es and scoped CSS",
+    "dependencies": [
+      "three@^0.186.0",
+      "cannon-es@^0.20.0"
+    ],
+    "files": [
+      {
+        "path": "components/ui/brickyard-footer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/brickyard-footer.tsx"
+      },
+      {
+        "path": "components/ui/brickyard-footer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer.css"
+      },
+      {
+        "path": "components/ui/brickyard-footer/scene.js",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/scene.js"
+      },
+      {
+        "path": "components/ui/brickyard-footer/scene.d.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/scene.d.ts"
+      },
+      {
+        "path": "components/ui/brickyard-footer/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/SOURCES.md"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+      }
+    ]
+  },
+  {
     "id": "soft-button",
     "title": "Soft Button",
     "category": "Button",

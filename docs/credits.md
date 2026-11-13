@@ -52,6 +52,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 Source links, dependencies and installation files are listed per component in `components/catalog.json`. Original references identify the source of a design; they do not imply endorsement.
 
+- **Brickyard Footer:** adapted from [the live demo](https://brickyard-footer.vercel.app/) and its public [main.js](https://brickyard-footer.vercel.app/main.js) / [style.css](https://brickyard-footer.vercel.app/style.css). Procedural geometry, physics, palette, dice and simulated crew behavior are retained. Source snapshots and hashes are recorded in [source notes](../components/ui/brickyard-footer/SOURCES.md). No upstream demo license was supplied. Three.js / cannon-es retain their package MIT licenses; the reused offline Geist font includes its SIL OFL notice.
+
 ## Additional CodePen references
 
 - [Neumorphic Button / 拟物风样式](https://codepen.io/pinky-pig/pen/ZEqQLpd), pinky-pig. Original three-layer CSS exported from CodePen. MIT notice: `components/ui/pinky-pig-button.LICENSE.txt`.

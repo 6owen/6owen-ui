@@ -37,7 +37,8 @@
     "test:carousel": "node build/test-carousel.mjs",
     "test:bencho-controls": "node build/test-bencho-controls.mjs",
     "test:theme-toggler": "node build/test-theme-toggler.mjs",
-    "test:headers": "node build/test-headers.mjs"
+    "test:headers": "node build/test-headers.mjs",
+    "test:brickyard-footer": "node build/test-brickyard-footer.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",
@@ -45,6 +46,7 @@
     "@radix-ui/colors": "^3.0.0",
     "@react-three/fiber": "^9.8.1",
     "@shadcn/react": "^0.3.1",
+    "cannon-es": "^0.20.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",

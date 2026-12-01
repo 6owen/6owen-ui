@@ -16,25 +16,19 @@
 
 | 分类 | 文档 |
 | --- | --- |
-| Hero | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) |
-| Header | [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) |
-| Footer | [Draw Footer](hero-film-track-and-draw-footer.md) |
-| Button | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) |
-| Chat Input | [Chat Composer](chat-composer.md) |
-| Search / Media | [Search](seek.md) · [Now Playing](sound.md) |
-| Bubble / Avatar | [Glossy Bubble / Glass Avatar](glossy-chat.md) · [Porthole Avatar](tactile.md) |
-| Shelf | [Bookshelf / CD Shelf](shelves.md) · [Coverflow CD Shelf](coverflow-cd-shelf.md) |
-| Receipt | [Profile Receipt / Career Receipt](paper-craft.md) |
-| Book | [Paper Book](paper-craft.md) · [Sketchbook](sketchbook.md) · [Leaf Book](leaf-book.md) |
+| Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) · [Studio Landing Template](studio-landing-template.md) |
+| Page Sections | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) · [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) · [Draw Footer](hero-film-track-and-draw-footer.md) |
+| Controls | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) · [Search](seek.md) |
+| Chat | [Chat Composer](chat-composer.md) · [Glossy Bubble / Glass Avatar](glossy-chat.md) · [Porthole Avatar](tactile.md) |
+| Cards & Profiles | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) · [Profile Receipt / Career Receipt](paper-craft.md) |
+| Gallery & Media | [Gallery Folder](gallery-folder.md) · [Zoom Gallery](zoom-gallery.md) · [Image Compare](image-compare.md) · [Carousel](carousel.md) · [Now Playing](sound.md) |
+| Books & Shelves | [Paper Book](paper-craft.md) · [Sketchbook](sketchbook.md) · [Leaf Book](leaf-book.md) · [Bookshelf / CD Shelf](shelves.md) · [Coverflow CD Shelf](coverflow-cd-shelf.md) |
 | Background · Animated | [Silk](silk.md) |
 | Background · Pattern | [Texture Overlay](texture-overlay.md) · [Fan Pattern](fan-pattern.md) |
 | Background · Noise | [Background Image Texture](bg-image-texture.md) · [Zed Noise](zed-noise.md) · [Noise](noise.md) · [Arc Noise](arc-noise.md) |
 | Background · Paper / Glass | [SVG Paper / Laper Paper / Black Paper](paper-backgrounds.md) · [Fluted Glass](fluted-glass.md) |
-| Card | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) |
 | Cursor | [Pixel Cat](pixel-cat.md) · [Eye Tracker](eye-tracker.md) · [Curly Cursor](curly-cursor.md) · [Mouse Tail GSAP / Mouse Tail](mouse-tails.md) |
-| Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) · [Studio Landing Template](studio-landing-template.md) |
-| Sticker / Badge | [Sticker Forge](sticker-forge.md) · [Metal Badge](metal-badge.md)（[代码检查记录](metal-badge-review.md)） |
-| Folder / Gallery | [Gallery Folder](gallery-folder.md) · [Zoom Gallery](zoom-gallery.md) · [Image Compare](image-compare.md) · [Carousel](carousel.md) |
+| Stickers & Badges | [Sticker Forge](sticker-forge.md) · [Metal Badge](metal-badge.md)（[代码检查记录](metal-badge-review.md)） |
 | Mockup | [Glass Phone Mockup](glass-phone-mockup.md) · [Glass Pad Mockup](glass-pad-mockup.md) · [Safari](safari.md) · [iPhone](iphone.md) · [Pad](pad.md) |
 
 ## 历史与来源

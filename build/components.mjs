@@ -106,13 +106,21 @@ await writeFile('r/registry.json', JSON.stringify({
 }, null, 2) + '\n')
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-const categoryId = value => value.toLowerCase().replace(/\s+/g, '-')
+const categoryId = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const categoryOrder = [
+  'Template', 'Page Sections', 'Controls', 'Chat', 'Cards & Profiles', 'Gallery & Media',
+  'Books & Shelves', 'Background', 'Cursor', 'Stickers & Badges', 'Mockup',
+]
+// Keep the original catalog sequence for the Newest/Oldest sort options.
+const cardsByCategory = Map.groupBy(catalog.map((item, index) => ({ ...item, sequence: index + 1 })), item => item.category)
+const categories = [...new Set([...categoryOrder, ...cardsByCategory.keys()])].filter(category => cardsByCategory.has(category))
+const displayCatalog = categories.flatMap(category => cardsByCategory.get(category))
 const assetVersions = Object.fromEntries(await Promise.all(['catalog.js', 'preview.js'].map(async name => [
   name, createHash('sha256').update(await readFile(`assets/components/${name}`)).digest('hex').slice(0, 12),
 ])))
-function renderCard(item, index, compact) {
+function renderCard(item, compact) {
   return `
-      <article class="card" data-proto-card data-category="${escape(item.category)}" data-cat="${escape(categoryId(item.category))}"${item.subcategory ? ` data-subcategory="${escape(item.subcategory)}" data-subcat="${escape(categoryId(item.subcategory))}"` : ''} data-seq="${index + 1}">
+      <article class="card" data-proto-card data-category="${escape(item.category)}" data-cat="${escape(categoryId(item.category))}"${item.subcategory ? ` data-subcategory="${escape(item.subcategory)}" data-subcat="${escape(categoryId(item.subcategory))}"` : ''} data-seq="${item.sequence}">
         <div class="card-stage"><div data-component-preview="${escape(item.id)}"${compact ? ' data-compact' : ''}></div></div>
         <div class="card-meta"><div class="card-title">${escape(item.title)}</div><div class="card-subtitle">${escape(item.description)}</div></div>
         <button type="button" class="card-copy" aria-label="Copy ${escape(item.title)} code" data-copy-key="${escape(item.id)}">
@@ -126,19 +134,19 @@ for (const page of ['index.html', 'detail.html']) {
   html = html.replace(/<script(?: defer| type="module")? src="(assets\/components\/preview\.js[^\"]*)"><\/script>/, '<script type="module" src="$1"></script>')
   const cards = /(<section class="cards"[^>]*>)[\s\S]*?(<\/section>)/
   if (!cards.test(html)) throw new Error(`Missing cards container in ${page}`)
-  html = html.replace(cards, (_, open, close) => open + catalog.map((item, index) => renderCard(item, index, page === 'index.html')).join('\n') + '\n    ' + close)
+  html = html.replace(cards, (_, open, close) => open + displayCatalog.map(item => renderCard(item, page === 'index.html')).join('\n') + '\n    ' + close)
   if (page === 'index.html') {
-    const categories = ['All', ...new Set(catalog.map(item => item.category))]
-    const filters = categories.map((category, index) => `<button type="button" class="cards-filter" data-filter="${escape(categoryId(category))}" data-active="${index === 0}" role="tab" aria-selected="${index === 0}"><span class="cards-filter-label">${escape(category)}</span></button>`).join('\n        ')
+    const filterLabels = [categories[0], 'All', ...categories.slice(1)]
+    const filters = filterLabels.map(category => `<button type="button" class="cards-filter" data-filter="${escape(categoryId(category))}" data-active="${category === 'All'}" role="tab" aria-selected="${category === 'All'}"><span class="cards-filter-label">${escape(category)}</span></button>`).join('\n        ')
     html = html.replace(/(<div class="cards-filters"[^>]*>)[\s\S]*?(<\/div>)/, (_, open, close) => open + '\n        ' + filters + '\n      ' + close)
     const subcategories = [...new Set(catalog.filter(item => item.category === 'Background').map(item => item.subcategory).filter(Boolean))]
     const subfilters = ['All backgrounds', ...subcategories].map((label, index) => `<button type="button" class="cards-subfilter" data-subfilter="${index === 0 ? 'all' : escape(categoryId(label))}" aria-pressed="${index === 0}">${escape(label)}</button>`).join('\n      ')
     html = html.replace(/<!-- catalog-subfilters:start -->[\s\S]*?<!-- catalog-subfilters:end -->/, `<!-- catalog-subfilters:start -->\n    <div class="cards-subfilters" id="background-filters" role="group" aria-label="Background type" hidden>\n      ${subfilters}\n    </div>\n    <!-- catalog-subfilters:end -->`)
   }
   if (page === 'detail.html') {
-    html = html.replace(/(<h1 class="detail-title" id="detail-title">)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escape(catalog[0].title) + close)
-    html = html.replace(/(<p class="detail-sub" id="detail-sub">)[\s\S]*?(<\/p>)/, (_, open, close) => open + escape(catalog[0].description) + close)
-    const docs = catalog.map(item => `<div class="skill-section"><h2 class="skill-section-title">${escape(item.title)}</h2><div class="skill-command"><div class="skill-code-row"><code data-registry-install="${escape(item.id)}">npx shadcn@latest add http://127.0.0.1:4173/r/${escape(item.id)}.json</code></div></div><p class="skill-section-note"><code>import { ${escape(item.exportName)} } from "@/components/ui/${escape(item.id)}"</code></p><p class="skill-section-note"><code>${escape(item.usage)}</code></p>${item.setup ? `<p class="skill-section-note">${escape(item.setup)}</p>` : ""}<p class="skill-section-note"><a href="?t=${escape(item.id)}">Preview and source code</a> · <a href="${escape(item.source)}" target="_blank" rel="noreferrer">Original reference</a></p></div>`).join('\n')
+    html = html.replace(/(<h1 class="detail-title" id="detail-title">)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escape(displayCatalog[0].title) + close)
+    html = html.replace(/(<p class="detail-sub" id="detail-sub">)[\s\S]*?(<\/p>)/, (_, open, close) => open + escape(displayCatalog[0].description) + close)
+    const docs = displayCatalog.map(item => `<div class="skill-section"><h2 class="skill-section-title">${escape(item.title)}</h2><div class="skill-command"><div class="skill-code-row"><code data-registry-install="${escape(item.id)}">npx shadcn@latest add http://127.0.0.1:4173/r/${escape(item.id)}.json</code></div></div><p class="skill-section-note"><code>import { ${escape(item.exportName)} } from "@/components/ui/${escape(item.id)}"</code></p><p class="skill-section-note"><code>${escape(item.usage)}</code></p>${item.setup ? `<p class="skill-section-note">${escape(item.setup)}</p>` : ""}<p class="skill-section-note"><a href="?t=${escape(item.id)}">Preview and source code</a> · <a href="${escape(item.source)}" target="_blank" rel="noreferrer">Original reference</a></p></div>`).join('\n')
     html = html.replace(/<!-- catalog-install:start -->[\s\S]*?<!-- catalog-install:end -->/, '<!-- catalog-install:start -->\n' + docs + '\n<!-- catalog-install:end -->')
   }
   await writeFile(page, html)

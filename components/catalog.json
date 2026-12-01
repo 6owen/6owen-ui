@@ -2,7 +2,8 @@
   {
     "id": "boai-hero",
     "title": "BoAI Hero",
-    "category": "Hero",
+    "category": "Page Sections",
+    "subcategory": "Hero",
     "description": "BoAI landing page · Blue surface · Film grain and smoke",
     "source": "docs/boai-hero.md",
     "component": "components/ui/boai-hero.tsx",
@@ -80,7 +81,8 @@
   {
     "id": "grid-hero",
     "title": "Grid Hero",
-    "category": "Hero",
+    "category": "Page Sections",
+    "subcategory": "Hero",
     "description": "Framed cutting mat · Glass navigation",
     "source": "components/ui/paper-craft/SOURCES.md",
     "component": "components/ui/grid-hero.tsx",
@@ -153,7 +155,8 @@
   {
     "id": "hero-film-track",
     "title": "Hero Film Track",
-    "category": "Hero",
+    "category": "Page Sections",
+    "subcategory": "Hero",
     "description": "35mm film track · Perforated rails and moving frames",
     "source": "https://laper.ai/",
     "component": "components/ui/hero-film-track.tsx",
@@ -190,7 +193,8 @@
   {
     "id": "scroll-hide-header",
     "title": "Scroll Hide Header",
-    "category": "Header",
+    "category": "Page Sections",
+    "subcategory": "Header",
     "description": "Scroll down to hide · Scroll up to reveal",
     "source": "https://motion.dev/examples/react-scroll-hide-header",
     "component": "components/ui/scroll-hide-header.tsx",
@@ -219,7 +223,8 @@
   {
     "id": "scroll-fade-header",
     "title": "Scroll Fade Header",
-    "category": "Header",
+    "category": "Page Sections",
+    "subcategory": "Header",
     "description": "Landing page shell · Fixed header and footer · Fading content edges",
     "source": "https://ui.shadcn.com/docs/utils/scroll-fade",
     "component": "components/ui/scroll-fade-header.tsx",
@@ -248,7 +253,8 @@
   {
     "id": "draw-footer",
     "title": "Draw Footer",
-    "category": "Footer",
+    "category": "Page Sections",
+    "subcategory": "Footer",
     "description": "Outline wordmark · Stroke reveal on a textured desk",
     "source": "https://laper.ai/",
     "component": "components/ui/draw-footer.tsx",
@@ -285,7 +291,8 @@
   {
     "id": "soft-button",
     "title": "Soft Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Soft surfaces · Base UI · Tailwind CSS",
     "source": "docs/credits.md",
     "aliases": [
@@ -323,7 +330,8 @@
   {
     "id": "capsule-button",
     "title": "Capsule Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Glass capsule · Color variants · Base UI",
     "source": "components/ui/paper-craft/SOURCES.md",
     "component": "components/ui/capsule-button.tsx",
@@ -375,7 +383,8 @@
   {
     "id": "texture-button",
     "title": "Texture Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Cult UI variants · Base UI · Tailwind CSS",
     "source": "https://www.cult-ui.com/docs/components/texture-button",
     "component": "components/ui/texture-button.tsx",
@@ -411,7 +420,8 @@
   {
     "id": "zed-button",
     "title": "Zed Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Zed style · Soft colors · Base UI · Tailwind CSS",
     "source": "https://zed.dev/",
     "component": "components/ui/zed-button.tsx",
@@ -452,7 +462,8 @@
   {
     "id": "neumorphic-button",
     "title": "Neumorphic Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Three-layer surface · Color variants · Base UI",
     "source": "https://codepen.io/pinky-pig/pen/ZEqQLpd",
     "component": "components/ui/neumorphic-button.tsx",
@@ -494,7 +505,8 @@
   {
     "id": "game-button",
     "title": "Game Button",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Raised edge · Hover sheen · Tactile press",
     "source": "docs/tactile.md",
     "component": "components/ui/game-button.tsx",
@@ -540,7 +552,8 @@
       "blueprint-theme-toggler"
     ],
     "title": "View Transition Theme Toggler",
-    "category": "Button",
+    "category": "Controls",
+    "subcategory": "Button",
     "description": "Blueprint flip · Eight reveal variants · One theme toggle",
     "source": "docs/view-transition-theme-toggler.md",
     "component": "components/ui/view-transition-theme-toggler.tsx",
@@ -572,7 +585,8 @@
   {
     "id": "chat-composer",
     "title": "Chat Composer",
-    "category": "Chat Input",
+    "category": "Chat",
+    "subcategory": "Chat Input",
     "description": "Capsule chat input · assistant-ui",
     "source": "docs/chat-composer.md",
     "component": "components/ui/chat-composer.tsx",
@@ -620,7 +634,8 @@
   {
     "id": "seek",
     "title": "Search",
-    "category": "Search",
+    "category": "Controls",
+    "subcategory": "Search",
     "description": "Search icon to field · Spring width",
     "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/seek",
     "component": "components/ui/seek.tsx",
@@ -662,7 +677,8 @@
   {
     "id": "sound",
     "title": "Now Playing",
-    "category": "Media",
+    "category": "Gallery & Media",
+    "subcategory": "Media",
     "description": "Expanding player · One continuous morph",
     "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/sound",
     "component": "components/ui/sound.tsx",
@@ -711,7 +727,8 @@
   {
     "id": "glossy-bubble",
     "title": "Glossy Bubble",
-    "category": "Bubble",
+    "category": "Chat",
+    "subcategory": "Bubble",
     "description": "Original SVG tails · Nine-layer gradients",
     "source": "docs/glossy-chat.md",
     "component": "components/ui/glossy-bubble.tsx",
@@ -758,7 +775,8 @@
   {
     "id": "glass-avatar",
     "title": "Glass Avatar",
-    "category": "Avatar",
+    "category": "Chat",
+    "subcategory": "Avatar",
     "description": "Porthole faces · Person and AI variants",
     "source": "docs/glossy-chat.md",
     "component": "components/ui/glass-avatar.tsx",
@@ -800,7 +818,8 @@
   {
     "id": "porthole-avatar",
     "title": "Porthole Avatar",
-    "category": "Avatar",
+    "category": "Chat",
+    "subcategory": "Avatar",
     "description": "Porthole portrait · Inset frame · Glass reflection",
     "source": "docs/tactile.md",
     "component": "components/ui/porthole-avatar.tsx",
@@ -842,7 +861,8 @@
   {
     "id": "bookshelf",
     "title": "Bookshelf",
-    "category": "Shelf",
+    "category": "Books & Shelves",
+    "subcategory": "Shelf",
     "description": "Postly 书架 · 3D 展开",
     "source": "https://postly.mmeme.me/",
     "component": "components/ui/bookshelf.tsx",
@@ -914,7 +934,8 @@
   {
     "id": "vinyl-shelf",
     "title": "CD Shelf",
-    "category": "Shelf",
+    "category": "Books & Shelves",
+    "subcategory": "Shelf",
     "description": "Postly CD 架 · 拖动与切换",
     "source": "https://postly.mmeme.me/",
     "component": "components/ui/vinyl-shelf.tsx",
@@ -981,7 +1002,8 @@
   {
     "id": "coverflow-cd-shelf",
     "title": "Coverflow CD Shelf",
-    "category": "Shelf",
+    "category": "Books & Shelves",
+    "subcategory": "Shelf",
     "description": "Infinite cover flow · Reflections · Drag and browse",
     "source": "https://codepen.io/jh3y/pen/WNRvqJP",
     "component": "components/ui/coverflow-cd-shelf.tsx",
@@ -1015,7 +1037,8 @@
   {
     "id": "profile-receipt",
     "title": "Profile Receipt",
-    "category": "Receipt",
+    "category": "Cards & Profiles",
+    "subcategory": "Receipt",
     "description": "Perforated profile receipt",
     "source": "components/ui/paper-craft/SOURCES.md",
     "component": "components/ui/profile-receipt.tsx",
@@ -1066,7 +1089,8 @@
   {
     "id": "career-receipt",
     "title": "Career Receipt",
-    "category": "Receipt",
+    "category": "Cards & Profiles",
+    "subcategory": "Receipt",
     "description": "Punched career timeline",
     "source": "components/ui/paper-craft/SOURCES.md",
     "component": "components/ui/career-receipt.tsx",
@@ -1121,7 +1145,8 @@
   {
     "id": "paper-book",
     "title": "Paper Book",
-    "category": "Book",
+    "category": "Books & Shelves",
+    "subcategory": "Book",
     "description": "Single book · Smooth 3D page turns",
     "source": "components/ui/paper-craft/SOURCES.md",
     "component": "components/ui/paper-book.tsx",
@@ -1178,7 +1203,8 @@
   {
     "id": "sketchbook",
     "title": "Sketchbook",
-    "category": "Book",
+    "category": "Books & Shelves",
+    "subcategory": "Book",
     "description": "Illustrated journal · Drag to turn · Spring motion",
     "source": "https://chunxiang.ai/",
     "component": "components/ui/sketchbook.tsx",
@@ -1210,7 +1236,8 @@
   {
     "id": "leaf-book",
     "title": "Leaf Book",
-    "category": "Book",
+    "category": "Books & Shelves",
+    "subcategory": "Book",
     "description": "Clothbound cover · Curved paper · Studio light",
     "source": "docs/leaf-book.md",
     "component": "components/ui/leaf-book.tsx",
@@ -1599,7 +1626,8 @@
   {
     "id": "border-card",
     "title": "Border Card",
-    "category": "Card",
+    "category": "Cards & Profiles",
+    "subcategory": "Card",
     "description": "Cult UI inset border · Cutout details",
     "source": "https://www.cult-ui.com/docs/components/popover-form",
     "component": "components/ui/border-card.tsx",
@@ -1635,7 +1663,8 @@
   {
     "id": "customize-card",
     "title": "Customize Card",
-    "category": "Card",
+    "category": "Cards & Profiles",
+    "subcategory": "Card",
     "description": "Compact header · Inset surface · Rounded xl",
     "source": "https://www.reactbits.dev/text-animations/tech-text",
     "component": "components/ui/customize-card.tsx",
@@ -1670,7 +1699,8 @@
   {
     "id": "soft-card",
     "title": "Soft Card",
-    "category": "Card",
+    "category": "Cards & Profiles",
+    "subcategory": "Card",
     "description": "Soft popover surface · Soft layered shadow",
     "source": "docs/soft-card.md",
     "component": "components/ui/soft-card.tsx",
@@ -1705,7 +1735,8 @@
   {
     "id": "texture-card",
     "title": "Texture Card",
-    "category": "Card",
+    "category": "Cards & Profiles",
+    "subcategory": "Card",
     "description": "Cult UI layered borders · Soft gradient surface",
     "source": "https://www.cult-ui.com/docs/components/texture-card",
     "component": "components/ui/texture-card.tsx",
@@ -2768,7 +2799,8 @@
   {
     "id": "sticker-forge",
     "title": "Sticker Forge",
-    "category": "Sticker",
+    "category": "Stickers & Badges",
+    "subcategory": "Sticker",
     "description": "Peelable stickers · Real curls, Snap and four material finishes",
     "source": "https://github.com/CatsJuice/sticker-forge/tree/068caa49",
     "component": "components/ui/sticker-forge.tsx",
@@ -2848,7 +2880,8 @@
   {
     "id": "metal-badge",
     "title": "Metal Badge",
-    "category": "Badge",
+    "category": "Stickers & Badges",
+    "subcategory": "Badge",
     "description": "Metal relief · Cast SVG artwork into an interactive 3D badge",
     "source": "https://threejs.org/docs/#SVGLoader",
     "component": "components/ui/metal-badge.tsx",
@@ -2908,7 +2941,8 @@
   {
     "id": "gallery-folder",
     "title": "Gallery Folder",
-    "category": "Folder",
+    "category": "Gallery & Media",
+    "subcategory": "Folder",
     "description": "Glass folder · Spring-loaded sticker previews",
     "source": "https://github.com/CatsJuice/sticker-forge/blob/main/app/GalleryFolder.tsx",
     "component": "components/ui/gallery-folder.tsx",
@@ -2950,7 +2984,8 @@
   {
     "id": "zoom-gallery",
     "title": "Zoom Gallery",
-    "category": "Gallery",
+    "category": "Gallery & Media",
+    "subcategory": "Gallery",
     "description": "Masonry photographs · Thumbnail-to-original zoom",
     "source": "docs/zoom-gallery.md",
     "component": "components/ui/zoom-gallery.tsx",
@@ -3002,7 +3037,8 @@
   {
     "id": "image-compare",
     "title": "Image Compare",
-    "category": "Gallery",
+    "category": "Gallery & Media",
+    "subcategory": "Gallery",
     "description": "Curved image divider · Drag and flick to compare",
     "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/image-compare",
     "component": "components/ui/image-compare.tsx",
@@ -3044,7 +3080,8 @@
   {
     "id": "carousel",
     "title": "Carousel",
-    "category": "Gallery",
+    "category": "Gallery & Media",
+    "subcategory": "Gallery",
     "description": "Floating photo ring · Endless drag and flick",
     "source": "https://github.com/cabralorenzo/bencho/tree/91d66c97d2dc2cbef0089b220439eb41705f1303/blocks/carousel",
     "component": "components/ui/carousel.tsx",

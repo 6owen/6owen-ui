@@ -1,0 +1,53 @@
+.studio-page {
+  --studio-surface-flat: #282828;
+  --studio-surface-gradient: linear-gradient(180deg, #333 0%, #2c2c2c 52%, #282828 100%);
+  --studio-surface-deep: linear-gradient(180deg, #2c2c2c 0%, #232323 100%);
+  --studio-rail-groove: rgb(0 0 0 / 62%);
+  --studio-rail-lip: rgb(255 255 255 / 17%);
+  --studio-seam-groove: rgb(0 0 0 / 62%);
+  --studio-seam-lip: rgb(255 255 255 / 14%);
+  --studio-grille-dot: #111;
+  --studio-grille-shadow: inset 0 1px 1px rgb(0 0 0 / 95%), 0 .75px 0 rgb(255 255 255 / 20%);
+  --studio-card-border: rgb(255 255 255 / 8.5%);
+  --studio-card-border-hover: rgb(52 179 116 / 42%);
+  --studio-card-bg: repeating-linear-gradient(0deg, rgb(255 255 255 / 1.2%) 0 1px, transparent 1px 3px), linear-gradient(180deg, #2d2d2d, #242424);
+  --studio-card-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 10px 26px rgb(0 0 0 / 32%);
+  --studio-card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 14%), 0 16px 34px rgb(0 0 0 / 48%);
+}
+.studio-material-rail {
+  border-inline: 1px solid var(--studio-rail-groove);
+  box-shadow: -1px 0 1px var(--studio-rail-lip), 1px 0 1px var(--studio-rail-lip);
+}
+.studio-material-seam {
+  border-bottom: 1px solid var(--studio-seam-groove);
+  box-shadow: 0 1px 0 var(--studio-seam-lip);
+}
+.studio-material-card {
+  border: 1px solid var(--studio-card-border);
+  border-radius: 10px;
+  background: var(--studio-card-bg);
+  box-shadow: var(--studio-card-shadow);
+}
+@supports (corner-shape: squircle) {
+  .studio-material-card { border-radius: 15.3px; corner-shape: squircle; }
+}
+.studio-divider { position: relative; height: 40.8px; background: var(--studio-surface-flat); }
+.studio-divider-rail { display: grid; place-items: center; height: 100%; max-width: 1020px; margin-inline: auto; }
+
+/* The marketing page renders its 4.5px perforations at an 85% scale. */
+.studio-grille { zoom: .85; gap: 5px; vertical-align: middle; flex: none; }
+.studio-grille--staggered { display: inline-flex; flex-direction: column; align-items: center; }
+.studio-grille-row { display: flex; gap: 5px; }
+.studio-grille--rectangular { display: inline-grid; grid-template-columns: repeat(18, 4.5px); }
+.studio-grille i {
+  display: block;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--studio-grille-dot);
+  box-shadow: var(--studio-grille-shadow);
+}
+@media (max-width: 767px) {
+  .studio-grille { zoom: 1; }
+  .studio-divider { height: 48px; }
+}

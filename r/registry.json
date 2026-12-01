@@ -2223,6 +2223,117 @@
       ]
     },
     {
+      "name": "studio-landing-template",
+      "type": "registry:block",
+      "title": "Studio Landing Template",
+      "description": "Screenwriting studio · Film reel · Interactive workspaces and field guides",
+      "dependencies": [
+        "lucide-react@^1.59.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/studio-landing-template.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/studio-landing-template.tsx"
+        },
+        {
+          "path": "components/ui/studio-landing-template.css",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template.css"
+        },
+        {
+          "path": "components/ui/studio-landing-template/hero.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/hero.tsx"
+        },
+        {
+          "path": "components/ui/studio-landing-template/hero.css",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/hero.css"
+        },
+        {
+          "path": "components/ui/studio-landing-template/middle.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/middle.tsx"
+        },
+        {
+          "path": "components/ui/studio-landing-template/middle.css",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/middle.css"
+        },
+        {
+          "path": "components/ui/studio-landing-template/lower.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/lower.tsx"
+        },
+        {
+          "path": "components/ui/studio-landing-template/lower.css",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/lower.css"
+        },
+        {
+          "path": "components/ui/studio-landing-template/media.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/media.ts"
+        },
+        {
+          "path": "components/ui/hero-film-track.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/hero-film-track.tsx"
+        },
+        {
+          "path": "components/ui/hero-film-track.css",
+          "type": "registry:file",
+          "target": "~/components/ui/hero-film-track.css"
+        },
+        {
+          "path": "components/ui/hero-film-track/stills.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/hero-film-track/stills.ts"
+        },
+        {
+          "path": "components/ui/hero-film-track/renderer.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/hero-film-track/renderer.ts"
+        },
+        {
+          "path": "components/ui/draw-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/draw-footer.tsx"
+        },
+        {
+          "path": "components/ui/draw-footer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/draw-footer.css"
+        },
+        {
+          "path": "components/ui/glossy-chat-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/glossy-chat-font.css"
+        },
+        {
+          "path": "components/ui/glossy-chat-font.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/glossy-chat-font.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/studio-landing-template/materials.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/materials.tsx"
+        },
+        {
+          "path": "components/ui/studio-landing-template/materials.css",
+          "type": "registry:file",
+          "target": "~/components/ui/studio-landing-template/materials.css"
+        },
+        {
+          "path": "components/ui/laper-paper.css",
+          "type": "registry:file",
+          "target": "~/components/ui/laper-paper.css"
+        }
+      ]
+    },
+    {
       "name": "sticker-forge",
       "type": "registry:ui",
       "title": "Sticker Forge",

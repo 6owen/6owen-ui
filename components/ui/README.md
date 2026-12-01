@@ -71,3 +71,5 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 
 - `hero-film-track.tsx` renders a looping 35mm film strip with twelve composition stills, perforated rails and moving light. The renderer and stills ship in `hero-film-track/`.
 - `draw-footer.tsx` draws a short brand name on a textured desk surface when the footer enters view. [Usage for both components](../../docs/hero-film-track-and-draw-footer.md).
+
+- `studio-landing-template.tsx` composes a screenwriting homepage around a local sample film, with an editable script, a playable storyboard, a review desk and a guide library. [Template usage](../../docs/studio-landing-template.md).

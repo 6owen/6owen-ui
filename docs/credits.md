@@ -82,3 +82,5 @@ Source links, dependencies and installation files are listed per component in `c
 ## Hero Film Track and Draw Footer
 
 The Hero film strip references `.laper-hero-film-track`. Its twelve composition stills come from Laper’s camera presets and are bundled in display-sized copies. The Footer references the final `.landing-draw-scope.laper-monologue-desk-floor` and uses the library’s existing OFL-licensed Montserrat font. [Laper](https://laper.ai/) · [Component notes](hero-film-track-and-draw-footer.md)
+
+The Studio Landing Template adapts the homepage layout into a fictional production workspace. The six harbor stills were generated for the mock film *The Last Ferry*. The template supplies these stills to Hero Film Track and the cinema preview. The manuscript uses the locally bundled Laper Paper texture. [Design reference](https://laper.ai/) · [Template notes](studio-landing-template.md)

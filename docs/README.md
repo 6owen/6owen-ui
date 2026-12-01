@@ -16,8 +16,9 @@
 
 | 分类 | 文档 |
 | --- | --- |
-| Hero | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) |
+| Hero | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) |
 | Header | [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) |
+| Footer | [Draw Footer](hero-film-track-and-draw-footer.md) |
 | Button | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) |
 | Chat Input | [Chat Composer](chat-composer.md) |
 | Search / Media | [Search](seek.md) · [Now Playing](sound.md) |

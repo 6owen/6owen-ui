@@ -68,3 +68,6 @@ Reusable components are registered in `../catalog.json`; their preview modules l
 
 - `scroll-hide-header.tsx/css` → Header: Motion scroll-direction header; fixed/page or sticky/container scrolling, 150px threshold, focus reveal and reduced motion.
 - `scroll-fade-header.tsx/css` → Header: landing-page shell with header/main/footer; the main viewport uses the original shadcn scroll-fade utility and a measured browser fallback. See `../../docs/scroll-headers.md`.
+
+- `hero-film-track.tsx` renders a looping 35mm film strip with twelve composition stills, perforated rails and moving light. The renderer and stills ship in `hero-film-track/`.
+- `draw-footer.tsx` draws a short brand name on a textured desk surface when the footer enters view. [Usage for both components](../../docs/hero-film-track-and-draw-footer.md).

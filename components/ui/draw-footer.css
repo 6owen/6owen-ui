@@ -1,0 +1,80 @@
+@import "./glossy-chat-font.css";
+
+.draw-footer {
+  --draw-footer-grain: rgb(255 255 255 / 1.8%);
+  --draw-footer-glow: radial-gradient(92% 72% at 50% 34%, rgb(62 62 64 / 55%), rgb(28 28 29 / 85%) 52%, #111112);
+  --draw-footer-base: linear-gradient(180deg, #0e0e0f, #242426 24%, #18181a 68%, #101011);
+  --draw-footer-ink: rgb(255 255 255 / 28%);
+  --draw-footer-shadow: rgb(255 255 255 / 10%);
+  container: draw-footer / inline-size;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 48px 0 max(28px, env(safe-area-inset-bottom, 0px));
+  background: repeating-linear-gradient(0deg, var(--draw-footer-grain) 0 1px, transparent 1px 2px),
+    var(--draw-footer-glow), var(--draw-footer-base);
+}
+
+.draw-footer[data-theme="light"] {
+  --draw-footer-grain: rgb(10 10 9 / 1.6%);
+  --draw-footer-glow: radial-gradient(92% 72% at 50% 34%, rgb(254 253 252 / 72%), rgb(232 231 228 / 85%) 54%, #dad9d5);
+  --draw-footer-base: linear-gradient(180deg, #dddcda, #ecebe8 24%, #e4e3df 68%, #d7d6d2);
+  --draw-footer-ink: rgb(10 10 9 / 16%);
+  --draw-footer-shadow: rgb(255 255 255 / 85%);
+}
+
+.draw-footer__frame {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  height: 248px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  overflow: hidden;
+}
+
+.draw-footer__frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+}
+
+.draw-footer__frame text {
+  font-family: "Glossy Chat Montserrat", Montserrat, sans-serif;
+  stroke: var(--draw-footer-ink);
+  text-shadow: 0 1px 0 var(--draw-footer-shadow);
+  stroke-dasharray: 2100;
+  stroke-dashoffset: 2100;
+  opacity: .04;
+}
+
+.draw-footer[data-revealed="true"] text {
+  animation: draw-footer-outline 1.9s cubic-bezier(.16, 1, .3, 1) .5s both;
+}
+
+@keyframes draw-footer-outline {
+  from { stroke-dashoffset: 2100; opacity: .04; }
+  to { stroke-dashoffset: 0; opacity: .3; }
+}
+
+@container draw-footer (max-width: 639px) {
+  .draw-footer__frame {
+    height: auto;
+    aspect-ratio: 1120 / 260;
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-footer .draw-footer__frame text {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: .3;
+  }
+}

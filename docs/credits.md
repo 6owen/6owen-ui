@@ -78,3 +78,7 @@ Source links, dependencies and installation files are listed per component in `c
 
 - **Scroll Hide Header:** behavior adapted from Motion’s [Scroll Direction: Hide Header](https://motion.dev/examples/react-scroll-hide-header), inspected 2026-11-10. Preserves the 150px threshold, upward reveal, opacity/translation and 300ms ease-in-out. The Forma landing-page demo, content and mark are authored locally.
 - **Scroll Fade Header:** composes the [original shadcn scroll-fade utility](https://ui.shadcn.com/docs/utils/scroll-fade) from the MIT-licensed `shadcn` dependency; the utility is imported from `shadcn/tailwind.css`, not vendored. The header/main/footer shell and measured fallback are authored locally. The [upstream documentation source](https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/utils/scroll-fade.mdx) was inspected 2026-11-10.
+
+## Hero Film Track and Draw Footer
+
+The Hero film strip references `.laper-hero-film-track`. Its twelve composition stills come from Laper’s camera presets and are bundled in display-sized copies. The Footer references the final `.landing-draw-scope.laper-monologue-desk-floor` and uses the library’s existing OFL-licensed Montserrat font. [Laper](https://laper.ai/) · [Component notes](hero-film-track-and-draw-footer.md)

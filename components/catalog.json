@@ -151,6 +151,43 @@
     ]
   },
   {
+    "id": "hero-film-track",
+    "title": "Hero Film Track",
+    "category": "Hero",
+    "description": "35mm film track · Perforated rails and moving frames",
+    "source": "https://laper.ai/",
+    "component": "components/ui/hero-film-track.tsx",
+    "stylesheet": "components/ui/hero-film-track.css",
+    "preview": "components/preview/hero-film-track-preview.tsx",
+    "exportName": "HeroFilmTrack",
+    "usage": "<HeroFilmTrack />",
+    "setup": "The reel includes twelve composition stills. WebGL adds the moving green light and optical frame edges. A CSS reel displays the images when WebGL is unavailable.",
+    "stack": "React, WebGL and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/hero-film-track.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/hero-film-track.tsx"
+      },
+      {
+        "path": "components/ui/hero-film-track.css",
+        "type": "registry:file",
+        "target": "~/components/ui/hero-film-track.css"
+      },
+      {
+        "path": "components/ui/hero-film-track/stills.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/hero-film-track/stills.ts"
+      },
+      {
+        "path": "components/ui/hero-film-track/renderer.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/hero-film-track/renderer.ts"
+      }
+    ]
+  },
+  {
     "id": "scroll-hide-header",
     "title": "Scroll Hide Header",
     "category": "Header",
@@ -205,6 +242,43 @@
         "path": "components/ui/scroll-fade-header.css",
         "type": "registry:file",
         "target": "~/components/ui/scroll-fade-header.css"
+      }
+    ]
+  },
+  {
+    "id": "draw-footer",
+    "title": "Draw Footer",
+    "category": "Footer",
+    "description": "Outline wordmark · Stroke reveal on a textured desk",
+    "source": "https://laper.ai/",
+    "component": "components/ui/draw-footer.tsx",
+    "stylesheet": "components/ui/draw-footer.css",
+    "preview": "components/preview/draw-footer-preview.tsx",
+    "exportName": "DrawFooter",
+    "usage": "<DrawFooter />",
+    "setup": "Set wordmark to a short brand name. The outline draws once on entry. Set theme to light for the pale desk finish. Montserrat is included.",
+    "stack": "React, SVG and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/draw-footer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/draw-footer.tsx"
+      },
+      {
+        "path": "components/ui/draw-footer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/draw-footer.css"
+      },
+      {
+        "path": "components/ui/glossy-chat-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/glossy-chat-font.css"
+      },
+      {
+        "path": "components/ui/glossy-chat-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/glossy-chat-font.LICENSE.txt"
       }
     ]
   },

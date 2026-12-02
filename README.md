@@ -72,6 +72,16 @@ export function Example() {
 
 各组件的依赖与样式要求不同，安装前可查看详情页的说明。也可以从 CSS / React 标签复制源码，按自己的项目结构调整。更多用法见 [安装指南](https://6owen-ui.netlify.app/detail.html?doc=installation)。
 
+## 给 AI Agent 安装 Skill
+
+在需要使用组件的项目中运行：
+
+```sh
+npx skills add 6owen/6owen-ui --skill 6owen-ui
+```
+
+然后可以直接问：「用 `$6owen-ui` 给现有首页加一条 35mm 胶片带」或「用 `$6owen-ui` 找一个完整的编剧工作室首页模板」。Agent 会查阅随 Skill 安装的组件索引，按需要选择并安装组件。[查看 Skill](skills/6owen-ui/SKILL.md)
+
 ## 开发与文档
 
 组件使用 **React · TypeScript** 编写；网站由组件目录生成，可作为静态站点部署。

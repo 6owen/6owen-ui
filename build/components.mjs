@@ -115,6 +115,19 @@ const categoryOrder = [
 const cardsByCategory = Map.groupBy(catalog.map((item, index) => ({ ...item, sequence: index + 1 })), item => item.category)
 const categories = [...new Set([...categoryOrder, ...cardsByCategory.keys()])].filter(category => cardsByCategory.has(category))
 const displayCatalog = categories.flatMap(category => cardsByCategory.get(category))
+const skillReference = [
+  '# 6owen-ui component catalog',
+  '',
+  'Each entry gives the registry ID, the named React export, and a short description.',
+]
+for (const category of categories) {
+  skillReference.push('', `## ${category}`, '')
+  for (const item of cardsByCategory.get(category)) {
+    skillReference.push(`- \`${item.id}\` → \`${item.exportName}\` — ${item.description}`)
+  }
+}
+await mkdir('skills/6owen-ui/references', { recursive: true })
+await writeFile('skills/6owen-ui/references/catalog.md', skillReference.join('\n') + '\n')
 const assetVersions = Object.fromEntries(await Promise.all(['catalog.js', 'preview.js'].map(async name => [
   name, createHash('sha256').update(await readFile(`assets/components/${name}`)).digest('hex').slice(0, 12),
 ])))

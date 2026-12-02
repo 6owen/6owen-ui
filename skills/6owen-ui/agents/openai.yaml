@@ -1,0 +1,4 @@
+interface:
+  display_name: "6owen UI"
+  short_description: "Find and install 6owen UI components and templates"
+  default_prompt: "Use $6owen-ui to find the closest component for this design and integrate it into my React project."

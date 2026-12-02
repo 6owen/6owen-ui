@@ -17,7 +17,7 @@
 | 分类 | 文档 |
 | --- | --- |
 | Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) · [Studio Landing Template](studio-landing-template.md) |
-| Page Sections | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) · [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) · [Draw Footer](hero-film-track-and-draw-footer.md) |
+| Page Sections | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) · [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) · [Draw Footer](hero-film-track-and-draw-footer.md) · [Brickyard Footer](brickyard-footer.md) · [Distortion Footer](distortion-footer.md) |
 | Controls | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) · [Search](seek.md) |
 | Chat | [Chat Composer](chat-composer.md) · [Glossy Bubble / Glass Avatar](glossy-chat.md) · [Porthole Avatar](tactile.md) |
 | Cards & Profiles | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) · [Profile Receipt / Career Receipt](paper-craft.md) |
@@ -30,6 +30,7 @@
 | Cursor | [Pixel Cat](pixel-cat.md) · [Eye Tracker](eye-tracker.md) · [Curly Cursor](curly-cursor.md) · [Mouse Tail GSAP / Mouse Tail](mouse-tails.md) |
 | Stickers & Badges | [Sticker Forge](sticker-forge.md) · [Metal Badge](metal-badge.md)（[代码检查记录](metal-badge-review.md)） |
 | Mockup | [Glass Phone Mockup](glass-phone-mockup.md) · [Glass Pad Mockup](glass-pad-mockup.md) · [Safari](safari.md) · [iPhone](iphone.md) · [Pad](pad.md) |
+| SVG | [Border Bottom SVG Card](svg-border-bottom-card.md) |
 
 ## 历史与来源
 

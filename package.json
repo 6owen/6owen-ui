@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build/components.mjs && node build/design-systems.mjs",
+    "build": "node build/components.mjs && node build/design-systems.mjs && node build/site-footer.mjs",
     "build:site": "node build/site.mjs",
-    "build:design-systems": "node build/design-systems.mjs",
+    "build:design-systems": "node build/design-systems.mjs && node build/site-footer.mjs",
     "test:design-systems": "node build/test-design-systems.mjs",
     "build:button": "npm run build:components",
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
     "check:button": "tsc -p components/tsconfig.json",
-    "build:components": "node build/components.mjs",
+    "build:components": "node build/components.mjs && node build/site-footer.mjs",
     "check:components": "tsc -p components/tsconfig.json",
     "build:transitions": "node build/extract.mjs",
     "test:composer": "node build/test-composer.mjs",
@@ -37,7 +37,10 @@
     "test:carousel": "node build/test-carousel.mjs",
     "test:bencho-controls": "node build/test-bencho-controls.mjs",
     "test:theme-toggler": "node build/test-theme-toggler.mjs",
-    "test:headers": "node build/test-headers.mjs"
+    "test:headers": "node build/test-headers.mjs",
+    "test:brickyard-footer": "node build/test-brickyard-footer.mjs",
+    "test:distortion-footer": "node build/test-distortion-footer.mjs",
+    "test:site-footer": "node build/test-site-footer.mjs"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.22",
@@ -45,6 +48,7 @@
     "@radix-ui/colors": "^3.0.0",
     "@react-three/fiber": "^9.8.1",
     "@shadcn/react": "^0.3.1",
+    "cannon-es": "^0.20.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",

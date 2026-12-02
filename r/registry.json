@@ -2707,6 +2707,139 @@
           "target": "~/components/ui/pad.css"
         }
       ]
+    },
+    {
+      "name": "brickyard-footer",
+      "type": "registry:ui",
+      "title": "Brickyard Footer",
+      "description": "Physics bricks · Roll the die · A simulated building crew",
+      "dependencies": [
+        "three@^0.186.0",
+        "cannon-es@^0.20.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/brickyard-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/brickyard-footer.tsx"
+        },
+        {
+          "path": "components/ui/brickyard-footer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer.css"
+        },
+        {
+          "path": "components/ui/brickyard-footer/scene.js",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/scene.js"
+        },
+        {
+          "path": "components/ui/brickyard-footer/scene.d.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/scene.d.ts"
+        },
+        {
+          "path": "components/ui/brickyard-footer/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/brickyard-footer/SOURCES.md"
+        },
+        {
+          "path": "components/ui/boai-agent-template-font.css",
+          "type": "registry:file",
+          "target": "~/components/ui/boai-agent-template-font.css"
+        },
+        {
+          "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "distortion-footer",
+      "type": "registry:ui",
+      "title": "Distortion Footer",
+      "description": "Oversized brand text · Pointer distortion · Three-way theme switch",
+      "dependencies": [
+        "three@^0.186.0",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/distortion-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/distortion-footer.tsx"
+        },
+        {
+          "path": "components/ui/distortion-footer.css",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer.css"
+        },
+        {
+          "path": "components/ui/distortion-footer/panel.tsx",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/panel.tsx"
+        },
+        {
+          "path": "components/ui/distortion-footer/effect.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/effect.ts"
+        },
+        {
+          "path": "components/ui/distortion-footer/field.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/field.ts"
+        },
+        {
+          "path": "components/ui/distortion-footer/fonts.css",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/fonts.css"
+        },
+        {
+          "path": "components/ui/distortion-footer/WorkSans.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/WorkSans.LICENSE.txt"
+        },
+        {
+          "path": "components/ui/distortion-footer/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/SOURCES.md"
+        },
+        {
+          "path": "components/ui/distortion-footer/Outfit.LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/components/ui/distortion-footer/Outfit.LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "svg-border-bottom-card",
+      "type": "registry:ui",
+      "title": "Border Bottom SVG Card",
+      "description": "Original Arc SVG · Repeating wave bottom edge",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svg-border-bottom-card.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/svg-border-bottom-card.tsx"
+        },
+        {
+          "path": "components/ui/svg-border-bottom-card.css",
+          "type": "registry:file",
+          "target": "~/components/ui/svg-border-bottom-card.css"
+        },
+        {
+          "path": "assets/svg/hero-edge.svg",
+          "type": "registry:file",
+          "target": "public/svg/hero-edge.svg"
+        },
+        {
+          "path": "components/ui/svg-border-bottom-card/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
+        }
+      ]
     }
   ]
 }

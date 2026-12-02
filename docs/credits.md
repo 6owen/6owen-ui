@@ -52,6 +52,10 @@ The site layout and original documentation interactions are adapted from [Transi
 
 Source links, dependencies and installation files are listed per component in `components/catalog.json`. Original references identify the source of a design; they do not imply endorsement.
 
+- **Distortion Footer:** extracted from the user's china-university `apps/web/src/pages/_app/-components/layout/footer/distortion-text-panel.tsx` and sibling footer layout. The source remains unchanged; snapshots, hashes, original parameters and font behavior are recorded in [source notes](../components/ui/distortion-footer/SOURCES.md). Outfit and Work Sans come from the source project's Fontsource packages and include their SIL OFL notices. The three-way appearance switch is implemented locally to match the supplied screenshot.
+
+- **Brickyard Footer:** adapted from [the live demo](https://brickyard-footer.vercel.app/) and its public [main.js](https://brickyard-footer.vercel.app/main.js) / [style.css](https://brickyard-footer.vercel.app/style.css). Procedural geometry, physics, palette, dice and simulated crew behavior are retained. Source snapshots and hashes are recorded in [source notes](../components/ui/brickyard-footer/SOURCES.md). No upstream demo license was supplied. Three.js / cannon-es retain their package MIT licenses; the reused offline Geist font includes its SIL OFL notice.
+
 ## Additional CodePen references
 
 - [Neumorphic Button / 拟物风样式](https://codepen.io/pinky-pig/pen/ZEqQLpd), pinky-pig. Original three-layer CSS exported from CodePen. MIT notice: `components/ui/pinky-pig-button.LICENSE.txt`.
@@ -63,6 +67,7 @@ Source links, dependencies and installation files are listed per component in `c
 ## Arc and local cursor additions
 
 - **Arc Noise:** the original [noise-light.png](https://arc.net/noise-light.png) is bundled unchanged. Dimensions, checksum and embedding details are recorded in [Arc Noise](arc-noise.md).
+- **Border Bottom SVG Card:** the original [Arc farewell hero-edge.svg](https://arc.net/farewell/assets/hero-edge.svg) is saved unchanged and embedded in CSS, using the user-supplied repeat and positioning. The React wrapper and preview are local adaptations. See [component documentation](svg-border-bottom-card.md) and [source notes](../components/ui/svg-border-bottom-card/SOURCES.md).
 - **Mouse Tail GSAP:** ported from the user’s `my-love/src/components/ui/MouseTailGSAP.tsx`, preserving the white ring and original GSAP follower chain.
 - **Mouse Tail:** converted from the user’s `arvin/src/components/normal/MouseTailBackground.vue` to React. Retains perfect-freehand, the 18px tapered stroke, currentColor at 10% opacity and Space visibility toggle. The source project’s MIT notice is preserved in `components/ui/mouse-tail.LICENSE.txt`.
 

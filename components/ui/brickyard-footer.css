@@ -1,0 +1,74 @@
+@import "./boai-agent-template-font.css";
+
+.brickyard-footer {
+  --brickyard-blue: #1b4aa3;
+  --brickyard-ink: #111;
+  --brickyard-muted: #8d8d8d;
+  --brickyard-ease: cubic-bezier(.22,1,.36,1);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  height: 760px;
+  min-height: 600px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--brickyard-ink);
+  font-family: "BoAI Agent Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.brickyard-footer *, .brickyard-footer *::before, .brickyard-footer *::after { box-sizing: border-box; }
+.brickyard-scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.brickyard-ui { position: absolute; inset: 0; pointer-events: none; }
+.brickyard-ui a, .brickyard-ui button { pointer-events: auto; }
+.brickyard-cols { position: absolute; top: 64px; display: grid; grid-template-columns: 170px auto; }
+.brickyard-cols-left { left: 40px; }
+.brickyard-cols-right { right: 40px; grid-template-columns: 170px 140px; }
+.brickyard-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.brickyard-col h4 { margin: 0 0 22px; font: 500 12px/1 "BoAI Agent Geist", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--brickyard-blue); }
+.brickyard-col a { margin: 0 0 16px; font-size: 15px; line-height: 1.15; letter-spacing: -.01em; color: var(--brickyard-muted); text-decoration: none; transition: color .3s var(--brickyard-ease); overflow-wrap: anywhere; }
+.brickyard-col a:hover { color: var(--brickyard-blue); }
+.brickyard-col a:focus-visible, .brickyard-logo:focus-visible { outline: 2px solid var(--brickyard-blue); outline-offset: 6px; border-radius: 4px; }
+.brickyard-center { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); }
+.brickyard-lockup { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.brickyard-center a.brickyard-word { color: inherit; text-decoration: none; pointer-events: auto; }
+.brickyard-tagline { margin: 14px 0 0; max-width: 250px; color: var(--brickyard-muted); font-size: 12px; line-height: 1.5; text-align: center; }
+.brickyard-logo { display: inline-flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.brickyard-logo:disabled { opacity: 1; cursor: default; }
+.brickyard-logo[aria-busy="true"] { cursor: progress; }
+.brickyard-word { font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.brickyard-die-scene { position: relative; display: block; width: 34px; height: 34px; flex: none; }
+.brickyard-die-scene canvas { position: absolute; left: -31px; top: -31px; width: 96px; height: 96px; pointer-events: none; }
+.brickyard-flat-die { display: none; width: 34px; height: 34px; border-radius: 7px; background: var(--brickyard-blue); color: #edf1f8; font: 30px/34px system-ui; text-align: center; }
+.brickyard-footer[data-brickyard-state="fallback"] .brickyard-flat-die, .brickyard-footer[data-brickyard-state="loading"] .brickyard-flat-die { display: block; }
+.brickyard-footer[data-brickyard-state="fallback"] canvas { display: none; }
+.brickyard-cursors { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.brickyard-cursors .cursor { position: absolute; left: 0; top: 0; will-change: transform, opacity; transform-origin: 0 0; transition: opacity .5s var(--brickyard-ease); }
+.brickyard-cursors .arrow { position: absolute; left: -3px; top: -2.2px; }
+.brickyard-cursors .tag { position: absolute; left: 15px; top: 21px; padding: 4px 9px 5px; border-radius: 999px; color: #fff; font: 500 12px/1 "BoAI Agent Geist", sans-serif; white-space: nowrap; }
+.brickyard-cursors .ripple { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid var(--c); pointer-events: none; animation: brickyard-ripple .6s var(--brickyard-ease) forwards; }
+@keyframes brickyard-ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+.brickyard-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 1100px) {
+  .brickyard-cols { grid-template-columns: 1fr 1fr; width: 30%; gap: 16px; }
+  .brickyard-cols-left { left: 24px; }
+  .brickyard-cols-right { right: 24px; }
+  .brickyard-word { font-size: 30px; }
+  .brickyard-col a { font-size: 13px; }
+}
+@container (max-width: 800px) {
+  .brickyard-center { top: 36px; }
+  .brickyard-cols { top: 120px; width: calc(50% - 36px); gap: 16px; }
+  .brickyard-col h4 { font-size: 11px; margin-bottom: 18px; }
+  .brickyard-col a { font-size: 12px; }
+}
+@container (max-width: 420px) {
+  .brickyard-cols-left { left: 16px; }
+  .brickyard-cols-right { right: 16px; }
+  .brickyard-cols { width: calc(50% - 24px); gap: 10px; }
+  .brickyard-col h4 { font-size: 10px; letter-spacing: .03em; }
+  .brickyard-col a { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brickyard-footer *, .brickyard-footer *::before, .brickyard-footer *::after { animation: none !important; transition: none !important; }
+}

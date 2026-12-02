@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 
 await import('./components.mjs')
 await import('./design-systems.mjs')
+await import('./site-footer.mjs')
 
 // Publish only the active component library, not the repository or upstream demos.
 const output = 'dist'

@@ -4,6 +4,12 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `distortion-footer.tsx/css` → Footer: china-university's oversized 6owen-ui Distortion Footer shader panel with copyright, legal links and Light/System/Dark buttons. Exports `DistortionFooter` and standalone `DistortionTextPanel`. Includes local Outfit / Work Sans, static fallback, velocity decay, idle/offscreen pause and full lifecycle cleanup. See `../../docs/distortion-footer.md`.
+
+- `brickyard-footer.tsx/css` → Footer: original Brickyard procedural brick playground, rolling die and simulated cursor crew. Customizable brand, separate brand home link, optional tagline and four link groups; Three.js and cannon-es, local Geist font, responsive containers, reduced-motion/static fallback and instance-local cleanup. Also powers the site's shared footer through `../site/`. See `../../docs/brickyard-footer.md` and `brickyard-footer/SOURCES.md`.
+
+- `svg-border-bottom-card.tsx/css` → SVG: black card with the original locally downloaded Arc farewell white SVG wave. Exports `SvgBorderBottomCard` and the standalone decorative `SvgBorderBottomEdge`; preserves the original 845px × 56px repeat and -9px offset. The SVG is embedded for portable installation, with the unchanged original at `assets/svg/hero-edge.svg`. See `../../docs/svg-border-bottom-card.md`.
+
 - `carousel.tsx/css` → Gallery: Bencho's MIT circular photo carousel. `Carousel` supports configurable images, endless drag/flick navigation, depth, floating, hover press and optional spin. Includes responsive fitting, keyboard navigation, reduced-motion and hidden/offscreen suspension. Default local photographs are embedded in `carousel-demo.ts`. See `../../docs/carousel.md`.
 
 - `eye-tracker.tsx/css` → Cursor: Bencho's MIT Eye Tracker. `Watcher` / `EyeTracker` offers sphere-projected eyes, spring following, blinking, shape morphing and a keyboard-accessible poke bubble. Configure shape, eyes, follow, bounce, size and idle mode. Tracking stays within the nearest `data-eye-tracker-scope` or its own frame. Includes reduced-motion, pause and hidden/offscreen suspension. See `../../docs/eye-tracker.md`.

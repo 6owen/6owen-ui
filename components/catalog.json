@@ -3267,5 +3267,164 @@
     "aliases": [
       "pad-mockup"
     ]
+  },
+  {
+    "id": "brickyard-footer",
+    "title": "Brickyard Footer",
+    "category": "Page Sections",
+    "subcategory": "Footer",
+    "description": "Physics bricks · Roll the die · A simulated building crew",
+    "source": "components/ui/brickyard-footer/SOURCES.md",
+    "component": "components/ui/brickyard-footer.tsx",
+    "stylesheet": "components/ui/brickyard-footer.css",
+    "preview": "components/preview/brickyard-footer-preview.tsx",
+    "exportName": "BrickyardFooter",
+    "usage": "<BrickyardFooter />",
+    "setup": "Adapted from brickyard-footer.vercel.app. Preserves the original procedural Three.js bricks, cannon-es physics, drag/toss, rolling die and simulated crew assembling a smiley, heart or flower. Customize brandName, four groups of links, height via style, and paused. Includes offline Geist font, scoped DOM and responsive container queries. WebGL is required for the scene; links remain available if initialization fails. Offscreen and hidden scenes pause; reduced motion shows a static pile. See docs/brickyard-footer.md.",
+    "stack": "React, Three.js, cannon-es and scoped CSS",
+    "dependencies": [
+      "three@^0.186.0",
+      "cannon-es@^0.20.0"
+    ],
+    "files": [
+      {
+        "path": "components/ui/brickyard-footer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/brickyard-footer.tsx"
+      },
+      {
+        "path": "components/ui/brickyard-footer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer.css"
+      },
+      {
+        "path": "components/ui/brickyard-footer/scene.js",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/scene.js"
+      },
+      {
+        "path": "components/ui/brickyard-footer/scene.d.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/scene.d.ts"
+      },
+      {
+        "path": "components/ui/brickyard-footer/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/brickyard-footer/SOURCES.md"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.css",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.css"
+      },
+      {
+        "path": "components/ui/boai-agent-template-font.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/boai-agent-template-font.LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "distortion-footer",
+    "title": "Distortion Footer",
+    "category": "Page Sections",
+    "subcategory": "Footer",
+    "description": "Oversized brand text · Pointer distortion · Three-way theme switch",
+    "source": "components/ui/distortion-footer/SOURCES.md",
+    "component": "components/ui/distortion-footer.tsx",
+    "stylesheet": "components/ui/distortion-footer.css",
+    "preview": "components/preview/distortion-footer-preview.tsx",
+    "exportName": "DistortionFooter",
+    "usage": "<DistortionFooter text=\"6owen-ui Distortion Footer\" />",
+    "setup": "Adapted from the supplied china-university footer. Includes the copyright row, Light/System/Dark segmented control, configurable legal links and original 15×15 Three.js displacement shader. Also exports DistortionTextPanel for standalone use. Text, copyright, links, controlled/uncontrolled theme and paused are configurable. Theme changes are local; use onThemeChange to connect an application theme provider. Local Outfit and Work Sans fonts, accessible static fallback, reduced motion, idle/offscreen suspension and GPU cleanup included. See docs/distortion-footer.md.",
+    "stack": "React, Three.js, Lucide and scoped CSS",
+    "dependencies": [
+      "three@^0.186.0",
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/distortion-footer.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/distortion-footer.tsx"
+      },
+      {
+        "path": "components/ui/distortion-footer.css",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer.css"
+      },
+      {
+        "path": "components/ui/distortion-footer/panel.tsx",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/panel.tsx"
+      },
+      {
+        "path": "components/ui/distortion-footer/effect.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/effect.ts"
+      },
+      {
+        "path": "components/ui/distortion-footer/field.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/field.ts"
+      },
+      {
+        "path": "components/ui/distortion-footer/fonts.css",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/fonts.css"
+      },
+      {
+        "path": "components/ui/distortion-footer/WorkSans.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/WorkSans.LICENSE.txt"
+      },
+      {
+        "path": "components/ui/distortion-footer/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/SOURCES.md"
+      },
+      {
+        "path": "components/ui/distortion-footer/Outfit.LICENSE.txt",
+        "type": "registry:file",
+        "target": "~/components/ui/distortion-footer/Outfit.LICENSE.txt"
+      }
+    ]
+  },
+  {
+    "id": "svg-border-bottom-card",
+    "title": "Border Bottom SVG Card",
+    "category": "SVG",
+    "description": "Original Arc SVG · Repeating wave bottom edge",
+    "source": "components/ui/svg-border-bottom-card/SOURCES.md",
+    "component": "components/ui/svg-border-bottom-card.tsx",
+    "stylesheet": "components/ui/svg-border-bottom-card.css",
+    "preview": "components/preview/svg-border-bottom-card-preview.tsx",
+    "exportName": "SvgBorderBottomCard",
+    "usage": "<SvgBorderBottomCard>Your content</SvgBorderBottomCard>",
+    "setup": "Original Arc farewell SVG downloaded locally and embedded in CSS. Preserves bottom -48px, height 56px, -9px horizontal offset and 845px repeating tile. Use a white surrounding background and keep the card overflow visible. Card reserves 48px below the edge. Also exports SvgBorderBottomEdge for an existing positioned surface. See docs/svg-border-bottom-card.md.",
+    "stack": "React, SVG and scoped CSS",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/svg-border-bottom-card.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/svg-border-bottom-card.tsx"
+      },
+      {
+        "path": "components/ui/svg-border-bottom-card.css",
+        "type": "registry:file",
+        "target": "~/components/ui/svg-border-bottom-card.css"
+      },
+      {
+        "path": "assets/svg/hero-edge.svg",
+        "type": "registry:file",
+        "target": "public/svg/hero-edge.svg"
+      },
+      {
+        "path": "components/ui/svg-border-bottom-card/SOURCES.md",
+        "type": "registry:file",
+        "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
+      }
+    ]
   }
 ]

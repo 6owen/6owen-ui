@@ -30,7 +30,7 @@ For a browsing request, return the closest matches, with a specific reason and p
 
    For templates, use the same command with the template ID. The registry item carries its companion styles, assets, and shared components. If files already exist, inspect the CLI diff and retain local customizations. With a checkout of 6owen-ui, the corresponding `r/<id>.json` file can also be supplied by absolute path.
 
-3. Import the catalog's **named export** from the file the CLI wrote. Resolve the import against the consumer's aliases and installed paths. For a typical root-based `@/` alias:
+3. Import the catalog's **named export** from the file the CLI wrote. Items with `~/components/…` targets are written under the project root. If `@/` points to `src/`, import the film strip from `../components/ui/hero-film-track` in `src/App.tsx`. With a root-based `@/` alias, use:
 
    ```tsx
    import { HeroFilmTrack } from "@/components/ui/hero-film-track"

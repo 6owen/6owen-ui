@@ -13,6 +13,8 @@ import { BrickyardFooter } from '@/components/ui/brickyard-footer'
 | 属性 | 默认 | 说明 |
 | --- | --- | --- |
 | `brandName` | `Brickyard` | 骰子旁的品牌文字。 |
+| `brandHref` | — | 品牌文字作为独立首页链接，骰子仍是构建按钮。 |
+| `tagline` | — | 品牌下方的介绍文字。 |
 | `groups` | 原 demo 的四组链接 | 最多四组，每组含 `title` 和 `links`；链接含 `label`、`href` 以及普通 a 标签属性。前两组在左，后两组在右。 |
 | `paused` | `false` | 暂停物理模拟、骰子和协作动画。恢复后从原进度继续。 |
 | `style` / `className` | — | 自定义高度和外层样式。默认高度 760px，最小高度 600px。 |

@@ -14,6 +14,9 @@ export interface BrickyardFooterGroup {
 }
 export interface BrickyardFooterProps extends React.ComponentPropsWithoutRef<"footer"> {
   brandName?: string
+  /** Keep the wordmark as a home link while the die remains a separate build button. */
+  brandHref?: string
+  tagline?: React.ReactNode
   /** Up to four groups: two on the left and two on the right. */
   groups?: readonly BrickyardFooterGroup[]
   paused?: boolean
@@ -35,7 +38,7 @@ const messages: Record<BrickyardState, string> = {
 }
 
 export const BrickyardFooter = React.forwardRef<HTMLElement, BrickyardFooterProps>(
-  ({ brandName = "Brickyard", groups = brickyardFooterGroups, paused = false, className, children, ...props }, forwardedRef) => {
+  ({ brandName = "Brickyard", brandHref, tagline, groups = brickyardFooterGroups, paused = false, className, children, ...props }, forwardedRef) => {
     const footer = React.useRef<HTMLElement>(null)
     const scene = React.useRef<BrickyardScene | null>(null)
     const latestPaused = React.useRef(paused)
@@ -89,11 +92,15 @@ export const BrickyardFooter = React.forwardRef<HTMLElement, BrickyardFooterProp
       <div className="brickyard-ui">
         {columns(groups.slice(0, 2), "left")}
         <div className="brickyard-center">
+          <div className="brickyard-lockup">
           <button type="button" className="brickyard-logo" data-brickyard-die disabled={!canRoll}
             aria-label={`Roll the die to build with ${brandName}`} aria-busy={state === "rolling" || state === "building"}>
             <span className="brickyard-die-scene" aria-hidden="true"><canvas data-brickyard-die-canvas /><span className="brickyard-flat-die">⠿</span></span>
-            <span className="brickyard-word">{brandName}</span>
+            {!brandHref && <span className="brickyard-word">{brandName}</span>}
           </button>
+          {brandHref && <a className="brickyard-word" href={brandHref} aria-label={`${brandName} home`}>{brandName}</a>}
+          </div>
+          {tagline && <p className="brickyard-tagline">{tagline}</p>}
         </div>
         {columns(groups.slice(2, 4), "right")}
       </div>

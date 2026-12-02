@@ -66,3 +66,11 @@ test('WebGL failure keeps configured links and exposes a static accessible foote
   assert.ok(view.getByRole('button', { name: /Roll the die/ }).hasAttribute('disabled'))
   assert.match(view.getByRole('status').textContent!, /links remain available/)
 })
+
+test('a separate brand home link preserves navigation alongside the dice action', async () => {
+  const view = render(<BrickyardFooter brandName="6owen-ui" brandHref="/" tagline="Components I collect, refine, and use." />)
+  assert.equal(view.getByRole('link', { name: '6owen-ui home' }).getAttribute('href'), '/')
+  assert.ok(view.getByRole('button', { name: 'Roll the die to build with 6owen-ui' }))
+  assert.ok(view.getByText('Components I collect, refine, and use.'))
+  await enter()
+})

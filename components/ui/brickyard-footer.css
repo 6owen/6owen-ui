@@ -30,6 +30,9 @@
 .brickyard-col a:hover { color: var(--brickyard-blue); }
 .brickyard-col a:focus-visible, .brickyard-logo:focus-visible { outline: 2px solid var(--brickyard-blue); outline-offset: 6px; border-radius: 4px; }
 .brickyard-center { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); }
+.brickyard-lockup { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.brickyard-center a.brickyard-word { color: inherit; text-decoration: none; pointer-events: auto; }
+.brickyard-tagline { margin: 14px 0 0; max-width: 250px; color: var(--brickyard-muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .brickyard-logo { display: inline-flex; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .brickyard-logo:disabled { opacity: 1; cursor: default; }
 .brickyard-logo[aria-busy="true"] { cursor: progress; }

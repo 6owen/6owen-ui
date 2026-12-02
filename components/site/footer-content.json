@@ -1,0 +1,49 @@
+{
+  "brandName": "6owen-ui",
+  "brandHref": "/",
+  "tagline": "Components I collect, refine, and use.",
+  "studyTagline": "Collected, studied, and made personal.",
+  "groups": [
+    {
+      "title": "Library",
+      "links": [
+        { "label": "Home", "href": "/" },
+        { "label": "Components", "href": "/detail.html" },
+        { "label": "Heroes", "href": "/detail.html?t=boai-hero" },
+        { "label": "Buttons", "href": "/detail.html?t=soft-button" },
+        { "label": "Chat input", "href": "/detail.html?t=chat-composer" },
+        { "label": "Bubbles", "href": "/detail.html?t=glossy-bubble" },
+        { "label": "Avatars", "href": "/detail.html?t=glass-avatar" }
+      ]
+    },
+    {
+      "title": "Components",
+      "links": [
+        { "label": "Shelves", "href": "/detail.html?t=bookshelf" },
+        { "label": "Receipts", "href": "/detail.html?t=profile-receipt" },
+        { "label": "Books", "href": "/detail.html?t=paper-book" },
+        { "label": "Backgrounds", "href": "/detail.html?t=silk" },
+        { "label": "Cards", "href": "/detail.html?t=border-card" },
+        { "label": "Cursors", "href": "/detail.html?t=curly-cursor" },
+        { "label": "Templates", "href": "/detail.html?t=boai-agent-template" },
+        { "label": "Design Systems", "href": "/design-systems.html" }
+      ]
+    },
+    {
+      "title": "Docs",
+      "links": [
+        { "label": "Introduction", "href": "/detail.html?doc=introduction" },
+        { "label": "Installation", "href": "/detail.html?doc=installation" },
+        { "label": "Accessibility", "href": "/detail.html?doc=accessibility" }
+      ]
+    },
+    {
+      "title": "Project",
+      "links": [
+        { "label": "GitHub", "href": "https://github.com/6owen/6owen-ui", "target": "_blank", "rel": "noopener noreferrer" },
+        { "label": "6owen", "href": "https://github.com/6owen", "target": "_blank", "rel": "noopener noreferrer" },
+        { "label": "Credits", "href": "/docs/credits.md" }
+      ]
+    }
+  ]
+}

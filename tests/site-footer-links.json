@@ -1,0 +1,140 @@
+[
+  {
+    "href": "/",
+    "target": "",
+    "rel": "",
+    "label": "6owen-ui"
+  },
+  {
+    "href": "/",
+    "target": "",
+    "rel": "",
+    "label": "Home"
+  },
+  {
+    "href": "/detail.html",
+    "target": "",
+    "rel": "",
+    "label": "Components"
+  },
+  {
+    "href": "/detail.html?t=boai-hero",
+    "target": "",
+    "rel": "",
+    "label": "Heroes"
+  },
+  {
+    "href": "/detail.html?t=soft-button",
+    "target": "",
+    "rel": "",
+    "label": "Buttons"
+  },
+  {
+    "href": "/detail.html?t=chat-composer",
+    "target": "",
+    "rel": "",
+    "label": "Chat input"
+  },
+  {
+    "href": "/detail.html?t=glossy-bubble",
+    "target": "",
+    "rel": "",
+    "label": "Bubbles"
+  },
+  {
+    "href": "/detail.html?t=glass-avatar",
+    "target": "",
+    "rel": "",
+    "label": "Avatars"
+  },
+  {
+    "href": "/detail.html?t=bookshelf",
+    "target": "",
+    "rel": "",
+    "label": "Shelves"
+  },
+  {
+    "href": "/detail.html?t=profile-receipt",
+    "target": "",
+    "rel": "",
+    "label": "Receipts"
+  },
+  {
+    "href": "/detail.html?t=paper-book",
+    "target": "",
+    "rel": "",
+    "label": "Books"
+  },
+  {
+    "href": "/detail.html?t=silk",
+    "target": "",
+    "rel": "",
+    "label": "Backgrounds"
+  },
+  {
+    "href": "/detail.html?t=border-card",
+    "target": "",
+    "rel": "",
+    "label": "Cards"
+  },
+  {
+    "href": "/detail.html?t=curly-cursor",
+    "target": "",
+    "rel": "",
+    "label": "Cursors"
+  },
+  {
+    "href": "/detail.html?t=boai-agent-template",
+    "target": "",
+    "rel": "",
+    "label": "Templates"
+  },
+  {
+    "href": "/design-systems.html",
+    "target": "",
+    "rel": "",
+    "label": "Design Systems"
+  },
+  {
+    "href": "/detail.html?doc=introduction",
+    "target": "",
+    "rel": "",
+    "label": "Introduction"
+  },
+  {
+    "href": "/detail.html?doc=installation",
+    "target": "",
+    "rel": "",
+    "label": "Installation"
+  },
+  {
+    "href": "/detail.html?doc=accessibility",
+    "target": "",
+    "rel": "",
+    "label": "Accessibility"
+  },
+  {
+    "href": "https://github.com/6owen/6owen-ui",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "label": "GitHub"
+  },
+  {
+    "href": "https://github.com/6owen",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "label": "6owen"
+  },
+  {
+    "href": "/docs/credits.md",
+    "target": "",
+    "rel": "",
+    "label": "Credits"
+  },
+  {
+    "href": "https://github.com/6owen",
+    "target": "_blank",
+    "rel": "noopener noreferrer",
+    "label": "6owen"
+  }
+]

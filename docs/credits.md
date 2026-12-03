@@ -8,6 +8,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Frosted Folder Lookbook** uses the supplied React implementation and four original lookbook prints from Kedhar Components. [Component and photo sources](frosted-folder-lookbook.md#sources)
+
 - **View Transition Theme Toggler:** includes the user-supplied diagonal reveal and combines [Magic UI’s shape reveals](https://magicui.design/docs/components/animated-theme-toggler) and [Jhey’s Blueprint flip](https://codepen.io/jh3y/pen/GRaWZrw), retaining supplied SVGs and [both MIT notices](../components/ui/view-transition-theme-toggler.LICENSE.md).
 - **Coverflow CD Shelf:** adapts [Jhey’s Infinite Cover Flow](https://codepen.io/jh3y/pen/WNRvqJP), preserving the GSAP pose curves and reflections. [MIT notice](../components/ui/coverflow-cd-shelf.LICENSE.md); demo artwork reuses the library’s local CD collection.
 

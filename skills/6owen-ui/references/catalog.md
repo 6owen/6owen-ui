@@ -51,6 +51,7 @@ Each entry gives the registry ID, the named React export, and a short descriptio
 
 - `sound` → `Sound` — Expanding player · One continuous morph
 - `gallery-folder` → `GalleryFolder` — Glass folder · Spring-loaded sticker previews
+- `frosted-folder-lookbook` → `FrostedFolderLookbook` — Frosted plastic cover · Binder clip release · Spring-loaded photo spread
 - `zoom-gallery` → `ZoomGallery` — Masonry photographs · Thumbnail-to-original zoom
 - `image-compare` → `Compare` — Curved image divider · Drag and flick to compare
 - `carousel` → `Carousel` — Floating photo ring · Endless drag and flick

@@ -2492,6 +2492,30 @@
       ]
     },
     {
+      "name": "frosted-folder-lookbook",
+      "type": "registry:ui",
+      "title": "Frosted Folder Lookbook",
+      "description": "Frosted plastic cover · Binder clip release · Spring-loaded photo spread",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/frosted-folder-lookbook.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/frosted-folder-lookbook.tsx"
+        },
+        {
+          "path": "components/ui/frosted-folder-lookbook.css",
+          "type": "registry:file",
+          "target": "~/components/ui/frosted-folder-lookbook.css"
+        },
+        {
+          "path": "components/ui/frosted-folder-lookbook/images.ts",
+          "type": "registry:file",
+          "target": "~/components/ui/frosted-folder-lookbook/images.ts"
+        }
+      ]
+    },
+    {
       "name": "zoom-gallery",
       "type": "registry:ui",
       "title": "Zoom Gallery",

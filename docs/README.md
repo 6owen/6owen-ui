@@ -21,7 +21,7 @@
 | Controls | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) · [Search](seek.md) |
 | Chat | [Chat Composer](chat-composer.md) · [Glossy Bubble / Glass Avatar](glossy-chat.md) · [Porthole Avatar](tactile.md) |
 | Cards & Profiles | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) · [Profile Receipt / Career Receipt](paper-craft.md) |
-| Gallery & Media | [Gallery Folder](gallery-folder.md) · [Zoom Gallery](zoom-gallery.md) · [Image Compare](image-compare.md) · [Carousel](carousel.md) · [Now Playing](sound.md) |
+| Gallery & Media | [Gallery Folder](gallery-folder.md) · [Frosted Folder Lookbook](frosted-folder-lookbook.md) · [Zoom Gallery](zoom-gallery.md) · [Image Compare](image-compare.md) · [Carousel](carousel.md) · [Now Playing](sound.md) |
 | Books & Shelves | [Paper Book](paper-craft.md) · [Sketchbook](sketchbook.md) · [Leaf Book](leaf-book.md) · [Bookshelf / CD Shelf](shelves.md) · [Coverflow CD Shelf](coverflow-cd-shelf.md) |
 | Background · Animated | [Silk](silk.md) |
 | Background · Pattern | [Texture Overlay](texture-overlay.md) · [Fan Pattern](fan-pattern.md) |

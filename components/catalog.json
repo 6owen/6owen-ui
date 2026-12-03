@@ -2982,6 +2982,39 @@
     ]
   },
   {
+    "id": "frosted-folder-lookbook",
+    "title": "Frosted Folder Lookbook",
+    "category": "Gallery & Media",
+    "subcategory": "Folder",
+    "description": "Frosted plastic cover · Binder clip release · Spring-loaded photo spread",
+    "source": "docs/frosted-folder-lookbook.md",
+    "component": "components/ui/frosted-folder-lookbook.tsx",
+    "stylesheet": "components/ui/frosted-folder-lookbook.css",
+    "preview": "components/preview/frosted-folder-lookbook-preview.tsx",
+    "exportName": "FrostedFolderLookbook",
+    "usage": "<FrostedFolderLookbook height=\"min(80svh, 680px)\" />",
+    "setup": "Opens a translucent folder to display up to four photo prints. The registry includes four default WebP photos. Supply sheets to show your own collection, set height for an embedded scene, and use onOpenChange to observe the folder state. See docs/frosted-folder-lookbook.md.",
+    "stack": "React, TypeScript, scoped CSS, SVG and spring animation",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/frosted-folder-lookbook.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/frosted-folder-lookbook.tsx"
+      },
+      {
+        "path": "components/ui/frosted-folder-lookbook.css",
+        "type": "registry:file",
+        "target": "~/components/ui/frosted-folder-lookbook.css"
+      },
+      {
+        "path": "components/ui/frosted-folder-lookbook/images.ts",
+        "type": "registry:file",
+        "target": "~/components/ui/frosted-folder-lookbook/images.ts"
+      }
+    ]
+  },
+  {
     "id": "zoom-gallery",
     "title": "Zoom Gallery",
     "category": "Gallery & Media",

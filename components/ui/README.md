@@ -4,6 +4,8 @@
 
 Reusable components are registered in `../catalog.json`; their preview modules live in `../preview`. Update this file when adding a component or changing its public API.
 
+- `frosted-folder-lookbook.tsx/css` opens a frosted folder and spreads up to four photo prints. The four default WebP images live in `frosted-folder-lookbook/images.ts`. [Usage](../../docs/frosted-folder-lookbook.md)
+
 - `distortion-footer.tsx/css` → Footer: china-university's oversized 6owen-ui Distortion Footer shader panel with copyright, legal links and Light/System/Dark buttons. Exports `DistortionFooter` and standalone `DistortionTextPanel`. Includes local Outfit / Work Sans, static fallback, velocity decay, idle/offscreen pause and full lifecycle cleanup. See `../../docs/distortion-footer.md`.
 
 - `brickyard-footer.tsx/css` → Footer: original Brickyard procedural brick playground, rolling die and simulated cursor crew. Customizable brand, separate brand home link, optional tagline and four link groups; Three.js and cannon-es, local Geist font, responsive containers, reduced-motion/static fallback and instance-local cleanup. Also powers the site's shared footer through `../site/`. See `../../docs/brickyard-footer.md` and `brickyard-footer/SOURCES.md`.

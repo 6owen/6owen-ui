@@ -83,13 +83,17 @@ await build({
 // Complete page templates keep fixed navigation, media queries and portals in their own document.
 for (const item of catalog.filter(item => item.previewDocument)) {
   const prefix = `assets/components/${item.id}-document`
+  const pack = item.previewDocument.assetPack
+  if (pack) execFileSync(process.execPath, [pack.script, pack.source, pack.target], { stdio: 'inherit' })
+  const tailwind = item.previewDocument.ownsTailwind ? '' : '@import "tailwindcss" source(none);\n'
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', `${prefix}.css`, '--minify'], {
-    input: `@import "tailwindcss" source(none);\n@import "./${item.stylesheet}";\n`,
+    input: `${tailwind}@import "./${item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
   await writeFile(`${prefix}.css`, externalizeMedia(await readFile(`${prefix}.css`, 'utf8')))
   await build({
     entryPoints: [item.previewDocument.entry], outfile: `${prefix}.js`, bundle: true, minify: true,
+    alias: { react: resolve('node_modules/react'), 'react-dom': resolve('node_modules/react-dom') },
     format: 'esm', jsx: 'automatic', loader: { '.css': 'text' }, plugins: [componentSourcePlugin],
     define: { 'process.env.NODE_ENV': '"production"' }, logOverride: { 'ignored-bare-import': 'silent' },
   })

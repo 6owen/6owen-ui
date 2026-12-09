@@ -1,0 +1,88 @@
+/* Local controls use Deck's visual styles and the shadcn button primitive. */
+[data-deck-button="source"] {
+  font-family: var(--sans);
+  border-radius: 0;
+}
+header [data-deck-button="source"] svg {
+  width: 9px;
+  height: 9px;
+}
+[data-deck-button="source"]:focus-visible,
+.Q_tJhq_slot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+canvas[data-deck-ink] {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.Q_tJhq_slot[data-selected] .Q_tJhq_card:after,
+.Q_tJhq_slot[data-queued] .Q_tJhq_badge {
+  opacity: 1;
+}
+.QkjN2q_body strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+.QkjN2q_body p {
+  margin: .6em 0 0;
+  white-space: pre-wrap;
+}
+.QkjN2q_body.deck-notes-edited + .QkjN2q_ink {
+  display: none;
+}
+.deck-preview-dialog {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.deck-preview-dialog p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deck-preview-dialog img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.deck-status {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: .5rem .75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.QkjN2q_win[hidden] {
+  display: none;
+}
+.Q_tJhq_scene .Q_tJhq_searching input {
+  min-width: 80px;
+}
+@media (max-width: 640px) {
+  canvas._2dniUq_tint[data-deck-ink] {
+    background-image: var(--deck-ink-mobile) !important;
+  }
+}
+canvas._2dniUq_tint[data-deck-ink] {
+  image-rendering: pixelated;
+}
+.NReESa_ver[data-current="true"] {
+  position: relative;
+  color: var(--ink);
+  font-weight: 600;
+}
+.NReESa_ver[data-current="true"]::before {
+  content: "◆";
+  position: absolute;
+  inset-inline-start: -13px;
+  font-size: .62em;
+}
+
+.Q_tJhq_chip[aria-selected="true"] {
+  background: var(--p-pill);
+}

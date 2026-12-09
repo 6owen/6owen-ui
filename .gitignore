@@ -5,3 +5,5 @@ node_modules/
 dist/
 .netlify/
 .wrangler/
+
+/assets/components/deckclip-media/

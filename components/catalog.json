@@ -3459,5 +3459,169 @@
         "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
       }
     ]
+  },
+  {
+    "id": "deckclip-template",
+    "title": "Deckclip Website Template",
+    "category": "Template",
+    "registryType": "registry:block",
+    "description": "Deck website · English and Chinese · Interactive preview · Documentation and release notes",
+    "source": "docs/deckclip-template.md",
+    "component": "templates/deckclip/components/deck-site.tsx",
+    "stylesheet": "templates/deckclip/app/globals.css",
+    "preview": "components/preview/deckclip-template-preview.tsx",
+    "previewStylesheet": "components/preview/deckclip-template-preview.css",
+    "previewDocument": {
+      "entry": "components/preview/deckclip-template-document.tsx",
+      "lang": "en",
+      "ownsTailwind": true,
+      "assetPack": {
+        "script": "templates/deckclip/scripts/prepare-assets.mjs",
+        "source": "templates/deckclip/content/media.json",
+        "target": "assets/components/deckclip-media"
+      }
+    },
+    "exportName": "DeckSite",
+    "usage": "cd templates/deckclip && npm ci && npm run dev",
+    "setup": "A standalone Next.js App Router package. Open the gallery preview or run it from templates/deckclip. See the template documentation for routing, asset preparation and the official download and feedback actions.",
+    "stack": "Next.js App Router, Tailwind CSS v4 and shadcn/ui",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "templates/deckclip/.gitignore",
+        "type": "registry:file",
+        "target": "templates/deckclip/.gitignore"
+      },
+      {
+        "path": "templates/deckclip/package.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/package.json"
+      },
+      {
+        "path": "templates/deckclip/package-lock.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/package-lock.json"
+      },
+      {
+        "path": "templates/deckclip/tsconfig.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/tsconfig.json"
+      },
+      {
+        "path": "templates/deckclip/components.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/components.json"
+      },
+      {
+        "path": "templates/deckclip/next.config.mjs",
+        "type": "registry:file",
+        "target": "templates/deckclip/next.config.mjs"
+      },
+      {
+        "path": "templates/deckclip/postcss.config.mjs",
+        "type": "registry:file",
+        "target": "templates/deckclip/postcss.config.mjs"
+      },
+      {
+        "path": "templates/deckclip/app/layout.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/app/layout.tsx"
+      },
+      {
+        "path": "templates/deckclip/app/[[...segments]]/page.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/app/[[...segments]]/page.tsx"
+      },
+      {
+        "path": "templates/deckclip/app/globals.css",
+        "type": "registry:file",
+        "target": "templates/deckclip/app/globals.css"
+      },
+      {
+        "path": "templates/deckclip/app/deck-source.css",
+        "type": "registry:file",
+        "target": "templates/deckclip/app/deck-source.css"
+      },
+      {
+        "path": "templates/deckclip/app/deck-interactions.css",
+        "type": "registry:file",
+        "target": "templates/deckclip/app/deck-interactions.css"
+      },
+      {
+        "path": "templates/deckclip/components/deck-site.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/deck-site.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/deck-clipboard.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/deck-clipboard.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/deck-content.ts",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/deck-content.ts"
+      },
+      {
+        "path": "templates/deckclip/components/deck-header.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/deck-header.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/deck-story.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/deck-story.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/markup.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/markup.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/ui/button.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/ui/button.tsx"
+      },
+      {
+        "path": "templates/deckclip/components/ui/dialog.tsx",
+        "type": "registry:file",
+        "target": "templates/deckclip/components/ui/dialog.tsx"
+      },
+      {
+        "path": "templates/deckclip/content/chrome.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/content/chrome.json"
+      },
+      {
+        "path": "templates/deckclip/content/downloads.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/content/downloads.json"
+      },
+      {
+        "path": "templates/deckclip/content/pages.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/content/pages.json"
+      },
+      {
+        "path": "templates/deckclip/content/scenes.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/content/scenes.json"
+      },
+      {
+        "path": "templates/deckclip/content/media.json",
+        "type": "registry:file",
+        "target": "templates/deckclip/content/media.json"
+      },
+      {
+        "path": "templates/deckclip/scripts/prepare-assets.mjs",
+        "type": "registry:file",
+        "target": "templates/deckclip/scripts/prepare-assets.mjs"
+      },
+      {
+        "path": "docs/deckclip-template.md",
+        "type": "registry:file",
+        "target": "templates/deckclip/README.md"
+      }
+    ]
   }
 ]

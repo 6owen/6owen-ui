@@ -8,7 +8,7 @@ header [data-deck-button="source"] svg {
   height: 9px;
 }
 [data-deck-button="source"]:focus-visible,
-.Q_tJhq_slot:focus-visible {
+.deck-clipboard-card-slot:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -16,19 +16,19 @@ canvas[data-deck-ink] {
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-.Q_tJhq_slot[data-selected] .Q_tJhq_card:after,
-.Q_tJhq_slot[data-queued] .Q_tJhq_badge {
+.deck-clipboard-card-slot[data-selected] .deck-clipboard-card:after,
+.deck-clipboard-card-slot[data-queued] .deck-clipboard-badge {
   opacity: 1;
 }
-.QkjN2q_body strong {
+.deck-notes-editor-body strong {
   font-size: 20px;
   font-weight: 700;
 }
-.QkjN2q_body p {
-  margin: .6em 0 0;
+.deck-notes-editor-body p {
+  margin: 0.6em 0 0;
   white-space: pre-wrap;
 }
-.QkjN2q_body.deck-notes-edited + .QkjN2q_ink {
+.deck-notes-editor-body.deck-notes-edited + .deck-notes-ink {
   display: none;
 }
 .deck-preview-dialog {
@@ -51,38 +51,160 @@ canvas[data-deck-ink] {
   left: 50%;
   z-index: 30;
   transform: translateX(-50%);
-  padding: .5rem .75rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
 }
 
-.QkjN2q_win[hidden] {
+.deck-notes-window[hidden] {
   display: none;
 }
-.Q_tJhq_scene .Q_tJhq_searching input {
+.deck-clipboard-scene .deck-clipboard-searching input {
   min-width: 80px;
 }
-@media (max-width: 640px) {
-  canvas._2dniUq_tint[data-deck-ink] {
-    background-image: var(--deck-ink-mobile) !important;
-  }
-}
-canvas._2dniUq_tint[data-deck-ink] {
+.deck-pixel-blast {
+  background-image: var(--deck-ink-image, none);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   image-rendering: pixelated;
 }
-.NReESa_ver[data-current="true"] {
+@media (max-width: 640px) {
+  .deck-pixel-blast {
+    background-image: var(--deck-ink-mobile, var(--deck-ink-image, none));
+  }
+  .deck-site-hero-top .deck-pixel-blast > canvas {
+    --deck-ink-clear-x: 50%;
+  }
+}
+.deck-pixel-blast:has(> canvas[data-pixel-blast-ready]) {
+  background-image: none;
+}
+.deck-site-hero-top .deck-pixel-blast > canvas {
+  mask-image: radial-gradient(ellipse var(--deck-ink-clear-x, 34%) 40% at center, transparent 75%, #000 130%);
+}
+.deck-footer-wordmark {
+  position: relative;
+  height: clamp(148px, 19vw, 250px);
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  color: var(--ink-2);
+}
+.deck-footer-wordmark:not(:has(> canvas[data-tech-text-ready]))::before {
+  content: attr(aria-label);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  font-size: clamp(6rem, 21vw, 13.75rem);
+  line-height: 1;
+}
+.deck-press-kit-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  font: 400 clamp(30px, 5vw, 68px)/1 var(--serif);
+}
+.deck-press-kit-cell .deck-press-kit-lockup img {
+  flex: none;
+  width: clamp(44px, 6vw, 86px);
+  height: auto;
+}
+.deck-press-kit-cell a:has(> :is(.deck-press-kit-lockup, .deck-press-kit-cover)) {
+  text-decoration: none;
+}
+.deck-press-kit-on-dark { color: var(--on-light); }
+.deck-press-kit-cover {
+  display: flex;
+  aspect-ratio: 1600 / 940;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 36px);
+  padding: 20px;
+  color: var(--on-light);
+  text-align: center;
+  font: 400 clamp(16px, 3vw, 32px)/1.25 var(--serif);
+  background: linear-gradient(#15161a18, #15161a90),
+    url("/assets/components/deckclip-media/painting-9368d2f57.webp") center / cover;
+}
+.deck-changelog-version-link[data-current="true"] {
   position: relative;
   color: var(--ink);
   font-weight: 600;
 }
-.NReESa_ver[data-current="true"]::before {
+.deck-changelog-version-link[data-current="true"]::before {
   content: "◆";
   position: absolute;
   inset-inline-start: -13px;
-  font-size: .62em;
+  font-size: 0.62em;
 }
 
-.Q_tJhq_chip[aria-selected="true"] {
+.deck-clipboard-chip[aria-selected="true"] {
   background: var(--p-pill);
+}
+
+/* Texts Reveal by Jakub Antalik / Transitions.dev. */
+:root {
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lines start translated down + blurred + invisible; .is-shown
+   on the parent flips them to their resting state. The second
+   line's transition-delay holds it back by --stagger-stagger
+   so the eye lands on the headline first. */
+.t-stagger-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  transition:
+    opacity   var(--stagger-dur) var(--stagger-ease),
+    transform var(--stagger-dur) var(--stagger-ease),
+    filter    var(--stagger-dur) var(--stagger-ease);
+  will-change: transform, opacity, filter;
+}
+.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+
+.t-stagger.is-shown .t-stagger-line {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+/* Exit decouples from the stagger: same fade for every line,
+   no Y return, no blur — so the disappearance reads as a
+   single quiet fade instead of a reverse reveal. */
+.t-stagger.is-hiding .t-stagger-line {
+  opacity: 0;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 200ms ease,
+    transform 0s linear,
+    filter 0s linear;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger-line { transition: none !important; }
+}
+
+/* Prepare off-screen content immediately, then transition on entry. */
+.t-stagger:not(.is-shown):not(.is-hiding) .t-stagger-line {
+  transition: none;
+  will-change: auto;
+}
+.t-stagger-line:not(.t-stagger-line--2) {
+  transition-delay: calc(var(--stagger-stagger) * var(--deck-reveal-index, 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger .t-stagger-line {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }

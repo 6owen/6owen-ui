@@ -4,7 +4,7 @@ Studio 是一个编剧与电影制作工作台的首页模板。它沿用参考�
 
 ## 预览与安装
 
-在组件库的 Template 分类打开 Studio Landing Template。详情页的 **Open full page** 可打开独立页面。详情页的安装命令使用 shadcn 的 `registry:block`，会一并安装样式、素材和复用的组件。
+在组件库的 Template 分类打开 Studio Landing Template。详情页 **Copy prompt** 左侧的 **Open full site** 可打开独立页面。详情页的安装命令使用 shadcn 的 `registry:block`，会一并安装样式、素材和复用的组件。
 
 ```tsx
 import { StudioLandingTemplate } from "@/components/ui/studio-landing-template"

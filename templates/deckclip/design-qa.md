@@ -1,4 +1,6 @@
-# Deckclip template visual verification
+# ZedLike Landing Template design verification
+
+The notes below record the initial Deckclip import. See the [ZedLike Landing Template guide](../../docs/zedlike-template.md) for the current branding and preview behavior.
 
 final result: passed
 

@@ -17,7 +17,6 @@ export default function StudioLandingTemplatePreview({ compact = false }: { comp
   }, [compact])
 
   return <div className="studio-template-preview" data-compact={compact} ref={stage}>
-    {!compact && <div className="studio-template-preview-tools"><a href={pageUrl} target="_blank" rel="noreferrer">Open full page ↗</a></div>}
     <div className="studio-template-preview-viewport" inert={compact || undefined} aria-hidden={compact || undefined}>
       <iframe title="Studio Landing Template" loading="lazy" src={pageUrl} tabIndex={compact ? -1 : undefined}
         style={compact ? { transform: `scale(${scale})` } : undefined} />

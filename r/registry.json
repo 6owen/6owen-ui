@@ -2866,10 +2866,10 @@
       ]
     },
     {
-      "name": "deckclip-template",
+      "name": "zedlike-template",
       "type": "registry:block",
-      "title": "Deckclip Website Template",
-      "description": "Deck website · English and Chinese · Interactive preview · Documentation and release notes",
+      "title": "ZedLike Landing Template",
+      "description": "Bilingual landing page · Interactive preview · Documentation and release notes",
       "dependencies": [],
       "files": [
         {
@@ -2953,6 +2953,16 @@
           "target": "templates/deckclip/components/deck-header.tsx"
         },
         {
+          "path": "templates/deckclip/components/deck-pixel-blast.tsx",
+          "type": "registry:file",
+          "target": "templates/deckclip/components/deck-pixel-blast.tsx"
+        },
+        {
+          "path": "templates/deckclip/components/deck-reveal.ts",
+          "type": "registry:file",
+          "target": "templates/deckclip/components/deck-reveal.ts"
+        },
+        {
           "path": "templates/deckclip/components/deck-story.tsx",
           "type": "registry:file",
           "target": "templates/deckclip/components/deck-story.tsx"
@@ -2961,6 +2971,21 @@
           "path": "templates/deckclip/components/markup.tsx",
           "type": "registry:file",
           "target": "templates/deckclip/components/markup.tsx"
+        },
+        {
+          "path": "templates/deckclip/components/pixel-blast.tsx",
+          "type": "registry:file",
+          "target": "templates/deckclip/components/pixel-blast.tsx"
+        },
+        {
+          "path": "templates/deckclip/components/react-bits.LICENSE.md",
+          "type": "registry:file",
+          "target": "templates/deckclip/components/react-bits.LICENSE.md"
+        },
+        {
+          "path": "templates/deckclip/components/tech-text.tsx",
+          "type": "registry:file",
+          "target": "templates/deckclip/components/tech-text.tsx"
         },
         {
           "path": "templates/deckclip/components/ui/button.tsx",
@@ -2973,24 +2998,29 @@
           "target": "templates/deckclip/components/ui/dialog.tsx"
         },
         {
-          "path": "templates/deckclip/content/chrome.json",
+          "path": "templates/deckclip/content/chrome.ts",
           "type": "registry:file",
-          "target": "templates/deckclip/content/chrome.json"
+          "target": "templates/deckclip/content/chrome.ts"
         },
         {
-          "path": "templates/deckclip/content/downloads.json",
+          "path": "templates/deckclip/content/pages/en.ts",
           "type": "registry:file",
-          "target": "templates/deckclip/content/downloads.json"
+          "target": "templates/deckclip/content/pages/en.ts"
         },
         {
-          "path": "templates/deckclip/content/pages.json",
+          "path": "templates/deckclip/content/pages/zh.ts",
           "type": "registry:file",
-          "target": "templates/deckclip/content/pages.json"
+          "target": "templates/deckclip/content/pages/zh.ts"
         },
         {
-          "path": "templates/deckclip/content/scenes.json",
+          "path": "templates/deckclip/content/pages/en-docs.ts",
           "type": "registry:file",
-          "target": "templates/deckclip/content/scenes.json"
+          "target": "templates/deckclip/content/pages/en-docs.ts"
+        },
+        {
+          "path": "templates/deckclip/content/pages/zh-docs.ts",
+          "type": "registry:file",
+          "target": "templates/deckclip/content/pages/zh-docs.ts"
         },
         {
           "path": "templates/deckclip/content/media.json",
@@ -3003,7 +3033,7 @@
           "target": "templates/deckclip/scripts/prepare-assets.mjs"
         },
         {
-          "path": "docs/deckclip-template.md",
+          "path": "docs/zedlike-template.md",
           "type": "registry:file",
           "target": "templates/deckclip/README.md"
         }

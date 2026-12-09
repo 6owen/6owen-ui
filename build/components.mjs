@@ -99,7 +99,9 @@ for (const item of catalog.filter(item => item.previewDocument)) {
   })
   const version = createHash('sha256').update(await readFile(`${prefix}.js`)).update(await readFile(`${prefix}.css`)).digest('hex').slice(0, 12)
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-  await writeFile(`assets/components/${item.id}.html`, `<!doctype html>\n<html lang="${escapeHTML(item.previewDocument.lang || 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHTML(item.title)}</title><link rel="stylesheet" href="./${item.id}-document.css?v=${version}"></head><body><div id="root"></div><script type="module" src="./${item.id}-document.js?v=${version}"></script></body></html>\n`)
+  const documentPath = `assets/components/${item.id}.html`
+  await writeFile(documentPath, `<!doctype html>\n<html lang="${escapeHTML(item.previewDocument.lang || 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHTML(item.title)}</title><link rel="stylesheet" href="./${item.id}-document.css?v=${version}"></head><body><div id="root"></div><script type="module" src="./${item.id}-document.js?v=${version}"></script></body></html>\n`)
+  byId[item.id].previewUrl = `/${documentPath}`
 }
 await Promise.all([...media].map(([file, bytes]) => writeFile(`assets/components/media/${file}`, bytes)))
 const catalogClient = await build({ entryPoints: ['components/catalog-client.ts'], bundle: true, write: false, minify: true, format: 'iife' })

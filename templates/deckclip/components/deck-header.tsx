@@ -63,7 +63,7 @@ export function DeckHeader({ html, path, locale, rewrite }: HeaderProps) {
         {renderChildren(node, options)}
       </Button>
     }
-    if (hasClass(node, "VmvQ8G_menu")) {
+    if (hasClass(node, "deck-site-menu")) {
       const trigger = node.children.find(child => child.type === "tag" && child.name === "button")
       const id = trigger?.type === "tag" ? trigger.attribs["aria-controls"] : undefined
       return renderElement(node, options, {

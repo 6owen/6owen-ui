@@ -1,6 +1,4 @@
 .studio-template-preview { width: 100%; }
-.studio-template-preview-tools { display: flex; justify-content: flex-end; padding: 0 4px 8px; }
-.studio-template-preview-tools a { color: inherit; font: 12px/1.5 system-ui, sans-serif; text-underline-offset: 3px; }
 .studio-template-preview-viewport { height: min(850px, 80vh); min-height: 420px; overflow: hidden; background: #141414; border-radius: 12px; }
 .studio-template-preview iframe { display: block; width: 100%; height: 100%; border: 0; }
 .studio-template-preview[data-compact="true"] .studio-template-preview-viewport { position: relative; height: 260px; min-height: 0; border-radius: 0; }

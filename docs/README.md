@@ -16,7 +16,7 @@
 
 | 分类 | 文档 |
 | --- | --- |
-| Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) · [Studio Landing Template](studio-landing-template.md) |
+| Template | [BoAI Agent Template](boai-agent-template.md) · [Tonal Workspace Template](tonal-workspace-template.md) · [Template Landing Page](template-landing-page.md) · [Studio Landing Template](studio-landing-template.md) · [Rex Landing Template](rex-template.md) |
 | Page Sections | [BoAI Hero](boai-hero.md) · [Grid Hero](grid-hero.md) · [Hero Film Track](hero-film-track-and-draw-footer.md) · [Scroll Hide Header / Scroll Fade Header](scroll-headers.md) · [Draw Footer](hero-film-track-and-draw-footer.md) · [Brickyard Footer](brickyard-footer.md) · [Distortion Footer](distortion-footer.md) |
 | Controls | [Soft Button](../components/ui/soft-button.tsx) · [Capsule Button](grid-hero.md) · [Texture Button](../components/ui/texture-button.tsx) · [Zed Button](zed-button.md) · [Neumorphic Button](neumorphic-button.md) · [Game Button](tactile.md) · [View Transition Theme Toggler](view-transition-theme-toggler.md) · [Search](seek.md) |
 | Chat | [Chat Composer](chat-composer.md) · [Glossy Bubble / Glass Avatar](glossy-chat.md) · [Porthole Avatar](tactile.md) |

@@ -3086,6 +3086,440 @@
           "target": "~/components/ui/sunlight-shadows-images.css"
         }
       ]
+    },
+    {
+      "name": "rex-template",
+      "type": "registry:block",
+      "title": "Rex Landing Template",
+      "description": "Rex website · Original Bento landing, downloads, changelog and docs",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "templates/rex/.gitignore",
+          "type": "registry:file",
+          "target": "~/templates/rex/.gitignore"
+        },
+        {
+          "path": "templates/rex/package.json",
+          "type": "registry:file",
+          "target": "~/templates/rex/package.json"
+        },
+        {
+          "path": "templates/rex/package-lock.json",
+          "type": "registry:file",
+          "target": "~/templates/rex/package-lock.json"
+        },
+        {
+          "path": "templates/rex/tsconfig.json",
+          "type": "registry:file",
+          "target": "~/templates/rex/tsconfig.json"
+        },
+        {
+          "path": "templates/rex/next.config.mjs",
+          "type": "registry:file",
+          "target": "~/templates/rex/next.config.mjs"
+        },
+        {
+          "path": "templates/rex/app/layout.tsx",
+          "type": "registry:file",
+          "target": "~/templates/rex/app/layout.tsx"
+        },
+        {
+          "path": "templates/rex/app/[[...segments]]/page.tsx",
+          "type": "registry:file",
+          "target": "~/templates/rex/app/[[...segments]]/page.tsx"
+        },
+        {
+          "path": "templates/rex/components/rex-site.tsx",
+          "type": "registry:file",
+          "target": "~/templates/rex/components/rex-site.tsx"
+        },
+        {
+          "path": "templates/rex/scripts/snapshots.mjs",
+          "type": "registry:file",
+          "target": "~/templates/rex/scripts/snapshots.mjs"
+        },
+        {
+          "path": "templates/rex/scripts/snapshots.d.mts",
+          "type": "registry:file",
+          "target": "~/templates/rex/scripts/snapshots.d.mts"
+        },
+        {
+          "path": "templates/rex/scripts/prepare-assets.mjs",
+          "type": "registry:file",
+          "target": "~/templates/rex/scripts/prepare-assets.mjs"
+        },
+        {
+          "path": "templates/rex/scripts/interactions.js",
+          "type": "registry:file",
+          "target": "~/templates/rex/scripts/interactions.js"
+        },
+        {
+          "path": "templates/rex/reference/index.json",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/index.json"
+        },
+        {
+          "path": "templates/rex/reference/media.json.gz.b64",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/media.json.gz.b64"
+        },
+        {
+          "path": "templates/rex/reference/pages/privacy.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/privacy.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--changelog.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--changelog.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--agent-skill.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--agent-skill.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--cli.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--cli.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--lua-events.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--lua-events.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--lua-scripts.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--lua-scripts.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--server-api.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--server-api.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--automate--shell-scripting.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--automate--shell-scripting.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--build--program-resume.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--build--program-resume.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--build--program-status.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--build--program-status.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--community--community-mcp.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--community--community-mcp.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--community--discord.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--community--discord.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--actions.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--actions.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--config.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--config.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--custom-ui.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--custom-ui.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--key-modes.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--key-modes.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--key-sequences.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--key-sequences.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--keyboard-shortcuts.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--keyboard-shortcuts.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--customize--resume-rules.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--customize--resume-rules.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--features--session-restore.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--features--session-restore.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--freebsd--installation.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--freebsd--installation.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--installation.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--installation.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--installation.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--installation.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--login-server.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--login-server.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--remote-access.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--remote-access.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--server-modes.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--server-modes.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--shared-server.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--shared-server.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--linux--upgrading.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--linux--upgrading.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--api.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--api.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--cli.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--cli.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--events.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--events.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--ios-actions.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--ios-actions.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--ios-settings.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--ios-settings.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--lua.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--lua.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--mac-actions.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--mac-actions.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--mac-settings.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--mac-settings.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--reference--privacy.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--reference--privacy.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--server--device-policy.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--server--device-policy.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--what-is-rex.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--what-is-rex.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--windows--installation.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--windows--installation.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--docs--windows--running.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--docs--windows--running.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex--download.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex--download.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/rex.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/rex.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/updates--public-testing-beginning.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/updates--public-testing-beginning.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/updates--rex-available-to-everyone.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/updates--rex-available-to-everyone.html"
+        },
+        {
+          "path": "templates/rex/reference/pages/vision.html",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/pages/vision.html"
+        },
+        {
+          "path": "templates/rex/reference/styles/04beeff85a6a1b.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/04beeff85a6a1b.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/061a4a47da880e.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/061a4a47da880e.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/12b84947f19ddd.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/12b84947f19ddd.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/16ad7b927d3804.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/16ad7b927d3804.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/1ec5483e100f3a.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/1ec5483e100f3a.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/32a291c42ae349.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/32a291c42ae349.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/391e8fdbb3ab1c.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/391e8fdbb3ab1c.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/41abadb7f5cbc0.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/41abadb7f5cbc0.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/426ddbc3e2ca1e.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/426ddbc3e2ca1e.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/5b5efe20ac3790.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/5b5efe20ac3790.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/6d90e73775a5e8.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/6d90e73775a5e8.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/72dffd17292246.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/72dffd17292246.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/881bc5cf14375b.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/881bc5cf14375b.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/8bd3034cba02c2.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/8bd3034cba02c2.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/9071a5d3c5557d.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/9071a5d3c5557d.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/9e83d2a01b020f.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/9e83d2a01b020f.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/a792720c76afab.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/a792720c76afab.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/aae89406935e2d.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/aae89406935e2d.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/ae8333e0526d72.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/ae8333e0526d72.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/af72fb00cbe684.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/af72fb00cbe684.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/b8f2e6d166f24d.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/b8f2e6d166f24d.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/c136957506928d.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/c136957506928d.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/f29b112690b110.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/f29b112690b110.css"
+        },
+        {
+          "path": "templates/rex/reference/styles/fa4d64fa3f0f2b.css",
+          "type": "registry:file",
+          "target": "~/templates/rex/reference/styles/fa4d64fa3f0f2b.css"
+        },
+        {
+          "path": "docs/rex-template.md",
+          "type": "registry:file",
+          "target": "~/templates/rex/README.md"
+        }
+      ]
     }
   ]
 }

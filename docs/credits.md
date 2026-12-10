@@ -8,6 +8,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Rex Landing Template** is an authorized port of the Rex website. Original page content, screenshots, fonts and styling are preserved with local navigation and media. [Rex reference](https://www.superlogical.com/rex) · [Template documentation](rex-template.md)
+
 - **Paper Texture and Sunlight Shadows** use the original Evergarden paper-mask and tree-shadow PNGs served from its public assets, embedded byte for byte. [Evergarden reference](https://evergarden.day/) · [Component documentation](evergarden-backgrounds.md)
 
 - **Frosted Folder Lookbook** uses the supplied React implementation and four original lookbook prints from Kedhar Components. [Component and photo sources](frosted-folder-lookbook.md#sources)

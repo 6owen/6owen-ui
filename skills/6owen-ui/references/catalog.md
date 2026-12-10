@@ -9,6 +9,7 @@ Each entry gives the registry ID, the named React export, and a short descriptio
 - `template-landing-page` → `TemplateLandingPage` — Complete marketing page · Chat demos · Local imagery · Responsive navigation
 - `studio-landing-template` → `StudioLandingTemplate` — Screenwriting studio · Film reel · Interactive workspaces and field guides
 - `zedlike-template` → `DeckSite` — Bilingual landing page · Interactive preview · Documentation and release notes
+- `rex-template` → `RexSite` — Rex website · Original Bento landing, downloads, changelog and docs
 
 ## Page Sections
 

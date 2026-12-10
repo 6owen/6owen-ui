@@ -1,0 +1,644 @@
+{
+  "pages": {
+    "/rex/docs/what-is-rex": {
+      "title": "What's Rex · Rex Docs",
+      "file": "pages/rex--docs--what-is-rex.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/installation": {
+      "title": "Installation · Rex Docs",
+      "file": "pages/rex--docs--installation.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css",
+        "c136957506928d.css",
+        "32a291c42ae349.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/features/session-restore": {
+      "title": "Session Restore · Rex Docs",
+      "file": "pages/rex--docs--features--session-restore.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/config": {
+      "title": "Configuration File · Rex Docs",
+      "file": "pages/rex--docs--customize--config.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/keyboard-shortcuts": {
+      "title": "Keyboard Shortcuts · Rex Docs",
+      "file": "pages/rex--docs--customize--keyboard-shortcuts.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/key-sequences": {
+      "title": "Key Sequences · Rex Docs",
+      "file": "pages/rex--docs--customize--key-sequences.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/key-modes": {
+      "title": "Key Modes · Rex Docs",
+      "file": "pages/rex--docs--customize--key-modes.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/resume-rules": {
+      "title": "Resume Rules · Rex Docs",
+      "file": "pages/rex--docs--customize--resume-rules.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/actions": {
+      "title": "Custom Actions · Rex Docs",
+      "file": "pages/rex--docs--customize--actions.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/customize/custom-ui": {
+      "title": "Custom UI · Rex Docs",
+      "file": "pages/rex--docs--customize--custom-ui.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/cli": {
+      "title": "The CLI · Rex Docs",
+      "file": "pages/rex--docs--automate--cli.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/agent-skill": {
+      "title": "Agents · Rex Docs",
+      "file": "pages/rex--docs--automate--agent-skill.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/lua-scripts": {
+      "title": "Lua Scripts · Rex Docs",
+      "file": "pages/rex--docs--automate--lua-scripts.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/lua-events": {
+      "title": "Lua Events · Rex Docs",
+      "file": "pages/rex--docs--automate--lua-events.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/shell-scripting": {
+      "title": "Shell Scripting · Rex Docs",
+      "file": "pages/rex--docs--automate--shell-scripting.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/automate/server-api": {
+      "title": "Server API · Rex Docs",
+      "file": "pages/rex--docs--automate--server-api.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/build/program-status": {
+      "title": "Program Status Protocol · Rex Docs",
+      "file": "pages/rex--docs--build--program-status.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/build/program-resume": {
+      "title": "Program Resume Protocol · Rex Docs",
+      "file": "pages/rex--docs--build--program-resume.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/installation": {
+      "title": "Installing on Linux · Rex Docs",
+      "file": "pages/rex--docs--linux--installation.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/freebsd/installation": {
+      "title": "Installing on FreeBSD · Rex Docs",
+      "file": "pages/rex--docs--freebsd--installation.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/windows/installation": {
+      "title": "Installing on Windows · Rex Docs",
+      "file": "pages/rex--docs--windows--installation.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/windows/running": {
+      "title": "Running on Windows · Rex Docs",
+      "file": "pages/rex--docs--windows--running.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/server-modes": {
+      "title": "Server Modes · Rex Docs",
+      "file": "pages/rex--docs--linux--server-modes.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/shared-server": {
+      "title": "Shared Server · Rex Docs",
+      "file": "pages/rex--docs--linux--shared-server.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/login-server": {
+      "title": "Login Server · Rex Docs",
+      "file": "pages/rex--docs--linux--login-server.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/remote-access": {
+      "title": "Remote Access · Rex Docs",
+      "file": "pages/rex--docs--linux--remote-access.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/server/device-policy": {
+      "title": "Device Policy · Rex Docs",
+      "file": "pages/rex--docs--server--device-policy.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/linux/upgrading": {
+      "title": "Upgrading · Rex Docs",
+      "file": "pages/rex--docs--linux--upgrading.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/cli": {
+      "title": "CLI Commands · Rex Docs",
+      "file": "pages/rex--docs--reference--cli.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/api": {
+      "title": "Server API Methods · Rex Docs",
+      "file": "pages/rex--docs--reference--api.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/mac-actions": {
+      "title": "Mac Actions · Rex Docs",
+      "file": "pages/rex--docs--reference--mac-actions.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/mac-settings": {
+      "title": "Mac Settings · Rex Docs",
+      "file": "pages/rex--docs--reference--mac-settings.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/ios-actions": {
+      "title": "iOS Actions · Rex Docs",
+      "file": "pages/rex--docs--reference--ios-actions.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/ios-settings": {
+      "title": "iOS Settings · Rex Docs",
+      "file": "pages/rex--docs--reference--ios-settings.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/lua": {
+      "title": "Rex Lua API · Rex Docs",
+      "file": "pages/rex--docs--reference--lua.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/events": {
+      "title": "Events · Rex Docs",
+      "file": "pages/rex--docs--reference--events.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/reference/privacy": {
+      "title": "Privacy & Telemetry · Rex Docs",
+      "file": "pages/rex--docs--reference--privacy.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/community/discord": {
+      "title": "Discord · Rex Docs",
+      "file": "pages/rex--docs--community--discord.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex/docs/community/community-mcp": {
+      "title": "Community MCP · Rex Docs",
+      "file": "pages/rex--docs--community--community-mcp.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "1ec5483e100f3a.css",
+        "16ad7b927d3804.css"
+      ],
+      "headStyles": [],
+      "icon": "160f7fe79c71b2.png"
+    },
+    "/rex": {
+      "title": "Rex. The magical, modern terminal.",
+      "file": "pages/rex.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "12b84947f19ddd.css",
+        "a792720c76afab.css",
+        "72dffd17292246.css",
+        "fa4d64fa3f0f2b.css",
+        "b8f2e6d166f24d.css",
+        "04beeff85a6a1b.css",
+        "41abadb7f5cbc0.css",
+        "391e8fdbb3ab1c.css"
+      ],
+      "headStyles": [
+        "@media (width >= 56rem) and (height >= 1006px) { .hero-cards :is(.hero-window-still, .hero-window-shadow) { border-radius: 1.4330% / 2.0230% !important; } }\n@media (width >= 56rem) and (height >= 1142px) { .hero-cards :is(.hero-window-still, .hero-window-shadow) { border-radius: 1.2593% / 1.7778% !important; } }\n@media (width >= 56rem) and (height >= 1298px) { .hero-cards :is(.hero-window-still, .hero-window-shadow) { border-radius: 1.1032% / 1.5575% !important; } }"
+      ],
+      "icon": "50fcf950bedec3.png"
+    },
+    "/rex/download": {
+      "title": "Download — Rex",
+      "file": "pages/rex--download.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "41abadb7f5cbc0.css",
+        "391e8fdbb3ab1c.css",
+        "6d90e73775a5e8.css",
+        "9e83d2a01b020f.css",
+        "061a4a47da880e.css"
+      ],
+      "headStyles": [],
+      "icon": "50fcf950bedec3.png"
+    },
+    "/rex/changelog": {
+      "title": "Changelog — Rex",
+      "file": "pages/rex--changelog.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "41abadb7f5cbc0.css",
+        "391e8fdbb3ab1c.css",
+        "9071a5d3c5557d.css",
+        "aae89406935e2d.css"
+      ],
+      "headStyles": [],
+      "icon": "50fcf950bedec3.png"
+    },
+    "/updates/rex-available-to-everyone": {
+      "title": "Rex is now available to everyone — Superlogical",
+      "file": "pages/updates--rex-available-to-everyone.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "12b84947f19ddd.css",
+        "8bd3034cba02c2.css",
+        "41abadb7f5cbc0.css",
+        "aae89406935e2d.css",
+        "9e83d2a01b020f.css",
+        "6d90e73775a5e8.css",
+        "ae8333e0526d72.css"
+      ],
+      "headStyles": [],
+      "icon": "e02f3ccd8404b2.png"
+    },
+    "/updates/public-testing-beginning": {
+      "title": "Public testing is beginning — Superlogical",
+      "file": "pages/updates--public-testing-beginning.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "12b84947f19ddd.css",
+        "8bd3034cba02c2.css",
+        "41abadb7f5cbc0.css",
+        "aae89406935e2d.css",
+        "9e83d2a01b020f.css",
+        "6d90e73775a5e8.css",
+        "ae8333e0526d72.css"
+      ],
+      "headStyles": [],
+      "icon": "e02f3ccd8404b2.png"
+    },
+    "/vision": {
+      "title": "Vision — Superlogical",
+      "file": "pages/vision.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "12b84947f19ddd.css",
+        "8bd3034cba02c2.css",
+        "41abadb7f5cbc0.css",
+        "f29b112690b110.css",
+        "426ddbc3e2ca1e.css",
+        "5b5efe20ac3790.css"
+      ],
+      "headStyles": [],
+      "icon": "e02f3ccd8404b2.png"
+    },
+    "/privacy": {
+      "title": "Privacy Policy — Superlogical",
+      "file": "pages/privacy.html",
+      "language": "en",
+      "htmlClass": "",
+      "bodyClass": "",
+      "stylesheets": [
+        "881bc5cf14375b.css",
+        "12b84947f19ddd.css",
+        "8bd3034cba02c2.css",
+        "41abadb7f5cbc0.css",
+        "af72fb00cbe684.css"
+      ],
+      "headStyles": [],
+      "icon": "e02f3ccd8404b2.png"
+    }
+  },
+  "aliases": {
+    "/": "/rex",
+    "/rex/docs": "/rex/docs/what-is-rex",
+    "/updates": "/updates/rex-available-to-everyone"
+  }
+}

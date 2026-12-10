@@ -3459,5 +3459,71 @@
         "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
       }
     ]
+  },
+  {
+    "id": "paper-texture",
+    "title": "Paper Texture",
+    "category": "Background",
+    "subcategory": "Paper",
+    "description": "Rice paper · Cotton paper · Fine grain",
+    "source": "https://evergarden.day/#paper",
+    "component": "components/ui/paper-texture.tsx",
+    "stylesheet": "components/ui/paper-texture.css",
+    "preview": "components/preview/paper-texture-preview.tsx",
+    "exportName": "PaperTexture",
+    "usage": "<PaperTexture variant=\"rice\" opacity={1}><article>Content</article></PaperTexture>",
+    "setup": "Choose rice, cotton, fine, or off. The original Evergarden PNG masks are bundled. Opacity scales the two paper layers from 0 to their full reference strength. See docs/evergarden-backgrounds.md.",
+    "stack": "React, CSS masks and original Evergarden PNG textures",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/paper-texture.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/paper-texture.tsx"
+      },
+      {
+        "path": "components/ui/paper-texture.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-texture.css"
+      },
+      {
+        "path": "components/ui/paper-texture-images.css",
+        "type": "registry:file",
+        "target": "~/components/ui/paper-texture-images.css"
+      }
+    ]
+  },
+  {
+    "id": "sunlight-shadows",
+    "title": "Sunlight Shadows",
+    "category": "Background",
+    "subcategory": "Animated",
+    "description": "Evergarden tree shadows · Two layers with a slow sway",
+    "source": "https://evergarden.day/#sunny",
+    "component": "components/ui/sunlight-shadows.tsx",
+    "stylesheet": "components/ui/sunlight-shadows.css",
+    "preview": "components/preview/sunlight-shadows-preview.tsx",
+    "exportName": "SunlightShadows",
+    "usage": "<SunlightShadows enabled opacity={0.1}><article>Content</article></SunlightShadows>",
+    "setup": "Uses both original Evergarden PNG layers, 10% light-theme opacity and the original sweep timings. Pass enabled={false} to hide the shadows or animated={false} to keep them still. See docs/evergarden-backgrounds.md.",
+    "stack": "React, CSS animation and original Evergarden PNG images",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/sunlight-shadows.tsx",
+        "type": "registry:ui",
+        "target": "~/components/ui/sunlight-shadows.tsx"
+      },
+      {
+        "path": "components/ui/sunlight-shadows.css",
+        "type": "registry:file",
+        "target": "~/components/ui/sunlight-shadows.css"
+      },
+      {
+        "path": "components/ui/sunlight-shadows-images.css",
+        "type": "registry:file",
+        "target": "~/components/ui/sunlight-shadows-images.css"
+      }
+    ]
   }
 ]

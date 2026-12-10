@@ -1,0 +1,56 @@
+.evergarden-background-surface {
+  display: flex;
+  align-items: end;
+  min-height: clamp(280px, 47vw, 450px);
+  padding: clamp(24px, 5vw, 60px);
+  border: 1px solid rgba(72, 57, 38, .12);
+  border-radius: 12px;
+  color: #37352a;
+  background-color: #f8f4ed;
+}
+.evergarden-background-surface h3 {
+  margin: 0;
+  font: 400 clamp(36px, 6.2vw, 76px)/.95 Georgia, serif;
+  letter-spacing: -.06em;
+}
+.evergarden-background-demo .preview-customize { margin-top: 16px; }
+.evergarden-paper-options {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 3px;
+  padding: 4px;
+  min-height: 52px;
+  background: var(--silk-cell);
+  border-radius: var(--radius-md, .375rem);
+}
+.evergarden-paper-options button {
+  padding: 0 3px;
+  border-radius: .25rem;
+  color: var(--silk-label);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.evergarden-paper-options button:hover,
+.evergarden-paper-options button[aria-pressed="true"] {
+  background: var(--silk-surface);
+  color: var(--silk-value);
+}
+.evergarden-paper-options button:focus-visible {
+  outline: 2px solid var(--silk-label);
+  outline-offset: -2px;
+}
+.compact.evergarden-background-demo { padding: 0; }
+.compact .evergarden-background-surface {
+  min-height: 260px;
+  border: 0;
+  border-radius: 0;
+  padding: 28px;
+}
+.compact .evergarden-background-surface h3 { font-size: clamp(32px, 4vw, 46px); }
+@media (max-width: 560px) {
+  .evergarden-background-demo .silk-control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evergarden-background-demo .silk-range-control { grid-column: 1 / -1; }
+}

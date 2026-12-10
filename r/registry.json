@@ -2864,6 +2864,54 @@
           "target": "~/components/ui/svg-border-bottom-card/SOURCES.md"
         }
       ]
+    },
+    {
+      "name": "paper-texture",
+      "type": "registry:ui",
+      "title": "Paper Texture",
+      "description": "Rice paper · Cotton paper · Fine grain",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/paper-texture.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/paper-texture.tsx"
+        },
+        {
+          "path": "components/ui/paper-texture.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-texture.css"
+        },
+        {
+          "path": "components/ui/paper-texture-images.css",
+          "type": "registry:file",
+          "target": "~/components/ui/paper-texture-images.css"
+        }
+      ]
+    },
+    {
+      "name": "sunlight-shadows",
+      "type": "registry:ui",
+      "title": "Sunlight Shadows",
+      "description": "Evergarden tree shadows · Two layers with a slow sway",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/sunlight-shadows.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/sunlight-shadows.tsx"
+        },
+        {
+          "path": "components/ui/sunlight-shadows.css",
+          "type": "registry:file",
+          "target": "~/components/ui/sunlight-shadows.css"
+        },
+        {
+          "path": "components/ui/sunlight-shadows-images.css",
+          "type": "registry:file",
+          "target": "~/components/ui/sunlight-shadows-images.css"
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,8 @@ The site layout and original documentation interactions are adapted from [Transi
 
 ## Components
 
+- **Paper Texture and Sunlight Shadows** use the original Evergarden paper-mask and tree-shadow PNGs served from its public assets, embedded byte for byte. [Evergarden reference](https://evergarden.day/) · [Component documentation](evergarden-backgrounds.md)
+
 - **Frosted Folder Lookbook** uses the supplied React implementation and four original lookbook prints from Kedhar Components. [Component and photo sources](frosted-folder-lookbook.md#sources)
 
 - **View Transition Theme Toggler:** includes the user-supplied diagonal reveal and combines [Magic UI’s shape reveals](https://magicui.design/docs/components/animated-theme-toggler) and [Jhey’s Blueprint flip](https://codepen.io/jh3y/pen/GRaWZrw), retaining supplied SVGs and [both MIT notices](../components/ui/view-transition-theme-toggler.LICENSE.md).

@@ -1,0 +1,44 @@
+@import "./paper-texture-images.css";
+
+.paper-texture {
+  position: relative;
+  isolation: isolate;
+}
+.paper-texture__layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.paper-texture__layer::before,
+.paper-texture__layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  mask-repeat: repeat;
+  mask-composite: add;
+  mask-size: 1024px 1024px, 720px 720px, 256px 256px;
+}
+.paper-texture__layer::before {
+  background: #000;
+  opacity: calc(var(--paper-texture-strength, 1) * .125);
+  mask-image: var(--paper-mottle-lo), var(--paper-fiber-lo), var(--paper-grain-lo);
+}
+.paper-texture__layer::after {
+  background: #fff;
+  opacity: calc(var(--paper-texture-strength, 1) * .12);
+  mix-blend-mode: soft-light;
+  mask-image: var(--paper-mottle-hi), var(--paper-fiber-hi), var(--paper-grain-hi);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper-texture__layer[data-animated="true"]::before,
+  .paper-texture__layer[data-animated="true"]::after {
+    animation: paper-texture-spread 1.05s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+@keyframes paper-texture-spread {
+  from { clip-path: circle(0% at 50% 88%); }
+  to { clip-path: circle(128% at 50% 88%); }
+}

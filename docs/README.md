@@ -23,10 +23,10 @@
 | Cards & Profiles | [Border Card](border-card.md) · [Customize Card](customize-card.md) · [Soft Card](soft-card.md) · [Texture Card](texture-card.md) · [Profile Receipt / Career Receipt](paper-craft.md) |
 | Gallery & Media | [Gallery Folder](gallery-folder.md) · [Frosted Folder Lookbook](frosted-folder-lookbook.md) · [Zoom Gallery](zoom-gallery.md) · [Image Compare](image-compare.md) · [Carousel](carousel.md) · [Now Playing](sound.md) |
 | Books & Shelves | [Paper Book](paper-craft.md) · [Sketchbook](sketchbook.md) · [Leaf Book](leaf-book.md) · [Bookshelf / CD Shelf](shelves.md) · [Coverflow CD Shelf](coverflow-cd-shelf.md) |
-| Background · Animated | [Silk](silk.md) |
+| Background · Animated | [Silk](silk.md) · [Sunlight Shadows](evergarden-backgrounds.md) |
 | Background · Pattern | [Texture Overlay](texture-overlay.md) · [Fan Pattern](fan-pattern.md) |
 | Background · Noise | [Background Image Texture](bg-image-texture.md) · [Zed Noise](zed-noise.md) · [Noise](noise.md) · [Arc Noise](arc-noise.md) |
-| Background · Paper / Glass | [SVG Paper / Laper Paper / Black Paper](paper-backgrounds.md) · [Fluted Glass](fluted-glass.md) |
+| Background · Paper / Glass | [SVG Paper / Laper Paper / Black Paper](paper-backgrounds.md) · [Fluted Glass](fluted-glass.md) · [Paper Texture](evergarden-backgrounds.md) |
 | Cursor | [Pixel Cat](pixel-cat.md) · [Eye Tracker](eye-tracker.md) · [Curly Cursor](curly-cursor.md) · [Mouse Tail GSAP / Mouse Tail](mouse-tails.md) |
 | Stickers & Badges | [Sticker Forge](sticker-forge.md) · [Metal Badge](metal-badge.md)（[代码检查记录](metal-badge-review.md)） |
 | Mockup | [Glass Phone Mockup](glass-phone-mockup.md) · [Glass Pad Mockup](glass-pad-mockup.md) · [Safari](safari.md) · [iPhone](iphone.md) · [Pad](pad.md) |

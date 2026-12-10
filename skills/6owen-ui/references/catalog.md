@@ -79,6 +79,8 @@ Each entry gives the registry ID, the named React export, and a short descriptio
 - `laper-paper` → `LaperPaper` — Original paper image · Multiply blend
 - `black-paper` → `BlackPaper` — Rough black paper · Original SVG lighting
 - `fluted-glass` → `FlutedGlass` — Frosted glass · Fluted, cross, diamond and rings
+- `paper-texture` → `PaperTexture` — Rice paper · Cotton paper · Fine grain
+- `sunlight-shadows` → `SunlightShadows` — Evergarden tree shadows · Two layers with a slow sway
 
 ## Cursor
 

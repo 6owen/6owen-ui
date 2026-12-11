@@ -4,11 +4,12 @@ Each entry gives the registry ID, the named React export, and a short descriptio
 
 ## Template
 
-- `boai-agent-template` → `BoaiAgentTemplate` — Soft application shell · Unified components · Light & dark
-- `tonal-workspace-template` → `TonalWorkspaceTemplate` — BoAI workspace layout with shadcn/ui controls and VS Code color tokens
 - `template-landing-page` → `TemplateLandingPage` — Complete marketing page · Chat demos · Local imagery · Responsive navigation
 - `studio-landing-template` → `StudioLandingTemplate` — Screenwriting studio · Film reel · Interactive workspaces and field guides
 - `zedlike-template` → `DeckSite` — Bilingual landing page · Interactive preview · Documentation and release notes
+- `winkfold-template` → `WinkfoldTemplate` — Original Winkfold landing page · Draggable avatars · Light & dark · Three compact subpages
+- `boai-agent-template` → `BoaiAgentTemplate` — Soft application shell · Unified components · Light & dark
+- `tonal-workspace-template` → `TonalWorkspaceTemplate` — BoAI workspace layout with shadcn/ui controls and VS Code color tokens
 
 ## Page Sections
 

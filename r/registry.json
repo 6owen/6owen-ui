@@ -3086,6 +3086,245 @@
           "target": "~/components/ui/sunlight-shadows-images.css"
         }
       ]
+    },
+    {
+      "name": "winkfold-template",
+      "type": "registry:block",
+      "title": "Winkfold Landing Template",
+      "description": "Original Winkfold landing page · Draggable avatars · Light & dark · Three compact subpages",
+      "dependencies": [
+        "matter-js@0.20.0",
+        "@types/matter-js@0.20.2",
+        "next-themes@0.4.6",
+        "@winkfold/avatars@2.0.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/winkfold-template.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/CAVEAT-LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/CAVEAT-LICENSE.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/INTER-LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/INTER-LICENSE.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/LICENSE.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/NOTICE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/NOTICE.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/QUICKSAND-LICENSE.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/QUICKSAND-LICENSE.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/app/docs/docs.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/app/docs/docs.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/app/globals.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/app/globals.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/app/library/library.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/app/library/library.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/app/sponsor/sponsor.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/app/sponsor/sponsor.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/avatars.json",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/avatars.json"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/blur-text.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/blur-text.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/code-block.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/code-block.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/code-block.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/code-block.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/docs-demos.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/docs-demos.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/garden-illustration.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/garden-illustration.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/hero.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/hero.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/hero.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/hero.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/icons.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/icons.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/install-command.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/install-command.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/link-arrow.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/link-arrow.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/physics-field.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/physics-field.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/physics-field.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/physics-field.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/site-nav.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/site-nav.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/site-nav.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/site-nav.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/sponsor-garden-footer.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/sponsor-garden-footer.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/sponsor-pill.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/sponsor-pill.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/components/sponsor-pill.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/components/sponsor-pill.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/fonts.css",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/fonts.css"
+        },
+        {
+          "path": "components/ui/winkfold-template/garden-art.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/garden-art.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/home.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/home.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/avatar-api.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/avatar-api.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/avatar-packs.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/avatar-packs.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/clipboard.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/clipboard.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/github.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/github.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/highlight.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/highlight.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/motion.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/motion.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/physics-simulation.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/physics-simulation.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/title-sponsor.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/title-sponsor.ts"
+        },
+        {
+          "path": "components/ui/winkfold-template/navigation.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/navigation.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/pages.tsx",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/pages.tsx"
+        },
+        {
+          "path": "components/ui/winkfold-template/source-snapshot.json",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/source-snapshot.json"
+        },
+        {
+          "path": "components/ui/winkfold-template/SOURCES.md",
+          "type": "registry:file",
+          "target": "~/components/ui/winkfold-template/SOURCES.md"
+        },
+        {
+          "path": "components/ui/winkfold-template/lib/lru-cache.ts",
+          "type": "registry:ui",
+          "target": "~/components/ui/winkfold-template/lib/lru-cache.ts"
+        }
+      ]
     }
   ]
 }

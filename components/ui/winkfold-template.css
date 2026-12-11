@@ -1,0 +1,12 @@
+/* Original Winkfold styles. No Tailwind reset: preserve the upstream document. */
+@import "./winkfold-template/fonts.css";
+@import "./winkfold-template/app/globals.css";
+@import "./winkfold-template/components/site-nav.css";
+@import "./winkfold-template/components/hero.css";
+@import "./winkfold-template/components/physics-field.css";
+@import "./winkfold-template/components/sponsor-pill.css";
+@import "./winkfold-template/app/docs/docs.css";
+@import "./winkfold-template/app/library/library.css";
+@import "./winkfold-template/app/sponsor/sponsor.css";
+@import "./winkfold-template/components/code-block.css";
+@import "@winkfold/avatars/styles.css";

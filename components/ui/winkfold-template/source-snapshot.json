@@ -1,0 +1,156 @@
+{
+  "repository": "https://github.com/AdityaKodez/winkfold",
+  "commit": "3cfce6d251f89aa89d53b4282b69262babbe5ae2",
+  "files": [
+    {
+      "source": "components/hero.tsx",
+      "target": "components/ui/winkfold-template/components/hero.tsx",
+      "sha256": "a2244372a5841f7d5ac43d9053ad819122041e65085e86d4074b0fffc10c2ad9"
+    },
+    {
+      "source": "components/hero.css",
+      "target": "components/ui/winkfold-template/components/hero.css",
+      "sha256": "efe74988238504bf9d300ecce077e6511faa243da8e6a3f46325105760829bad"
+    },
+    {
+      "source": "components/site-nav.tsx",
+      "target": "components/ui/winkfold-template/components/site-nav.tsx",
+      "sha256": "59f1c1ca4228a64399e7aee46993483bfd874b6d3572056c13fc4e3eb1aff547"
+    },
+    {
+      "source": "components/site-nav.css",
+      "target": "components/ui/winkfold-template/components/site-nav.css",
+      "sha256": "c6f90f183ae63c4b3a5d17a8b76f72a39b31211130f1d8c91b183e744c27ae73"
+    },
+    {
+      "source": "components/blur-text.tsx",
+      "target": "components/ui/winkfold-template/components/blur-text.tsx",
+      "sha256": "aa0917a6579086209db50fdc939afe2d8c94fc945638b85f6b4d9fd03ae6a752"
+    },
+    {
+      "source": "components/install-command.tsx",
+      "target": "components/ui/winkfold-template/components/install-command.tsx",
+      "sha256": "deed80049a45cdc3241e8f8904f8b9066029080ee911657ce9235b8e26b5cf80"
+    },
+    {
+      "source": "components/physics-field.tsx",
+      "target": "components/ui/winkfold-template/components/physics-field.tsx",
+      "sha256": "25cc5e60ad8f1cb097bf914be93d4b1f31c0b981cfa3ca977e7247dae640c12e"
+    },
+    {
+      "source": "components/physics-field.css",
+      "target": "components/ui/winkfold-template/components/physics-field.css",
+      "sha256": "5a6eb7bd5277debbf0a8914e61139e935e34625e19ac097475f1b83b0efa1664"
+    },
+    {
+      "source": "components/sponsor-pill.tsx",
+      "target": "components/ui/winkfold-template/components/sponsor-pill.tsx",
+      "sha256": "5a648c8265912e7fe873f48d24dcc32c96f79c476fa88fbc380c0786d661339a"
+    },
+    {
+      "source": "components/sponsor-pill.css",
+      "target": "components/ui/winkfold-template/components/sponsor-pill.css",
+      "sha256": "e142fee3803df6888e34eeed2fc9e98a43332aefca931df21bb5d7fedf8c2cbd"
+    },
+    {
+      "source": "components/icons.tsx",
+      "target": "components/ui/winkfold-template/components/icons.tsx",
+      "sha256": "a9480b3859a441b939b28a5eb3bf57ae92d511d6de236980bc8146ac825c7c2e"
+    },
+    {
+      "source": "components/code-block.tsx",
+      "target": "components/ui/winkfold-template/components/code-block.tsx",
+      "sha256": "1189d40def54349cfdd470223bdc816c9b06ed89e6469e175131cea4578e4fc9"
+    },
+    {
+      "source": "components/code-block.css",
+      "target": "components/ui/winkfold-template/components/code-block.css",
+      "sha256": "d5cbe35a22c03f6b5f606ad363a93e20f2173a32510536bb46108e785f605484"
+    },
+    {
+      "source": "components/docs-demos.tsx",
+      "target": "components/ui/winkfold-template/components/docs-demos.tsx",
+      "sha256": "d9098918dc222d5f68bb1ec8234e834f32be189310d718b638a87197ce55746d"
+    },
+    {
+      "source": "components/garden-illustration.tsx",
+      "target": "components/ui/winkfold-template/components/garden-illustration.tsx",
+      "sha256": "1fa6b13bd18f05104769c910e521aa6672faa1ad865eca38e140a3c8f80dad1a"
+    },
+    {
+      "source": "components/sponsor-garden-footer.tsx",
+      "target": "components/ui/winkfold-template/components/sponsor-garden-footer.tsx",
+      "sha256": "a3a7462635e7882c8b8c1d66ba014e4ad0e06132d6116d027b18fcba78fb2fa2"
+    },
+    {
+      "source": "components/link-arrow.tsx",
+      "target": "components/ui/winkfold-template/components/link-arrow.tsx",
+      "sha256": "c8a24b27b1e3ba32571db9647415b852003bd3cdd7c6cfeea7588fe3e21ac866"
+    },
+    {
+      "source": "lib/motion.ts",
+      "target": "components/ui/winkfold-template/lib/motion.ts",
+      "sha256": "2d4becb84f2c7b0c0575592aee7afd09cce943937d2d385c989125c4f36d3eee"
+    },
+    {
+      "source": "lib/physics-simulation.ts",
+      "target": "components/ui/winkfold-template/lib/physics-simulation.ts",
+      "sha256": "3100ccc860d0ba75f09ff520ef52ce7d1773a6fa51a397ea78945cd3e0a0e1ad"
+    },
+    {
+      "source": "lib/clipboard.ts",
+      "target": "components/ui/winkfold-template/lib/clipboard.ts",
+      "sha256": "83ce5ca4dc71d97af841f9cdad8baa014a68f01adc34aad00a8f08016b6e3743"
+    },
+    {
+      "source": "lib/github.ts",
+      "target": "components/ui/winkfold-template/lib/github.ts",
+      "sha256": "01e99b8dbd051e5133ce8691f309759148269a5a0a51c996326e79453a2fa095"
+    },
+    {
+      "source": "lib/highlight.ts",
+      "target": "components/ui/winkfold-template/lib/highlight.ts",
+      "sha256": "aaff4cf27ef8cc3df36ad890ff0038876440e336f6245ed3d9244f4fa0c21e66"
+    },
+    {
+      "source": "lib/title-sponsor.ts",
+      "target": "components/ui/winkfold-template/lib/title-sponsor.ts",
+      "sha256": "0651e27a6b0f7d7babdb0e0e23245dc7b73746d70c8126a2b7c9204d715bcf29"
+    },
+    {
+      "source": "lib/avatar-packs.ts",
+      "target": "components/ui/winkfold-template/lib/avatar-packs.ts",
+      "sha256": "d4e6e2b534731d0285f3aba6e90a54812abe2bfdb1935f7b6f204443904c4925"
+    },
+    {
+      "source": "lib/avatar-api.ts",
+      "target": "components/ui/winkfold-template/lib/avatar-api.ts",
+      "sha256": "cff265b970af766270d35fc39f346152418f2ccb872b37ff3317bf7d642166ed"
+    },
+    {
+      "source": "app/globals.css",
+      "target": "components/ui/winkfold-template/app/globals.css",
+      "sha256": "b1cb6a33213373fab2f8bc9daeff9edd7fc12b4b01e005b982725b3f50f33f68"
+    },
+    {
+      "source": "app/docs/docs.css",
+      "target": "components/ui/winkfold-template/app/docs/docs.css",
+      "sha256": "25f22e217d8ed440b8540e95240721a4707d82b648e4d0a84bfc3efccf42e54f"
+    },
+    {
+      "source": "app/library/library.css",
+      "target": "components/ui/winkfold-template/app/library/library.css",
+      "sha256": "6c22274541ca3b642425dc3f5a7f1e53632207c1d60a4329f9bec69f6447e83d"
+    },
+    {
+      "source": "app/sponsor/sponsor.css",
+      "target": "components/ui/winkfold-template/app/sponsor/sponsor.css",
+      "sha256": "f74a20a2f65c83aa0d218e5070acb8e1149c2091e85fd108a6686ddbca37771a"
+    },
+    {
+      "source": "lib/lru-cache.ts",
+      "target": "components/ui/winkfold-template/lib/lru-cache.ts",
+      "sha256": "a6560259811df3e0cec1c286d1f84d9ec689467cb32e661b15dff6908a483193"
+    }
+  ]
+}

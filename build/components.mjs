@@ -57,7 +57,7 @@ for (const [index, item] of catalog.entries()) {
   for (const alias of item.aliases || []) aliases[alias] = item.id
   const cssPath = `assets/components/${item.id}.css`
   execFileSync(process.execPath, ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', '-', '-o', cssPath, '--minify'], {
-    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@source not "./components/ui/template-landing-page";\n@source not "./components/ui/studio-landing-template";\n@source not "./components/ui/brickyard-footer";\n@source not "./components/ui/distortion-footer";\n@source not "./components/ui/frosted-folder-lookbook*";\n@import "./${item.previewStylesheet || item.stylesheet}";\n`,
+    input: `@import "tailwindcss" source("./components");\n@source not "./components/ui/pixel-cat";\n@source not "./components/ui/sticker-forge";\n@source not "./components/ui/metal-badge";\n@source not "./components/ui/template-landing-page";\n@source not "./components/ui/winkfold-template";\n@source not "./components/ui/studio-landing-template";\n@source not "./components/ui/brickyard-footer";\n@source not "./components/ui/distortion-footer";\n@source not "./components/ui/frosted-folder-lookbook*";\n@import "./${item.previewStylesheet || item.stylesheet}";\n`,
     stdio: ['pipe', 'inherit', 'inherit'],
   })
   await writeFile(cssPath, externalizeMedia(await readFile(cssPath, 'utf8')))
@@ -119,6 +119,8 @@ const categoryOrder = [
 ]
 // Keep the original catalog sequence for the Newest/Oldest sort options.
 const cardsByCategory = Map.groupBy(catalog.map((item, index) => ({ ...item, sequence: index + 1 })), item => item.category)
+cardsByCategory.get('Template')?.sort((a, b) =>
+  Number(b.subcategory === 'Landing Page') - Number(a.subcategory === 'Landing Page'))
 const categories = [...new Set([...categoryOrder, ...cardsByCategory.keys()])].filter(category => cardsByCategory.has(category))
 const displayCatalog = categories.flatMap(category => cardsByCategory.get(category))
 const skillReference = [
@@ -158,9 +160,19 @@ for (const page of ['index.html', 'detail.html']) {
     const filterLabels = [categories[0], 'All', ...categories.slice(1)]
     const filters = filterLabels.map(category => `<button type="button" class="cards-filter" data-filter="${escape(categoryId(category))}" data-active="${category === 'All'}" role="tab" aria-selected="${category === 'All'}"><span class="cards-filter-label">${escape(category)}</span></button>`).join('\n        ')
     html = html.replace(/(<div class="cards-filters"[^>]*>)[\s\S]*?(<\/div>)/, (_, open, close) => open + '\n        ' + filters + '\n      ' + close)
-    const subcategories = [...new Set(catalog.filter(item => item.category === 'Background').map(item => item.subcategory).filter(Boolean))]
-    const subfilters = ['All backgrounds', ...subcategories].map((label, index) => `<button type="button" class="cards-subfilter" data-subfilter="${index === 0 ? 'all' : escape(categoryId(label))}" aria-pressed="${index === 0}">${escape(label)}</button>`).join('\n      ')
-    html = html.replace(/<!-- catalog-subfilters:start -->[\s\S]*?<!-- catalog-subfilters:end -->/, `<!-- catalog-subfilters:start -->\n    <div class="cards-subfilters" id="background-filters" role="group" aria-label="Background type" hidden>\n      ${subfilters}\n    </div>\n    <!-- catalog-subfilters:end -->`)
+    const subfilterGroups = [
+      { category: 'Template', all: 'All templates' },
+      { category: 'Background', all: 'All backgrounds' },
+    ].map(({ category, all }) => {
+      const key = categoryId(category)
+      const subcategories = [...new Set((cardsByCategory.get(category) || []).map(item => item.subcategory).filter(Boolean))]
+      if (!subcategories.length) return ''
+      const buttons = [all, ...subcategories].map((label, index) =>
+        `<button type="button" class="cards-subfilter" data-subfilter="${index === 0 ? 'all' : escape(categoryId(label))}" aria-pressed="${index === 0}">${escape(label)}</button>`
+      ).join('\n      ')
+      return `    <div class="cards-subfilters" id="${key}-filters" data-subfilters-for="${key}" role="group" aria-label="${escape(category)} type" hidden>\n      ${buttons}\n    </div>`
+    }).filter(Boolean).join('\n')
+    html = html.replace(/<!-- catalog-subfilters:start -->[\s\S]*?<!-- catalog-subfilters:end -->/, `<!-- catalog-subfilters:start -->\n${subfilterGroups}\n    <!-- catalog-subfilters:end -->`)
   }
   if (page === 'detail.html') {
     html = html.replace(/(<h1 class="detail-title" id="detail-title">)[\s\S]*?(<\/h1>)/, (_, open, close) => open + escape(displayCatalog[0].title) + close)

@@ -1,4 +1,0 @@
-.template-landing-preview { width: 100%; height: min(900px, 85vh); min-height: 560px; overflow: hidden; background: #fafaf8; border-radius: 12px; }
-.template-landing-preview iframe { display: block; width: 100%; height: 100%; border: 0; background: #fafaf8; }
-.template-landing-preview[data-compact="true"] { position: relative; height: 280px; min-height: 0; border-radius: 0; }
-.template-landing-preview[data-compact="true"] iframe { width: 1440px; height: 1050px; transform: scale(var(--template-preview-scale)); transform-origin: top left; pointer-events: none; }

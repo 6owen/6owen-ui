@@ -2,7 +2,7 @@
 
 The [Magic UI Safari component](https://magicui.design/docs/components/safari) is copied from [upstream source](https://github.com/magicuidesign/magicui/blob/efe76fc5755eca1142dd4f74c1d6f0ace2887e3c/apps/www/registry/magicui/safari.tsx) at revision `efe76fc5755eca1142dd4f74c1d6f0ace2887e3c`. The component is distributed under the included [MIT license](../components/ui/safari/LICENSE.md).
 
-Preview: [`detail.html?t=safari`](../detail.html?t=safari). Install from [`r/safari.json`](../r/safari.json).
+Preview: [`detail.html?t=safari`](https://6owen-ui.netlify.app/detail.html?t=safari). Install from [`r/safari.json`](https://6owen-ui.netlify.app/r/safari.json).
 
 ```tsx
 import { Safari } from "@/components/ui/safari"

@@ -9,7 +9,7 @@ npm ci
 npm run build:site
 ```
 
-`build:site` 重建组件和设计系统，再生成 `dist/`：包含首页、组件详情、设计系统、资源、registry 和文档。开发文件及继承的上游 demo、账户和支付页面不会进入发布目录。本地预览流程见[本地开发](development.md)。
+`build:site` 和 `build` 使用同一构建入口。只发布生成的 `dist/`，其中包含首页、组件详情、设计系统、资源、`r/` 安装包、`.well-known/skills/` 和文档。开发文件及继承的上游 demo、账户和支付页面不会进入发布目录。本地预览流程见[本地开发](development.md)。
 
 ## Netlify
 

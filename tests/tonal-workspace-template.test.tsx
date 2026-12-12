@@ -8,8 +8,8 @@ import { TonalWorkspaceTemplate, TonalWorkspaceShell, TonalWorkspaceSidebar, Ton
 HTMLElement.prototype.scrollTo = function () {}
 afterEach(cleanup)
 async function choose(user: ReturnType<typeof userEvent.setup>, label: string, option: string) {
-  await user.click(screen.getByRole('combobox', { name: label, exact: true }))
-  await user.click(await screen.findByRole('option', { name: option, exact: true }))
+  await user.click(screen.getByRole('combobox', { name: label }))
+  await user.click(await screen.findByRole('option', { name: option }))
 }
 
 test('shared shell preserves host slots, dimensions and scoped VS Code appearance', () => {
@@ -56,7 +56,7 @@ test('controlled appearance requests changes and waits for host values', async (
   const modes: string[] = []
   const view = render(<TonalWorkspaceTemplate initialPage="settings" palette="vscode" theme="light" onThemeChange={value => modes.push(value)}/>)
   assert.equal(screen.queryByRole('combobox', { name: '颜色主题' }), null)
-  assert.ok(within(screen.getByRole('heading', { name: '外观', exact: true }).closest('[data-slot=card]') as HTMLElement).getByText('VS Code', { exact: true }))
+  assert.ok(within(screen.getByRole('heading', { name: '外观' }).closest('[data-slot=card]') as HTMLElement).getByText('VS Code', { exact: true }))
   await choose(user, '显示模式', '深色')
   assert.deepEqual(modes, ['dark'])
   const root = view.container.querySelector<HTMLElement>('.tonal-theme')!
@@ -65,7 +65,7 @@ test('controlled appearance requests changes and waits for host values', async (
   view.rerender(<TonalWorkspaceTemplate initialPage="settings" palette="vscode" theme="dark"/>)
   assert.equal(root.dataset.tonalPalette, 'vscode')
   assert.equal(root.dataset.tonalAppearance, 'dark')
-  assert.ok(screen.getByRole('combobox', { name: '显示模式', exact: true }).textContent?.includes('深色'))
+  assert.ok(screen.getByRole('combobox', { name: '显示模式' }).textContent?.includes('深色'))
 })
 
 test('Dashboard integrates appearance, controls and tokens with workspace navigation', async () => {
@@ -75,11 +75,11 @@ test('Dashboard integrates appearance, controls and tokens with workspace naviga
   const sections = () => within(screen.getByRole('navigation', { name: 'Dashboard 分区' }))
   assert.equal(rail.getByRole('button', { name: 'Dashboard' }).getAttribute('aria-current'), 'page')
   assert.equal(screen.queryByRole('group', { name: 'Preview content' }), null)
-  assert.ok(screen.getByRole('region', { name: 'Dashboard', exact: true }))
+  assert.ok(screen.getByRole('region', { name: 'Dashboard' }))
   await choose(user, 'Dashboard 显示模式', '明亮')
   assert.equal(view.container.querySelector<HTMLElement>('.tonal-theme')!.dataset.tonalAppearance, 'light')
-  await user.click(sections().getByRole('button', { name: '控件', exact: true }))
-  const name = screen.getByRole('textbox', { name: '工作空间名称', exact: true }) as HTMLInputElement
+  await user.click(sections().getByRole('button', { name: '控件' }))
+  const name = screen.getByRole('textbox', { name: '工作空间名称' }) as HTMLInputElement
   await user.clear(name)
   await user.type(name, 'My workspace')
   await choose(user, '分类', '研究')
@@ -87,15 +87,15 @@ test('Dashboard integrates appearance, controls and tokens with workspace naviga
   const dialog = screen.getByRole('dialog', { name: '编辑备注' })
   await user.click(within(dialog).getByRole('button', { name: '保存备注' }))
   await waitFor(() => assert.ok(screen.getByText('备注已保存')))
-  await user.click(sections().getByRole('button', { name: '颜色 Token', exact: true }))
+  await user.click(sections().getByRole('button', { name: '颜色 Token' }))
   assert.ok(screen.getByRole('heading', { name: '语义 Token' }))
   assert.ok(screen.getByRole('heading', { name: '颜色色阶' }))
-  await user.click(rail.getByRole('button', { name: '会话', exact: true }))
+  await user.click(rail.getByRole('button', { name: '会话' }))
   await user.type(screen.getByRole('textbox', { name: '消息' }), 'Keep this dashboard draft')
-  await user.click(rail.getByRole('button', { name: 'Dashboard', exact: true }))
+  await user.click(rail.getByRole('button', { name: 'Dashboard' }))
   assert.ok(screen.getByRole('heading', { name: '语义 Token' }))
-  await user.click(sections().getByRole('button', { name: '控件', exact: true }))
-  assert.equal((screen.getByRole('textbox', { name: '工作空间名称', exact: true }) as HTMLInputElement).value, 'My workspace')
+  await user.click(sections().getByRole('button', { name: '控件' }))
+  assert.equal((screen.getByRole('textbox', { name: '工作空间名称' }) as HTMLInputElement).value, 'My workspace')
   assert.ok(screen.getByRole('combobox', { name: '分类' }).textContent?.includes('研究'))
   await user.click(screen.getByRole('button', { name: '后退' }))
   assert.equal((screen.getByRole('textbox', { name: '消息' }) as HTMLTextAreaElement).value, 'Keep this dashboard draft')
@@ -107,12 +107,12 @@ test('Dashboard exports both modes and provides a CSS dialog when clipboard acce
   try {
     navigator.clipboard.writeText = async () => { throw new Error('Clipboard unavailable') }
     render(<TonalWorkspaceTemplate initialPage="dashboard"/>)
-    await user.click(screen.getByRole('button', { name: '复制主题', exact: true }))
+    await user.click(screen.getByRole('button', { name: '复制主题' }))
     const dialog = screen.getByRole('dialog', { name: '主题 CSS' })
     assert.equal((within(dialog).getByRole('textbox', { name: '主题 CSS' }) as HTMLTextAreaElement).value, getTonalThemeCss())
     await user.click(within(dialog).getByRole('button', { name: '关闭弹窗' }))
     navigator.clipboard.writeText = originalWrite
-    await user.click(screen.getByRole('button', { name: '复制主题', exact: true }))
+    await user.click(screen.getByRole('button', { name: '复制主题' }))
     await waitFor(() => assert.ok(screen.getByText('主题 CSS 已复制')))
     assert.equal(await navigator.clipboard.readText(), getTonalThemeCss())
   } finally {
@@ -123,7 +123,7 @@ test('Dashboard exports both modes and provides a CSS dialog when clipboard acce
 test('shadcn Dropdown Menu exposes actions and Sonner reports their result', async () => {
   const user = userEvent.setup()
   const view = render(<TonalWorkspaceTemplate initialPage="dashboard"/>)
-  await user.click(within(screen.getByRole('navigation', { name: 'Dashboard 分区' })).getByRole('button', { name: '控件', exact: true }))
+  await user.click(within(screen.getByRole('navigation', { name: 'Dashboard 分区' })).getByRole('button', { name: '控件' }))
   await user.click(screen.getByRole('button', { name: '更多操作' }))
   assert.ok(screen.getByRole('menu'))
   await user.click(screen.getByRole('menuitem', { name: '归档' }))

@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server'
 import { act, cleanup, render } from '@testing-library/react'
 import { StickerForge, type StickerForgeHandle, type StickerSource } from '../components/ui/sticker-forge'
 import { sanitizeSvgMarkup, createExteriorAlphaMask } from '../components/ui/sticker-forge/source'
-import { requests } from './sticker-forge-runtime.mock'
+import { requests } from './mocks/sticker-forge-runtime'
 
 const source: StickerSource = { type: 'text', text: 'PEEL ME' }
 const flush = () => act(async () => { await Promise.resolve() })

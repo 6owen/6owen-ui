@@ -1,6 +1,6 @@
 # Pixel Cat
 
-A configurable pixel cat for React 19, ported from [the upstream project by 0xdhrv](../components/ui/pixel-cat/SOURCES.md). It follows the pointer, reacts to touch, grooms, naps and speaks in little bubbles. Category: **Cursor**. [Preview](../detail.html?t=pixel-cat) · [Registry](../r/pixel-cat.json).
+A configurable pixel cat for React 19, ported from [the upstream project by 0xdhrv](../components/ui/pixel-cat/SOURCES.md). It follows the pointer, reacts to touch, grooms, naps and speaks in little bubbles. Category: **Cursor**. [Preview](https://6owen-ui.netlify.app/detail.html?t=pixel-cat) · [Registry](https://6owen-ui.netlify.app/r/pixel-cat.json).
 
 ```tsx
 "use client"

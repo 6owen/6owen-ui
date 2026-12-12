@@ -1,26 +1,25 @@
+import { mediaQueries } from './mocks/media-query'
+import { probe } from './mocks/distortion-effect'
 import { test, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { DistortionFooter, DistortionTextPanel } from '../components/ui/distortion-footer'
 import { updateDistortionField } from '../components/ui/distortion-footer/field'
 
-type Instance = { options: { text: string; textColor: string; paused: boolean }; destroyed: number; paused: boolean[] }
-let probe: { instances: Instance[]; fail: boolean }
-const listeners = new Set<() => void>()
+let media: ReturnType<typeof mediaQueries>
 const originalMedia = window.matchMedia
 let dark = false
 beforeEach(() => {
-  probe = { instances: [], fail: false }; dark = false
-  Object.assign(globalThis, { distortionProbe: probe })
-  window.matchMedia = query => ({ media: query, get matches() { return dark },
-    addEventListener: (_type: string, fn: () => void) => listeners.add(fn),
-    removeEventListener: (_type: string, fn: () => void) => listeners.delete(fn),
-  }) as MediaQueryList
+  probe.instances.length = 0
+  probe.fail = false
+  dark = false
+  media = mediaQueries(() => dark)
+  window.matchMedia = media.matchMedia
 })
 afterEach(() => {
   cleanup()
   for (const instance of probe.instances) assert.equal(instance.destroyed, 1, 'every effect must be destroyed exactly once')
-  assert.equal(listeners.size, 0, 'theme listeners must be removed')
+  assert.equal(media.size, 0, 'theme listeners must be removed')
   window.matchMedia = originalMedia
 })
 const flush = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)) }) }
@@ -56,7 +55,7 @@ test('theme changes remain local, repaint the panel and track the system prefere
   assert.equal(probe.instances.at(-1)!.options.textColor, '#ffffff')
   assert.equal(document.documentElement.getAttribute('data-theme'), rootTheme)
   fireEvent.click(view.getByRole('button', { name: 'System theme' }))
-  act(() => { dark = true; for (const listener of listeners) listener() })
+  act(() => { dark = true; media.change() })
   await flush()
   assert.equal(view.getByRole('contentinfo').getAttribute('data-theme'), 'dark')
   assert.equal(view.getByRole('button', { name: 'System theme' }).getAttribute('aria-pressed'), 'true')

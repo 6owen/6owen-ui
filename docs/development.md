@@ -2,61 +2,58 @@
 
 [返回文档索引](README.md)
 
-## 启动预览
+## 启动
 
-准备 Node.js 24（见 [`.node-version`](../.node-version)）、npm 和 Python 3。当前开发服务器使用 Python 的静态文件服务。
+使用 [Node.js 24](../.node-version) 和 npm。在仓库根目录运行以下命令。
 
 ```sh
-git clone https://github.com/6owen/6owen-ui.git
-cd 6owen-ui
 npm ci
-npm run build
 npm run dev
 ```
 
-打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。组件详情示例为 `/detail.html?t=soft-button`，设计系统入口为 `/design-systems.html`。
+首次构建完成后，打开 [首页](http://127.0.0.1:4173/)、[Soft Button](http://127.0.0.1:4173/detail.html?t=soft-button) 或 [设计系统](http://127.0.0.1:4173/design-systems.html)。可用 `PORT=4174 npm run dev` 更换端口。
 
-`npm run dev` 只启动静态服务器，不监听源码变化。修改组件或设计系统源文件后，重新运行 `npm run build`，再刷新浏览器。
+开发服务只提供 `dist/`。修改组件、站点、目录数据或素材后，等终端提示构建完成，再刷新页面。编译出错时保留上一次成功的站点，修复源码后会自动重试。
 
-## 目录与生成关系
+## 在哪里改
 
-| 位置 | 用途 |
+| 位置 | 维护内容 |
 | --- | --- |
-| [`components/catalog.json`](../components/catalog.json) | 组件分类、来源、预览、依赖、用法与 registry 文件清单 |
-| [`components/ui/`](../components/ui/) | 可安装的 React 组件、样式与来源说明 |
-| [`components/preview/`](../components/preview/) | 组件演示、交互设置与隔离挂载 |
-| [`components/site/`](../components/site/) | 站点 Brickyard 页脚、共享链接配置及延迟加载入口 |
-| [`design-systems/`](../design-systems/) | 设计系统 catalog、DESIGN.md、Prompt 和预览源码 |
-| [`build/`](../build/) | 组件、设计系统和静态站构建脚本，以及专项检查 |
-| [`assets/components/`](../assets/components/) / [`r/`](../r/) | 构建生成的预览资源与 shadcn registry 条目 |
-| [`docs/`](./) | 组件使用说明、设计系统、来源与开发文档 |
-| `dist/` | `npm run build:site` 生成的静态部署产物 |
+| [components/ui](../components/ui/) | 可安装的 React 组件、局部样式、素材和许可 |
+| [components/preview](../components/preview/) | 演示控件、按需加载、Shadow DOM 和弹出层。整页预览在 [templates](../components/preview/templates/) |
+| [components/catalog.json](../components/catalog.json) | 组件 ID、旧链接别名、分类、示例、预览入口、依赖与安装文件清单 |
+| [templates/deckclip](../templates/deckclip/) | ZedLike 独立 Next.js 项目，包含自己的依赖与构建配置 |
+| [site](../site/) | `pages/` 放 HTML 模板，`scripts/` 和 `styles/` 放浏览器交互与样式，`footer/` 放共享页脚，`design-systems/` 放设计系统界面 |
+| [design-systems](../design-systems/) | [设计系统](design-systems.md)目录、DESIGN.md、PROMPT.md 和示例页面 |
+| [assets](../assets/) | 站点标识、字体与预览素材 |
+| [build](../build/) | [站点构建](../build/site.mjs)、[目录与安装包](../build/catalog.mjs)、[预览编译](../build/previews.mjs)和页面渲染 |
+| [tests](../tests/) | 组件行为、预览生命周期、安装文件与站点交互测试 |
+| [docs](./) | 使用指南、开发说明与[来源记录](credits.md) |
 
-[`cli/`](../cli/)、[`cli-legacy/`](../cli-legacy/)、[`refine/`](../refine/) 和上游 transition 示例保留为参考资料；当前组件库由 `components/catalog.json` 驱动。
+`dist/` 由构建生成，可以从干净的检出目录重建。HTML、`dist/assets/components/`、`dist/assets/site-footer/` 和 `dist/r/` 无需提交。已发布的 `/detail.html?t=<id>`、`/assets/components/` 和 `/r/<id>.json` 沿用原有地址。本地工具若直接读取文件，请先运行 `npm run build`，再读取 `dist/r/<id>.json`。
 
-## 新增组件或视觉样式
+[Skill 组件索引](../skills/6owen-ui/references/catalog.md)供 GitHub 安装使用，随组件构建同步更新，目录变更时一起提交。上游过渡效果和历史页面见 [legacy](../legacy/)，独立 CLI 和 Refine 仍按各自包的流程维护。
 
-1. 在 `components/ui/` 添加组件、样式与必要的来源和许可说明。CSS 选择器与自定义属性应限制在组件范围内。
-2. 在 `components/preview/` 添加默认导出的 React 预览组件，接受 `{ compact?: boolean }`，并提供对应变体和尺寸的演示。
-3. 在 `components/catalog.json` 注册唯一 `id`、`category`、组件与预览路径、导出名、用法、依赖和 registry 文件。可参考 `soft-button`；应用模板使用 `registry:block`，普通组件默认 `registry:ui`。
-4. 更新对应组件文档、[组件说明](../components/ui/README.md)与[来源记录](credits.md)，再运行构建、类型检查和相关组件的专项检查。
+## 新增组件
 
-构建会为每个样式生成 `detail.html?t=<id>`、源码面板和 `r/<id>.json`。`aliases` 用于保留旧的详情路由。设计系统的添加流程见[设计系统文档](design-systems.md)。
+1. 在 `components/ui/` 添加组件、样式、素材与来源说明。约束 CSS 选择器和自定义属性的作用域。
+2. 在 `components/preview/` 添加默认导出的 React 预览，接受 `{ compact?: boolean }`。首页使用紧凑模式，详情页展示交互和变体。包含全局样式、固定导航或整页滚动的模板用 `previewDocument` 单独预览。
+3. 在 `components/catalog.json` 登记组件。参考 `soft-button` 填写导出名、用法、依赖与安装路径。普通组件默认 `registry:ui`，应用模板用 `registry:block`。重命名时用 `aliases` 保留旧链接。
+4. 更新[组件清单](../components/ui/README.md)、[文档索引](README.md)和[来源记录](credits.md)。在 `tests/` 增加 `*.test.tsx` 或 `*.test.mjs`，运行类型检查和测试，再打开首页与详情试用。
 
-## 常用命令
+## 构建与验证
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run build` | 构建组件与设计系统 |
-| `npm run build:components` | 只构建组件预览、源码资源和 registry |
-| `npm run build:design-systems` | 只构建设计系统 |
-| `npm run build:site` | 重建并整理完整的 `dist/` 静态站 |
-| `npm run check:components` | 组件 TypeScript 检查 |
-| `npm run test:design-systems` | 设计系统生成、导航与交互检查 |
-| `npm run test:preview-loading` | 构建后的预览加载和资源预算检查 |
+| `npm run check:components` | 按根目录 [tsconfig.json](../tsconfig.json) 检查组件、站点和测试的 TypeScript 类型 |
+| `npm test` | 重新构建一次，自动发现并运行全部测试 |
+| `npm run test:site` | 导航、筛选、复制、设计系统、页脚和安装文件 |
+| `npm run test:registry` | 逐个编译安装包，核对源码面板、旧链接及 Skill 索引 |
+| `npm run test:preview-loading` | [预览加载与性能](preview-performance.md)、模板尺寸和资源预算 |
+| `npm run build` 或 `npm run build:site` | 重建完整的 [静态部署目录](deployment.md) |
+| `npm run build:components` | 重建组件页、预览、registry 和 Skill |
+| `npm run build:design-systems` | 重建设计系统页面及资源 |
 
-专项检查以 [`package.json`](../package.json) 的 `test:*` 脚本及各组件文档为准。例如 `npm run test:composer`、`npm run test:shelves`、`npm run test:theme-toggler`。按改动范围执行相关检查；截图展示与文档校验不代替组件交互验证。
+原有 `test:*` 命令保留，也可用 `node tests/run.mjs shelves carousel` 按文件名运行多组测试。依赖发布产物的测试会先构建站点。修改共享样式、页脚或跨页面导航后，使用完整构建核对各页面。
 
-站点页脚使用 `BrickyardFooter`，当前 Library 链接分为 Library / Components 两列，Docs、Project、品牌首页链接、介绍和署名均保留。内容统一维护于 [`components/site/footer-content.json`](../components/site/footer-content.json)。[`build/site-footer.mjs`](../build/site-footer.mjs) 用实际 React 组件生成静态 HTML，再为首页、组件/文档页、设计系统目录和设计系统详情注入共享资源。导航在 JavaScript 加载前即可使用；接近页脚时才加载 React，积木场景继续按组件规则延迟初始化。常规构建命令会同步重建页脚；专项检查为 `npm run test:site-footer`。
-
-预览按组件加载，详情页只初始化选中组件，首页卡片接近视口时才加载。源码、字体和图片分别缓存；具体实现和验证见[预览性能](preview-performance.md)。发布配置见[部署说明](deployment.md)。
+[页脚内容](../site/footer/footer-content.json)和 [React 页脚](../site/footer/footer.tsx)同时用于静态 HTML 和客户端挂载。即使脚本还没有加载，导航链接也可用。交互脚本在页脚接近视口时加载。

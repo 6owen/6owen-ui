@@ -2,7 +2,7 @@
 
 A React component adapted from the user's local `china-university` SchoolMedalPreview. It casts supported SVG artwork into a shallow metallic relief while retaining the original camera, neutral lighting, bevel and material settings.
 
-Preview: [`detail.html?t=metal-badge`](../detail.html?t=metal-badge). Install using the command on the detail page or [`r/metal-badge.json`](../r/metal-badge.json).
+Preview: [`detail.html?t=metal-badge`](https://6owen-ui.netlify.app/detail.html?t=metal-badge). Install using the command on the detail page or [`r/metal-badge.json`](https://6owen-ui.netlify.app/r/metal-badge.json).
 
 ```tsx
 import { useRef } from "react"

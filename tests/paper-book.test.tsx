@@ -1,3 +1,4 @@
+import { mediaQueries } from './mocks/media-query'
 import { afterEach, test } from "node:test"
 import assert from "node:assert/strict"
 import { StrictMode } from "react"
@@ -7,8 +8,7 @@ import { PaperBook, PaperBookContents } from "../components/ui/paper-book"
 Object.defineProperty(globalThis, "SVGElement", { configurable: true, value: window.SVGElement })
 let hostWidth = 960
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => hostWidth })
-window.matchMedia = query => ({ matches: query.includes("prefers-reduced-motion"), media: query,
-  addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => true })
+window.matchMedia = mediaQueries(query => query.includes("prefers-reduced-motion")).matchMedia
 afterEach(cleanup)
 
 const art = { cover: "/cover.png", insideCover: "/inside.png", paper: "/paper.png" }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{title}} — 6owen-ui</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="icon" href="/assets/6owen-mark.svg" type="image/svg+xml" />
+    <script>{{theme}}</script>
+    <link rel="stylesheet" href="/assets/design-systems.css?v={{styleVersion}}" />
+    <script type="module" src="/assets/design-systems.js?v={{scriptVersion}}"></script>
+    {{footerAssets}}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <header class="site-nav">
+        <div class="site-nav-left">
+          {{brand}}
+          <nav class="site-nav-menu" aria-label="Primary">
+            <a class="nav-pill" href="/detail.html">Components</a>
+            <a class="nav-pill" aria-current="page" href="/design-systems.html">Design Systems</a>
+            <a class="nav-pill" href="/detail.html?doc=introduction">Docs</a>
+          </nav>
+        </div>
+        <div class="site-nav-right">
+          <a class="nav-pill" href="https://github.com/6owen/6owen-ui" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">◐</button>
+        </div>
+      </header>
+      <main id="main">{{content}}</main>
+      {{studyFooter}}
+    </div>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

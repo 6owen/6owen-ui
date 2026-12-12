@@ -2,7 +2,7 @@
 
 A static tablet mockup adapted from the frame in your local `tanplate/apps/web/src/components/ui/container-scroll-animation.tsx`. It keeps the dark bezel, inset screen and layered shadow. An empty screen uses `#e5e5e5`. It has no scroll animation or Motion dependency.
 
-Preview: [`detail.html?t=pad`](../detail.html?t=pad). Install from [`r/pad.json`](../r/pad.json).
+Preview: [`detail.html?t=pad`](https://6owen-ui.netlify.app/detail.html?t=pad). Install from [`r/pad.json`](https://6owen-ui.netlify.app/r/pad.json).
 
 ```tsx
 import { Pad } from "@/components/ui/pad"

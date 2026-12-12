@@ -2,7 +2,7 @@
 
 A static landscape tablet using the same transparent shell, refractive rim, fine inner contour and chromatic screen edge as Glass Phone Mockup. It retains the Pad's 12px outer corners, 5px screen corners and 16:10 layout. The rim opening and inner contours share the screen's corner center, so the white edge follows the dark outline naturally. An empty screen uses `#e5e5e5`.
 
-Preview: [`detail.html?t=glass-pad-mockup`](../detail.html?t=glass-pad-mockup). Install from [`r/glass-pad-mockup.json`](../r/glass-pad-mockup.json).
+Preview: [`detail.html?t=glass-pad-mockup`](https://6owen-ui.netlify.app/detail.html?t=glass-pad-mockup). Install from [`r/glass-pad-mockup.json`](https://6owen-ui.netlify.app/r/glass-pad-mockup.json).
 
 ```tsx
 import { GlassPadMockup } from "@/components/ui/glass-pad-mockup"

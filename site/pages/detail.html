@@ -1,0 +1,190 @@
+<div class="docs" id="docs">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-group">
+      <div class="docs-group-label">Getting started</div>
+      <a class="docs-link" href="?doc=introduction" data-doc="introduction">Introduction</a>
+      <a class="docs-link" href="?doc=installation" data-doc="installation">Installation</a>
+      <a class="docs-link" href="?doc=accessibility" data-doc="accessibility">Accessibility</a>
+    </div>
+    <div class="docs-group">
+      <div class="docs-group-label">Components</div>
+      <nav class="docs-list" id="docs-list" aria-label="Components">{{navigation}}</nav>
+    </div>
+  </aside>
+
+  <div class="docs-main">
+    <div class="detail-topbar">
+      <button type="button" class="detail-arrow" id="detail-prev" aria-label="Previous component">
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12.667 8H3.333M6.667 4.667 3.333 8l3.334 3.333" />
+        </svg>
+      </button>
+      <button type="button" class="detail-arrow" id="detail-next" aria-label="Next component">
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3.333 8h9.334M9.333 4.667 12.667 8l-3.334 3.333" />
+        </svg>
+      </button>
+    </div>
+
+    <header class="detail-head">
+      <div class="detail-titles">
+        <h1 class="detail-title" id="detail-title">{{firstTitle}}</h1>
+        <p class="detail-sub" id="detail-sub">{{firstDescription}}</p>
+      </div>
+      <div class="detail-head-row">
+        <div class="detail-tabs view-tabs" role="tablist" aria-label="View">
+          <span class="view-tabs-indicator" data-tab-indicator aria-hidden="true"></span>
+          <button
+            type="button"
+            class="view-tab"
+            role="tab"
+            id="tab-preview"
+            aria-controls="detail-stage"
+            data-detail-tab="preview"
+            aria-selected="true"
+          >
+            Preview
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            role="tab"
+            id="tab-css"
+            aria-controls="panel-css"
+            data-detail-tab="css"
+            tabindex="-1"
+            aria-selected="false"
+          >
+            CSS
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            role="tab"
+            id="tab-react"
+            aria-controls="panel-react"
+            data-detail-tab="react"
+            tabindex="-1"
+            aria-selected="false"
+          >
+            React
+          </button>
+        </div>
+        <div class="detail-actions">
+          <a id="detail-open-site" class="detail-action" target="_blank" rel="noopener"
+             aria-label="Open full site" title="Open full site" hidden>
+            <span class="detail-open-label">Open full site&nbsp;</span><span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="detail-action detail-prompt"
+            data-prompt-target="#agent-prompt"
+            aria-label="Copy agent prompt"
+            title="Copy agent prompt"
+          >
+            <span class="detail-prompt-ico" aria-hidden="true">
+              <svg
+                class="icon-copy"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M5.6 5.6V3.92C5.6 3.24794 5.6 2.91191 5.73079 2.65521C5.84584 2.42942 6.02942 2.24584 6.25521 2.13079C6.51191 2 6.84794 2 7.52 2H12.08C12.7521 2 13.0881 2 13.3448 2.13079C13.5706 2.24584 13.7542 2.42942 13.8692 2.65521C14 2.91191 14 3.24794 14 3.92V8.48C14 9.15206 14 9.4881 13.8692 9.74479C13.7542 9.97058 13.5706 10.1542 13.3448 10.2692C13.0881 10.4 12.7521 10.4 12.08 10.4H10.4M3.92 14H8.48C9.15206 14 9.48809 14 9.74479 13.8692C9.97058 13.7542 10.1542 13.5706 10.2692 13.3448C10.4 13.0881 10.4 12.7521 10.4 12.08V7.52C10.4 6.84794 10.4 6.51191 10.2692 6.25521C10.1542 6.02942 9.97058 5.84584 9.74479 5.73079C9.48809 5.6 9.15206 5.6 8.48 5.6H3.92C3.24794 5.6 2.91191 5.6 2.65521 5.73079C2.42942 5.84584 2.24584 6.02942 2.13079 6.25521C2 6.51191 2 6.84794 2 7.52V12.08C2 12.7521 2 13.0881 2.13079 13.3448C2.24584 13.5706 2.42942 13.7542 2.65521 13.8692C2.91191 14 3.24794 14 3.92 14Z"
+                />
+              </svg>
+              <svg
+                class="icon-check"
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3.5 8.46889L6.26923 11.58L12.5 4.58" />
+              </svg>
+            </span>
+            <span class="detail-prompt-label">Copy prompt</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-body">
+      <div
+        class="detail-panel detail-stage"
+        id="detail-stage"
+        role="tabpanel"
+        aria-labelledby="tab-preview"
+        data-detail-panel="preview"
+      >
+        <article class="card">
+          <div class="card-stage"><div id="detail-preview"></div></div>
+        </article>
+      </div>
+
+      {{codePanels}}
+    </div>
+
+    <pre id="agent-prompt" hidden></pre>
+
+    <div class="detail-doc" id="detail-doc" hidden>
+      <article class="doc-article skill-content" data-doc="introduction"
+               data-title="Introduction" data-subtitle="Components I collect, refine, and use." hidden>
+        <div class="skill-section">
+          <p class="skill-section-note">6owen-ui is a personal collection of React components and application templates: buttons, AI chat inputs, bookshelves, CD shelves, backgrounds, cards, noise overlays, and heroes. Backgrounds include animated surfaces, CSS / SVG patterns, and image-based noise textures. Standalone Noise adds animated grain to individual components; Hero contains complete landing-page introductions. Template combines a reusable application layout with a unified component skin and theme. Button styles use shadcn Base UI and Tailwind CSS; chat inputs use assistant-ui. Card surfaces also compose with Base UI Dialog and Popover.</p>
+          <p class="skill-section-note">Components and templates are grouped by category. Each visual style has its own variants, preview, source files and installation entry. Choose a style from the sidebar to get started. Use Preview to try each variant, CSS for the surface tokens, and React for the component source.</p>
+        </div>
+      </article>
+
+      <article class="doc-article skill-content" data-doc="installation"
+               data-title="Installation" data-subtitle="Add the components you need to your React project." hidden>
+        <div class="skill-section">
+          <p class="skill-section-note">Install each component independently. Buttons and the composer use Tailwind CSS v4; shelves include their own scoped stylesheet. WebGL backgrounds list their rendering dependencies below. Each installation entry includes its required files and dependencies.</p>
+        </div>
+        <div class="skill-section">
+          <h2 class="skill-section-title">Install the agent skill</h2>
+          <p class="skill-section-note">Run this in your React project to let your coding agent find components and templates in the 6owen-ui catalog.</p>
+          <div class="skill-command"><div class="skill-code-row"><code>npx skills add 6owen/6owen-ui --skill 6owen-ui</code></div></div>
+          <p class="skill-section-note">Try asking, “Use $6owen-ui to add a 35mm film strip to my existing hero.”</p>
+        </div>
+        {{install}}
+        <div class="skill-section">
+          <h2 class="skill-section-title">Styles and themes</h2>
+          <p class="skill-section-note">Each component imports its own stylesheet. Use <code>.dark</code> or <code>data-theme="dark"</code> on an ancestor for dark mode. The registry installs the files and dependencies needed by your selected style.</p>
+        </div>
+      </article>
+
+      <article class="doc-article skill-content" data-doc="accessibility"
+               data-title="Accessibility" data-subtitle="Keyboard, focus, disabled states and reduced motion." hidden>
+        <div class="skill-section">
+          <ul class="feature-list">
+            <li><span class="feature-name">Keyboard and focus</span><span class="feature-desc">Buttons use Base UI semantics and visible focus rings. Shelves support Left/Right and Home/End with one selection in the tab sequence. The composer uses assistant-ui primitives.</span></li>
+            <li><span class="feature-name">Disabled state</span><span class="feature-desc">Pass <code>disabled</code> to prevent interaction. For loading, compose a spinner with <code>disabled</code> and <code>aria-busy</code>.</span></li>
+            <li><span class="feature-name">Accessible names and state</span><span class="feature-desc">Give icon-only buttons an <code>aria-label</code>. Use <code>aria-pressed</code> for toggle buttons; secondary includes the Soft pressed surface.</span></li>
+            <li><span class="feature-name">Reduced motion</span><span class="feature-desc">Components respect <code>prefers-reduced-motion: reduce</code>. Keep the provided focus styles and keyboard interactions when adapting their appearance.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>

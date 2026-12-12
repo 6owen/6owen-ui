@@ -2542,10 +2542,10 @@
     "source": "docs/template-landing-page.md",
     "component": "components/ui/template-landing-page.tsx",
     "stylesheet": "components/ui/template-landing-page.css",
-    "preview": "components/preview/template-landing-page-preview.tsx",
-    "previewStylesheet": "components/preview/template-landing-page-preview.css",
+    "preview": "components/preview/templates/template-landing-page.ts",
+    "previewStylesheet": "components/preview/templates/frame.css",
     "previewDocument": {
-      "entry": "components/preview/template-landing-page-document.tsx",
+      "entry": "components/preview/templates/template-landing-page-document.tsx",
       "lang": "zh-CN"
     },
     "exportName": "TemplateLandingPage",
@@ -2684,10 +2684,10 @@
     "source": "docs/studio-landing-template.md",
     "component": "components/ui/studio-landing-template.tsx",
     "stylesheet": "components/ui/studio-landing-template.css",
-    "preview": "components/preview/studio-landing-template-preview.tsx",
-    "previewStylesheet": "components/preview/studio-landing-template-preview.css",
+    "preview": "components/preview/templates/studio-landing-template.ts",
+    "previewStylesheet": "components/preview/templates/frame.css",
     "previewDocument": {
-      "entry": "components/preview/studio-landing-template-document.tsx",
+      "entry": "components/preview/templates/studio-landing-template-document.tsx",
       "lang": "en"
     },
     "exportName": "StudioLandingTemplate",
@@ -3477,10 +3477,10 @@
     "source": "docs/zedlike-template.md",
     "component": "templates/deckclip/components/deck-site.tsx",
     "stylesheet": "templates/deckclip/app/globals.css",
-    "preview": "components/preview/zedlike-template-preview.tsx",
-    "previewStylesheet": "components/preview/zedlike-template-preview.css",
+    "preview": "components/preview/templates/zedlike-template.ts",
+    "previewStylesheet": "components/preview/templates/frame.css",
     "previewDocument": {
-      "entry": "components/preview/zedlike-template-document.tsx",
+      "entry": "components/preview/templates/zedlike-template-document.tsx",
       "lang": "en",
       "ownsTailwind": true,
       "assetPack": {
@@ -3738,10 +3738,10 @@
     "source": "docs/winkfold-template.md",
     "component": "components/ui/winkfold-template.tsx",
     "stylesheet": "components/ui/winkfold-template.css",
-    "preview": "components/preview/winkfold-template-preview.tsx",
-    "previewStylesheet": "components/preview/winkfold-template-preview.css",
+    "preview": "components/preview/templates/winkfold-template.ts",
+    "previewStylesheet": "components/preview/templates/frame.css",
     "previewDocument": {
-      "entry": "components/preview/winkfold-template-document.tsx",
+      "entry": "components/preview/templates/winkfold-template-document.tsx",
       "lang": "en",
       "ownsTailwind": true
     },

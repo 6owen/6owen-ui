@@ -66,11 +66,12 @@ function settle() {
 }
 
 function measure(element: HTMLElement, width = 270, height = 360) {
+  const size = [{ inlineSize: width, blockSize: height }]
   const rect = { x: 0, y: 0, top: 0, left: 0, right: width, bottom: height, width, height, toJSON() { return this } }
   Object.defineProperty(element, 'getBoundingClientRect', { configurable: true, value: () => rect })
   act(() => {
     for (const observer of observers) {
-      if (observer.target === element) observer.callback([{ target: element, contentRect: rect } as ResizeObserverEntry], observer as unknown as ResizeObserver)
+      if (observer.target === element) observer.callback([{ target: element, contentRect: rect, borderBoxSize: size, contentBoxSize: size, devicePixelContentBoxSize: size }], observer as unknown as ResizeObserver)
     }
   })
 }

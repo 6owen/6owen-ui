@@ -1,3 +1,4 @@
+import { mediaQueries } from './mocks/media-query'
 import { afterEach, test } from "node:test"
 import assert from "node:assert/strict"
 import { StrictMode } from "react"
@@ -8,8 +9,7 @@ import { GridHeroHeader } from "../components/ui/grid-hero-header"
 import { CapsuleButton, capsuleButtonVariants } from "../components/ui/capsule-button"
 
 Object.defineProperty(globalThis, "SVGElement", { configurable: true, value: window.SVGElement })
-window.matchMedia = query => ({ matches: query.includes("prefers-reduced-motion"), media: query,
-  addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => true })
+window.matchMedia = mediaQueries(query => query.includes("prefers-reduced-motion")).matchMedia
 afterEach(cleanup)
 
 test("language menu changes header labels and keeps links semantic", async () => {

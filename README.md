@@ -84,7 +84,7 @@ npx skills add 6owen/6owen-ui --skill 6owen-ui
 
 ## 开发与文档
 
-组件使用 **React · TypeScript** 编写；网站由组件目录生成，可作为静态站点部署。
+组件和站点交互使用 **React · TypeScript**。构建会从组件目录生成可独立部署的静态站点。
 
 - [文档入口](docs/README.md) · [本地开发与新增组件](docs/development.md)
 - [设计系统](docs/design-systems.md) · [预览加载与性能](docs/preview-performance.md)
@@ -93,21 +93,21 @@ npx skills add 6owen/6owen-ui --skill 6owen-ui
 <details>
 <summary>从源码启动</summary>
 
-准备 **Node.js 24、npm 和 Python 3**。
+准备 **Node.js 24 和 npm**。
 
 ```sh
 git clone https://github.com/6owen/6owen-ui.git
 cd 6owen-ui
 npm ci
-npm run build
 npm run dev
 ```
 
-打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。`npm run dev` 提供静态文件服务；修改组件源码后，需要重新运行 `npm run build`。
+打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。`npm run dev` 首次启动时构建站点，之后自动监听源码并重建。等终端提示完成后刷新页面。
 
-- `npm run check:components`：检查组件 TypeScript 类型。
-- `npm run build:site`：生成用于部署的 `dist/`。
-- `npm run build:design-systems`：单独构建设计系统集合。
+- `npm run check:components` 检查组件、站点和测试的 TypeScript 类型。
+- `npm test` 构建并运行全部测试。
+- `npm run build` 或 `npm run build:site` 生成用于部署的 `dist/`，本地安装文件在 `dist/r/`。
+- `npm run build:design-systems` 单独构建设计系统集合。
 
 组件目录以 [components/catalog.json](components/catalog.json) 为准，网站预览、源码面板与安装条目由它统一生成。
 

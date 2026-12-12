@@ -2,7 +2,7 @@
 
 A React component for the peelable WebGL stickers from the user's local `china-university/apps/web/src/lib/sticker-forge`. The engine is based on [CatsJuice/sticker-forge, revision 068caa49](https://github.com/CatsJuice/sticker-forge/tree/068caa49) and retains its MIT license.
 
-Preview: [`detail.html?t=sticker-forge`](../detail.html?t=sticker-forge). Install using the command on the component's detail page, or the [`r/sticker-forge.json`](../r/sticker-forge.json) registry entry.
+Preview: [`detail.html?t=sticker-forge`](https://6owen-ui.netlify.app/detail.html?t=sticker-forge). Install using the command on the component's detail page, or the [`r/sticker-forge.json`](https://6owen-ui.netlify.app/r/sticker-forge.json) registry entry.
 
 ```tsx
 import { useRef } from "react"

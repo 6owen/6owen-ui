@@ -1,0 +1,149 @@
+<header class="study-heading detail-head">
+  <div class="study-titles detail-titles">
+    <h1 class="detail-title">{{title}}</h1>
+    <p class="detail-sub">{{style}}</p>
+  </div>
+  <a class="reference-link" href="{{source}}" target="_blank" rel="noopener noreferrer">
+    Visit reference
+    <span aria-hidden="true">↗</span>
+  </a>
+  <div class="studio-toolbar detail-head-row">
+    <div class="view-tabs detail-tabs proto-modal-tabs" role="tablist" aria-label="Studio view">
+      <span class="proto-modal-tabs-indicator" data-tab-indicator aria-hidden="true"></span>
+      <button
+        type="button"
+        role="tab"
+        id="view-preview"
+        aria-controls="preview-view"
+        aria-selected="true"
+        tabindex="0"
+        data-view="preview"
+      >
+        Preview
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="view-files"
+        aria-controls="files-view"
+        aria-selected="false"
+        tabindex="-1"
+        data-view="files"
+      >
+        Files
+      </button>
+    </div>
+    <div class="studio-actions">
+      <button
+        class="copy-prompt"
+        type="button"
+        data-copy="agent-context"
+        title="Copy the standalone style prompt for your agent"
+      >
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="7" y="3" width="10" height="11" rx="2" />
+          <rect x="3" y="7" width="10" height="11" rx="2" fill="var(--surface)" />
+        </svg>
+        <span>Copy prompt</span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="studio detail-body" aria-label="{{title}} design studio">
+  <div id="preview-view" class="preview-view" role="tabpanel" aria-labelledby="view-preview">
+    <div class="preview-controls">
+      <div class="control-group proto-modal-tabs" role="group" aria-label="Preview device">
+        <span class="proto-modal-tabs-indicator" data-tab-indicator aria-hidden="true"></span>
+        <button type="button" data-width="fluid" aria-pressed="true">Web</button>
+        <button type="button" data-width="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <div class="preview-controls-right">
+        <div class="control-group proto-modal-tabs" role="group" aria-label="Example theme">
+          <span class="proto-modal-tabs-indicator" data-tab-indicator aria-hidden="true"></span>
+          <button type="button" data-example-theme="light" aria-pressed="true">Light</button>
+          <button type="button" data-example-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button class="icon-button" type="button" id="reload-preview" aria-label="Reload preview" title="Reload preview">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3.5 9a6.5 6.5 0 1 1 1.4 5.1M3.5 3.5V9H9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a
+          class="icon-button"
+          href="{{example}}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open example in a new tab"
+          title="Open example"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path
+              d="M11 3h6v6M17 3l-9 9M8 4H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="example-stage" data-width="fluid">
+      <div class="example-screen">
+        <iframe
+          id="example-frame"
+          title="{{title}} style — original example content"
+          src="{{example}}"
+          sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          loading="eager"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+  <div id="files-view" class="files-view" role="tabpanel" aria-labelledby="view-files" hidden>
+    <div class="files-surface">
+      <div class="files-toolbar">
+        <div class="file-tabs proto-modal-tabs" role="tablist" aria-label="Design files">
+          <span class="proto-modal-tabs-indicator" data-tab-indicator aria-hidden="true"></span>
+          {{tabs}}
+        </div>
+        <div class="file-actions">
+          <a
+            id="download-active"
+            class="icon-button"
+            href="{{design}}"
+            download
+            aria-label="Download selected file"
+            title="Download file"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M10 3v10m-4-4 4 4 4-4M4 14v3h12v-3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" id="copy-active" class="icon-button" aria-label="Copy selected file" title="Copy file">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="7" y="3" width="10" height="11" rx="2" />
+              <rect x="3" y="7" width="10" height="11" rx="2" fill="var(--soft)" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="source-scroll">
+        <pre class="line-numbers" aria-hidden="true"></pre>
+        {{panels}}
+      </div>
+      <div class="file-status">
+        <span id="active-filename">DESIGN.md</span>
+        <span>
+          Read-only
+          <span aria-hidden="true">·</span>
+          <span id="line-count"></span>
+          lines
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="study-footer">
+  <p>Paste the prompt into your agent and add your brief.</p>
+  <a href="{{prompt}}" download>Download prompt ↓</a>
+</div>
+<script type="application/json" id="agent-context">{{contextJson}}</script>

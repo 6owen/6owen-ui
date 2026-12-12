@@ -1,3 +1,4 @@
+import { probe } from './mocks/brickyard-scene'
 import { test, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { act, cleanup, render } from '@testing-library/react'
@@ -11,11 +12,10 @@ class Observer {
   observe(target: Element) { this.target = target }
   disconnect() { observers.delete(this) }
 }
-type Instance = { element: HTMLElement; disposed: number; options: { paused: boolean }; paused: boolean[] }
-let probe: { instances: Instance[]; fail: boolean }
 beforeEach(() => {
-  probe = { instances: [], fail: false }
-  Object.assign(globalThis, { brickyardProbe: probe, IntersectionObserver: Observer })
+  probe.instances.length = 0
+  probe.fail = false
+  Object.assign(globalThis, { IntersectionObserver: Observer })
 })
 afterEach(() => {
   cleanup()

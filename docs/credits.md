@@ -4,7 +4,7 @@
 
 ## Documentation framework
 
-The site layout and original documentation interactions are adapted from [Transitions.dev](https://github.com/Jakubantalik/transitions.dev), created by Jakub Antalik. Upstream transition demos, skills, CLI and Refine files remain in this repository as reference material. Their original provenance and notices are preserved; they are not the 6owen-ui component catalog.
+The site layout and original documentation interactions are adapted from [Transitions.dev](https://github.com/Jakubantalik/transitions.dev), created by Jakub Antalik. The [upstream archive](../legacy/) keeps the transition data, generators, notices and a link to the complete historical snapshot. The original skills, CLI and Refine packages retain their own directories.
 
 ## Components
 

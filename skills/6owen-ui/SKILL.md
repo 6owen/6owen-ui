@@ -28,7 +28,7 @@ For a browsing request, return the closest matches, with a specific reason and p
    npx shadcn@latest add https://6owen-ui.netlify.app/r/hero-film-track.json
    ```
 
-   For templates, use the same command with the template ID. The registry item carries its companion styles, assets, and shared components. If files already exist, inspect the CLI diff and retain local customizations. With a checkout of 6owen-ui, the corresponding `r/<id>.json` file can also be supplied by absolute path.
+   For templates, use the same command with the template ID. The registry item carries its companion styles, assets, and shared components. If files already exist, inspect the CLI diff and retain local customizations. For a local checkout of 6owen-ui, run `npm ci` and `npm run build:components` in that checkout, then supply the absolute path to `dist/r/<id>.json` from the target project.
 
 3. Import the catalog's **named export** from the file the CLI wrote. Items with `~/components/…` targets are written under the project root. If `@/` points to `src/`, import the film strip from `../components/ui/hero-film-track` in `src/App.tsx`. With a root-based `@/` alias, use:
 

@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile, mkdir, writeFile, rm } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { build } from 'esbuild'
+import { installBlock } from './install.mjs'
 import { render, fireEvent, act, cleanup } from '@testing-library/react'
 import { TemplateLandingPage } from '../components/ui/template-landing-page'
 import copy from '../components/ui/template-landing-page/copy.json'
@@ -56,29 +57,19 @@ test('Maker selection, keyboard navigation, pause and remount keep independent s
   } finally { cleanup() }
 })
 
-test('registry source reconstructs and compiles independently with local media', async () => {
-  const registry = JSON.parse(await readFile('r/template-landing-page.json', 'utf8'))
-  const temp = resolve('node_modules/.cache/template-landing-page-install')
-  await rm(temp, { recursive: true, force: true })
-  try {
-    for (const file of registry.files) {
-      assert.equal(file.content, await readFile(file.path, 'utf8'), `${file.path} registry must match source`)
-      const destination = resolve(temp, file.target.replace(/^~\//, ''))
-      await mkdir(dirname(destination), { recursive: true })
-      await writeFile(destination, file.content)
-    }
-    const result = await build({ entryPoints: [resolve(temp, 'components/ui/template-landing-page.tsx')], write: false, bundle: true, packages: 'external', platform: 'browser', jsx: 'automatic', loader: { '.css': 'empty' } })
-    assert.ok(result.outputFiles[0].text.includes('data:image/webp;base64,'))
-    assert.ok(!result.outputFiles[0].text.includes('next/'))
-    await writeFile(resolve(temp, 'input.css'), '@import "tailwindcss" source(none);\n@import "./components/ui/template-landing-page.css";\n')
-    execFileSync(process.execPath, [resolve('node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', resolve(temp, 'input.css'), '-o', resolve(temp, 'output.css'), '--minify'], { stdio: 'pipe' })
-    const css = await readFile(resolve(temp, 'output.css'), 'utf8')
-    assert.ok(css.includes('data:font/woff2;base64,'))
-    assert.ok(css.includes('.network-maker-section'))
-    assert.ok(!css.includes('/cromma/'), 'font must be portable outside the gallery')
-    const preview = await readFile('assets/components/template-landing-page.html', 'utf8')
-    for (const url of preview.matchAll(/(?:src|href)="\.\/([^"?]+)/g)) {
-      assert.ok((await readFile(`assets/components/${url[1]}`)).length > 0)
-    }
-  } finally { await rm(temp, { recursive: true, force: true }) }
+test('registry source reconstructs and compiles independently with local media', async t => {
+  const temp = await installBlock(t, 'template-landing-page')
+  const result = await build({ entryPoints: [resolve(temp, 'components/ui/template-landing-page.tsx')], write: false, bundle: true, packages: 'external', platform: 'browser', jsx: 'automatic', loader: { '.css': 'empty' } })
+  assert.ok(result.outputFiles[0].text.includes('data:image/webp;base64,'))
+  assert.ok(!result.outputFiles[0].text.includes('next/'))
+  await writeFile(resolve(temp, 'input.css'), '@import "tailwindcss" source(none);\n@import "./components/ui/template-landing-page.css";\n')
+  execFileSync(process.execPath, [resolve('node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', resolve(temp, 'input.css'), '-o', resolve(temp, 'output.css'), '--minify'], { stdio: 'pipe' })
+  const css = await readFile(resolve(temp, 'output.css'), 'utf8')
+  assert.ok(css.includes('data:font/woff2;base64,'))
+  assert.ok(css.includes('.network-maker-section'))
+  assert.ok(!css.includes('/cromma/'), 'font must be portable outside the gallery')
+  const preview = await readFile('dist/assets/components/template-landing-page.html', 'utf8')
+  for (const url of preview.matchAll(/(?:src|href)="\.\/([^"?]+)/g)) {
+    assert.ok((await readFile(`dist/assets/components/${url[1]}`)).length > 0)
+  }
 })

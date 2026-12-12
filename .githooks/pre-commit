@@ -4,15 +4,15 @@
 # The Pro cards' preview CSS/JS necessarily ships to the browser, but it must
 # ship OBFUSCATED (comments stripped, pro*- identifiers renamed) — the readable
 # source lives only in the private transitions-pro repo. This guard scans the
-# STAGED content of index.html / detail.html for un-obfuscated identifiers
+# STAGED content of the gallery templates for un-obfuscated identifiers
 # (pro<digit>-…) and refuses the commit with fix instructions.
 #
 # Enable once per clone:  git config core.hooksPath .githooks
 
 leaks=""
-for f in index.html detail.html; do
+for f in index.html detail.html site/pages/*.html build/components.mjs; do
   # Only inspect files actually staged in this commit.
-  git diff --cached --name-only | grep -qx "$f" || continue
+  git diff --cached --name-only --diff-filter=ACMR -- "$f" | grep -Fxq "$f" || continue
   if git show ":$f" | grep -qE 'pro[0-9]+-[a-z0-9-]'; then
     leaks="$leaks $f"
   fi

@@ -4,7 +4,7 @@ A shallow game button and an inset porthole portrait, extracted as standalone Re
 
 ## Button
 
-[Preview](../detail.html?t=game-button) · [Registry](../r/game-button.json)
+[Preview](https://6owen-ui.netlify.app/detail.html?t=game-button) · [Registry](https://6owen-ui.netlify.app/r/game-button.json)
 
 ```tsx
 import { GameButton } from "@/components/ui/game-button"
@@ -23,7 +23,7 @@ Override `--game-button-accent` and `--game-button-foreground` through `style` t
 
 ## Avatar
 
-[Preview](../detail.html?t=porthole-avatar) · [Registry](../r/porthole-avatar.json)
+[Preview](https://6owen-ui.netlify.app/detail.html?t=porthole-avatar) · [Registry](https://6owen-ui.netlify.app/r/porthole-avatar.json)
 
 ```tsx
 import { PortholeAvatar } from "@/components/ui/porthole-avatar"

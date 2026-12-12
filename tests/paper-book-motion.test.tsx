@@ -26,7 +26,7 @@ test("opening can be interrupted without a pause, resize or duplicate close call
   await waitFor(() => assert.equal(root.dataset.phase, "closed"), { timeout: 2000 })
   assert.equal(viewport.style.height, initialHeight)
   assert.deepEqual(changes, [true, false])
-  assert.equal(document.activeElement, cover)
+  await waitFor(() => assert.ok(document.activeElement === cover, "focus returns to the book cover"))
 })
 
 test("closing during a multi-page turn waits for sheets, then closes and restores focus", async () => {
@@ -46,6 +46,6 @@ test("closing during a multi-page turn waits for sheets, then closes and restore
   assert.deepEqual(changes, [true])
   await waitFor(() => assert.equal(root.dataset.phase, "closed"), { timeout: 2000 })
   assert.deepEqual(changes, [true, false])
-  assert.equal(document.activeElement, cover)
+  await waitFor(() => assert.ok(document.activeElement === cover, "focus returns to the book cover"))
   assert.equal(root.querySelector<HTMLElement>(".paper-book-viewport")!.style.height, "480px")
 })

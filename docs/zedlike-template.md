@@ -2,7 +2,7 @@
 
 ZedLike Landing Template is a bilingual Next.js App Router template adapted from the Deck website. The gallery preview opens the same React components in a separate document.
 
-[Full-site preview](../assets/components/zedlike-template.html) · [中文版](../assets/components/zedlike-template.html?page=%2Fzh-cn) · [Original website](https://deckclip.app/)
+[Full-site preview](https://6owen-ui.netlify.app/assets/components/zedlike-template.html) · [中文版](https://6owen-ui.netlify.app/assets/components/zedlike-template.html?page=%2Fzh-cn) · [Original website](https://deckclip.app/)
 
 ## Run the standalone template
 

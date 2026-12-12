@@ -1,3 +1,4 @@
+import { mediaQueries } from './mocks/media-query'
 import { afterEach, beforeEach, test } from "node:test"
 import assert from "node:assert/strict"
 import { createRef, StrictMode } from "react"
@@ -15,7 +16,7 @@ let coarse = false
 let clock = 0
 let sequence = 0
 let frames = new Map<number, FrameRequestCallback>()
-const listeners = new Set<() => void>()
+let media: ReturnType<typeof mediaQueries>
 const originalRAF = globalThis.requestAnimationFrame
 const originalCancel = globalThis.cancelAnimationFrame
 const originalNow = performance.now.bind(performance)
@@ -36,16 +37,12 @@ Object.defineProperty(globalThis, "PointerEvent", { configurable: true, value: T
 Object.defineProperty(globalThis, "Image", { configurable: true, value: window.Image })
 
 beforeEach(() => {
-  reduced = false; coarse = false; clock = 0; sequence = 0; frames = new Map(); listeners.clear()
+  reduced = false; coarse = false; clock = 0; sequence = 0; frames = new Map()
   performance.now = () => clock
   globalThis.requestAnimationFrame = callback => { const id = ++sequence; frames.set(id, callback); return id }
   globalThis.cancelAnimationFrame = id => { frames.delete(id) }
-  window.matchMedia = query => ({
-    get matches() { return query.includes("prefers-reduced-motion") ? reduced : coarse }, media: query,
-    addEventListener(_event: string, callback: () => void) { listeners.add(callback) },
-    removeEventListener(_event: string, callback: () => void) { listeners.delete(callback) },
-    addListener() {}, removeListener() {}, dispatchEvent: () => true,
-  } as MediaQueryList)
+  media = mediaQueries(query => query.includes("prefers-reduced-motion") ? reduced : coarse)
+  window.matchMedia = media.matchMedia
 })
 afterEach(() => {
   cleanup()
@@ -177,7 +174,7 @@ test("reduced motion changes settle the sheet and stop tilt; unmount cleans fram
   advance(20)
   assert.notEqual(root.querySelector<HTMLElement>(".sketchbook-3d")!.style.getPropertyValue("--sketchbook-ry"), "0.00deg")
   act(() => ref.current!.next())
-  act(() => { reduced = true; listeners.forEach(listener => listener()) })
+  act(() => { reduced = true; media.change() })
   assert.equal(root.dataset.index, "1")
   assert.equal(root.dataset.turning, "false")
   assert.equal(root.querySelector<HTMLElement>(".sketchbook-3d")!.style.getPropertyValue("--sketchbook-ry"), "0.00deg")
@@ -185,7 +182,7 @@ test("reduced motion changes settle the sheet and stop tilt; unmount cleans fram
   assert.equal(root.dataset.index, "2")
   view.unmount()
   assert.equal(frames.size, 0)
-  assert.equal(listeners.size, 0)
+  assert.equal(media.size, 0)
 })
 
 test("opening sweep visits a full loop and returns to the selected spread", () => {

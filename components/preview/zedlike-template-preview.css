@@ -1,5 +1,0 @@
-.zedlike-gallery { width: 100%; }
-.zedlike-gallery-frame { height: min(900px, 82vh); min-height: 420px; overflow: hidden; background: #f7f7f9; border-radius: 12px; }
-.zedlike-gallery iframe { display: block; width: 100%; height: 100%; border: 0; }
-.zedlike-gallery[data-compact="true"] .zedlike-gallery-frame { position: relative; height: 260px; min-height: 0; border-radius: 0; }
-.zedlike-gallery[data-compact="true"] iframe { height: 1200px; transform-origin: top left; pointer-events: none; }

@@ -164,13 +164,15 @@ test('unmount removes every modal keyboard, gesture and viewport listener', () =
   const add = window.addEventListener, remove = window.removeEventListener
   const types = new Set(['keydown', 'wheel', 'touchmove', 'scroll', 'resize'])
   const tracked = new Map([...types].map(type => [type, new Set<EventListenerOrEventListenerObject>()]))
-  window.addEventListener = function(type, listener, options) {
+  window.addEventListener = function(...args: Parameters<typeof add>) {
+    const [type, listener] = args
     tracked.get(type)?.add(listener as EventListener)
-    return add.call(window, type, listener, options)
+    return add.call(window, ...args)
   } as typeof add
-  window.removeEventListener = function(type, listener, options) {
+  window.removeEventListener = function(...args: Parameters<typeof remove>) {
+    const [type, listener] = args
     tracked.get(type)?.delete(listener as EventListener)
-    return remove.call(window, type, listener, options)
+    return remove.call(window, ...args)
   } as typeof remove
   try {
     const view = render(<ZoomGallery images={[photo]} />)

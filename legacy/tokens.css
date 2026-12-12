@@ -1,0 +1,468 @@
+:root {
+  /* ---- Motion tokens ---------------------------------------- */
+  /* Durations */
+  --duration-stagger:   40ms;   /* per-item stagger offset */
+  --duration-micro:     80ms;   /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick:     150ms;  /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast:      250ms;  /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium:    350ms;  /* panel close, toast close */
+  --duration-slow:      400ms;  /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;  /* emphasis moments, badge appear, text reveal, success check */
+  /* Easings */
+  --ease-smooth-out:    cubic-bezier(0.22, 1, 0.36, 1);   /* modal/dropdown/panel open + close, page slide, resize, position change */
+  --ease-in-out:        ease-in-out;                      /* icon swap, text swap, text reveal, skeleton reveal */
+  --ease-out:           ease-out;                         /* tooltip open / close */
+  --ease-linear:        linear;                           /* shimmer, skeleton pulse, spinner */
+  --ease-bounce:        cubic-bezier(0.34, 1.36, 0.64, 1);   /* badge pop open */
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);   /* bouncy hover-out (avatar return) */
+  /* Distances */
+  --distance-micro:  4px;   /* text swap */
+  --distance-small:  6px;   /* error shake (small segment) */
+  --distance-base:   8px;   /* badge diagonal reveal, page slide, error shake (large segment) */
+  --distance-medium: 12px;  /* text reveal */
+  --distance-large:  30px;  /* check badge appear */
+  /* Scales */
+  --scale-large:  0.96;   /* modal open / close */
+  --scale-medium: 0.97;   /* dropdown open */
+  --scale-small:  0.98;   /* tooltip open */
+  --scale-tiny:   0.99;   /* dropdown close */
+  /* Blur */
+  --blur-small:  2px;   /* panel reveal, icon swap, text swap, skeleton reveal, number pop-in */
+  --blur-medium: 3px;   /* page slide, text reveal */
+  --blur-large:  8px;   /* success check open */
+
+  /* P1 — Notification badge */
+  --p1-pos-open-dur: 260ms;
+  --p1-scale-open-dur: var(--duration-very-slow);
+  --p1-scale-close-dur: 180ms;
+  --p1-opacity-open-dur: 400ms;
+  --p1-opacity-close-dur: 180ms;
+  --p1-blur: var(--blur-small);
+  --p1-distance-x: -8.2px;
+  --p1-distance-y: 12.4px;
+  --p1-bounce: 1.36;
+  --p1-ease-pos-open: var(--ease-smooth-out);
+  --p1-ease-scale-open: var(--ease-bounce);
+  --p1-ease-close: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* P2 — Menu dropdown */
+  --p2-open-dur: var(--duration-fast);
+  --p2-close-dur: var(--duration-quick);
+  --p2-pre-scale: var(--scale-medium);
+  --p2-closing-scale: var(--scale-tiny);
+  /* Origin-aware: anchor the scale where the trigger sits so the
+     menu visually "grows" from the trigger (top center = button
+     sits directly above the menu). */
+  --p2-origin: top center;
+  --p2-ease: var(--ease-smooth-out);
+
+  /* P3 — Panel reveal */
+  --p3-open-dur: var(--duration-slow);
+  --p3-close-dur: var(--duration-medium);
+  --p3-panel-height: 187px;
+  /* Movement trajectory = 50% of the panel height. The panel
+     also fades opacity 0 ↔ 1 AND cross-blurs 2px ↔ 0 over the
+     same timing, so the shortened travel still reads as a full
+     open / close. */
+  --p3-translate-y: calc(var(--p3-panel-height) * 0.5);
+  --p3-blur: var(--blur-small);
+  /* Gutter inside clip so box-shadow isn’t cropped.
+     Top needs enough room for the 42px-blur shadow (blur 42 − offset 4 ≈ 38px reach);
+     sides/bottom stay slim so the stack still fits the 260px stage. */
+  /* Clip fills the full 260px stage (top:0, bottom:0) so no bare stage
+     strip shows below the panel when it's open. Top pad still sized so
+     resting panel is pushed below the button and the 38px top-reach drop
+     shadow has room above the panel. */
+  --p3-clip-pad-top: 54px;
+  --p3-clip-pad: 14px;
+  /* Vertical offset when panel is open. Positive = lift the panel
+     higher in the stage; negative = push it lower. */
+  --p3-open-lift: -28px;
+  --p3-ease: var(--ease-smooth-out);
+  /* Figma 213:1375 — Light Mode / Shadow 25.
+     Left/right/bottom of the panel are flush with the stage, where
+     `.card-stage::after` already draws a ring — so we only draw
+     the top edge here, plus the drop shadows. The top hairline is
+     drawn as an *outer* shadow (0 -1px) instead of an inset one so
+     it sits on the stage background (for contrast with other
+     material surfaces like the dropdown / modal rings) rather
+     than over the panel's own white fill where it would be barely
+     visible. */
+  --p3-shadow:
+    0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    0 2px 6px 0 rgba(0, 0, 0, 0.05),
+    0 4px 42px 0 rgba(0, 0, 0, 0.06);
+
+  /* P4 — Card resize */
+  --p4-dur: 300ms;
+  --p4-ease: var(--ease-smooth-out);
+
+  /* P5 — Hamburger ↔ Close */
+  --p5-dur: var(--duration-fast);
+  --p5-blur: var(--blur-small);
+  --p5-start-scale: 0.25;
+  --p5-ease: var(--ease-in-out);
+
+  /* P6 — Text enter/exit */
+  --p6-dur: var(--duration-quick);
+  --p6-enter-delay: 0ms;
+  --p6-translate-y: var(--distance-micro);
+  --p6-blur: var(--blur-small);
+  --p6-ease: var(--ease-in-out);
+
+  /* P7 — Modal open/close */
+  --p7-open-dur: var(--duration-fast);
+  --p7-close-dur: var(--duration-quick);
+  --p7-scale: var(--scale-large);
+  --p7-scale-close: var(--scale-large);
+  --p7-ease: var(--ease-smooth-out);
+
+  /* Detail-modal motion tokens. Defaults to the P7 modal timing
+     so desktop is unchanged. Mobile overrides these to the P3
+     "Panel reveal" timing inside its own @media block, which lets
+     the JS close-timer pick the right wait via getComputedStyle. */
+  --proto-modal-open-dur:  var(--p7-open-dur);
+  --proto-modal-close-dur: var(--p7-close-dur);
+  --proto-modal-ease:      var(--p7-ease);
+
+  /* P8 — Page slide */
+  --p8-slide-dur: var(--duration-fast);
+  --p8-fade-dur: var(--duration-fast);
+  --p8-distance: var(--distance-base);
+  --p8-blur: var(--blur-medium);
+  --p8-stagger: 0ms;
+  --p8-exit-enabled: 1;
+  --p8-slide-ease: var(--ease-smooth-out);
+  --p8-fade-ease: var(--ease-smooth-out);
+
+  /* P9 — Number pop-in */
+  --p9-dur: var(--duration-very-slow);
+  --p9-distance: var(--distance-base);
+  --p9-stagger: 70ms;
+  --p9-blur: var(--blur-small);
+  --p9-bounce: 1.45;
+  --p9-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --p9-dir-x: 0;
+  --p9-dir-y: 1;
+
+  /* P10 — Success check (appear / disappear).
+     Entry composes 5 sub-transitions in parallel (fade, rotate,
+     blur, Y-bob, stroke-draw). Exit deliberately uses only 3
+     (fade, blur, stroke-undraw) so the disappearance reads as a
+     soft fade-away rather than a full reverse of the entrance. */
+  --p10-opacity-dur: var(--duration-very-slow);
+  --p10-rotate-dur: var(--duration-very-slow);
+  --p10-rotate-from: 80deg;
+  --p10-bob-dur:     var(--duration-very-slow);
+  --p10-y-amount:    40px;
+  --p10-blur-dur:    var(--duration-very-slow);
+  --p10-blur-from:   10px;
+  /* Exit uses its own (softer) blur amount so the disappearance
+     reads as a gentle fade rather than a full reverse of entry. */
+  --p10-blur-out-from: 4px;
+  --p10-path-dur:    var(--duration-very-slow);
+  --p10-path-delay:  var(--duration-micro);
+  --p10-out-dur:     var(--duration-very-slow);
+  --p10-ease-out:     var(--ease-smooth-out);
+  --p10-ease-opacity: var(--ease-smooth-out);
+  --p10-ease-rotate:  var(--ease-smooth-out);
+  --p10-ease-bob:     cubic-bezier(0.34, 1.35, 0.64, 1);
+  --p10-ease-path:    var(--ease-smooth-out);
+
+  /* P11 — Avatar group hover spring.
+     Each neighbor at distance d from the hovered avatar lifts by
+     --p11-lift * pow(--p11-falloff, d). Lift uses --p11-ease-in
+     (clean) and the return uses --p11-ease-out (bouncy spring). */
+  --p11-lift:    -4px;
+  --p11-dur:     320ms;
+  --p11-ease-in:  var(--ease-smooth-out);
+  --p11-ease-out: var(--ease-bounce-strong);
+  --p11-scale:   1.05;
+  --p11-falloff: 0.45;
+
+  /* P12 — Input shake on error.
+     Four-phase translateX with a per-segment cubic-bezier per
+     keyframe stop (80 + 80 + 60 + 60 = 280ms total). After the
+     shake we hold --p12-revert-hold then fade border + message
+     back to neutral over --p12-revert-dur. */
+  --p12-shake-distance:  var(--distance-small);
+  --p12-shake-overshoot: 4px;
+  --p12-shake-dur-a:     var(--duration-micro);
+  --p12-shake-dur-b:     60ms;
+  --p12-shake-ease:      var(--ease-smooth-out);
+  --p12-error-border:    #e23014;
+  --p12-error-text:      #d62b11;
+  --p12-revert-hold:     3000ms;
+  --p12-revert-dur:      280ms;
+
+  /* P13 — Input clear with per-word streak.
+     The text mirror flies down + blurs; placeholder mirrors that
+     from above; greyscale-multiply glow ignites under each word. */
+  --p13-clear-dur:       1000ms;
+  --p13-text-out-dur:    var(--duration-slow);
+  --p13-text-in-dur:     var(--duration-slow);
+  --p13-text-out-fly:    var(--distance-medium);
+  --p13-text-in-fly:     var(--distance-medium);
+  --p13-text-out-ease:   var(--ease-smooth-out);
+  --p13-text-in-ease:    var(--ease-smooth-out);
+  --p13-blur:            var(--blur-small);
+  --p13-glow-delay:      50ms;
+  --p13-glow-peak-at:    0.15;
+  --p13-glow-opacity:    0.42;
+  --p13-glow-spread:     1.5;
+
+  /* P14 — Skeleton loader → user row reveal.
+     The skeleton pulses --p14-pulse-count times, then both layers
+     cross-fade with a matching cross-blur over --p14-reveal-dur. */
+  --p14-pulse-dur:       1000ms;
+  --p14-pulse-count:     1;
+  --p14-pulse-min:       0.5;
+  --p14-reveal-dur:      var(--duration-slow);
+  --p14-reveal-blur:     var(--blur-small);
+  --p14-reveal-ease:     var(--ease-in-out);
+  --p14-skeleton-color:  #eeeeee;
+
+  /* P15 — Beautiful shimmer on text.
+     Two-layer construction: base text in --p15-base; a gradient
+     layer masked into the glyphs sweeps across at --p15-dur. */
+  --p15-dur:             2000ms;
+  --p15-base:            #7c7c7c;
+  --p15-highlight:       #0d0d0d;
+  --p15-band:            400%;
+  --p15-ease:            var(--ease-linear);
+
+  /* P16 — Tabs with sliding active indicator.
+     Light spec (Figma): bar #f1f1f1, active pill #fff, active text
+     #0f0f0f, inactive text #0f0f0f @ 0.8 → 1.0 on hover. No
+     border on inactive tabs. */
+  --p16-dur:             var(--duration-fast);
+  --p16-ease:            var(--ease-smooth-out);
+  --p16-text-muted:      rgba(15, 15, 15, 0.8);
+  --p16-text-active:     #0f0f0f;
+  --p16-bar-bg:          #f1f1f1;
+  --p16-pill-bg:         #ffffff;
+
+  /* P17 — Tooltip with appear-only delay.
+     Independent in/out durations + eases; --p17-delay only applies
+     on the hover/focus rule so leaving snaps the delay back to 0.
+     Light spec (Figma): bg #fff, text #2f2f2f. */
+  --p17-in-dur:          var(--duration-quick);
+  --p17-out-dur:         50ms;
+  --p17-scale-from:      var(--scale-small);
+  --p17-delay:           var(--duration-micro);
+  --p17-in-ease:         var(--ease-out);
+  --p17-out-ease:        var(--ease-out);
+  /* One bubble is shared by the whole trigger group. When it is
+     already showing, a new target tweens its x + width on the move
+     clock, so it travels between triggers rather than popping. */
+  --p17-move-dur:        160ms;
+  --p17-move-ease:       cubic-bezier(0.22, 1, 0.36, 1);
+  --p17-bg:              #ffffff;
+  --p17-fg:              #2f2f2f;
+
+  /* P18 — Primary + secondary text appear with stagger. */
+  --p18-dur:             var(--duration-very-slow);
+  --p18-distance:        var(--distance-medium);
+  --p18-stagger:         var(--duration-stagger);
+  --p18-blur:            var(--blur-medium);
+  --p18-ease:            var(--ease-smooth-out);
+
+  /* P19 — Tilt card (hover 3D tilt + cursor-tracked glare).
+     The card follows the cursor 1:1 while hovered (short
+     --p19-follow-dur for a touch of smoothing) and eases back
+     to flat over --p19-return-dur on leave. rotateX/Y + glare
+     position are written live from JS into the vars below. */
+  --p19-max:             40;
+  --p19-speed-sens:      0;
+  --p19-perspective:     1000px;
+  --p19-return-dur:      1000ms;
+  --p19-return-ease:     var(--ease-smooth-out);
+  --p19-follow-dur:      400ms;
+  --p19-follow-ease:     var(--ease-smooth-out);
+  --p19-glare-opacity:   0.32;
+  --p19-glare-fade:      300ms;
+  --p19-glare-ease:      var(--ease-smooth-out);
+  --p19-rx:              0deg;
+  --p19-ry:              0deg;
+  --p19-gx:              50%;
+  --p19-gy:              50%;
+
+  /* P20 — Plus button morphs into a menu.
+     Surface morph uses --p20-open/close-dur + --p20-ease. Content
+     slide has separate in/out dist, duration and easing tokens.
+     Corner radius animates on its own open/close timing. */
+  --p20-open-dur:        350ms;
+  --p20-close-dur:       250ms;
+  --p20-ease:            cubic-bezier(0.34, 1.25, 0.64, 1);
+  --p20-close-ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --p20-w-closed:        40px;
+  --p20-h-closed:        40px;
+  --p20-r-closed:        40px;
+  --p20-w-open:          183px;
+  --p20-h-open:          172px;
+  --p20-r-open:          20px;
+  --p20-r-open-dur:      350ms;
+  --p20-r-open-ease:     cubic-bezier(0.34, 1.25, 0.64, 1);
+  --p20-r-close-dur:     250ms;
+  --p20-r-close-ease:    cubic-bezier(0.22, 1, 0.36, 1);
+  --p20-fade-dur:        200ms;
+  --p20-fade-ease:       cubic-bezier(0.22, 1, 0.36, 1);
+  --p20-slide-in-shift:  40px;
+  --p20-slide-in-dur:    350ms;
+  --p20-slide-in-ease:   cubic-bezier(0.22, 1, 0.36, 1);
+  --p20-slide-out-shift: 40px;
+  --p20-slide-out-dur:   350ms;
+  --p20-slide-out-ease:  cubic-bezier(0.22, 1, 0.36, 1);
+  --p20-scale:           var(--scale-medium);
+  --p20-blur:            var(--blur-small);
+  --p20-rotate:          45deg;
+  --p20-hover-wash:      rgba(0, 0, 0, 0.02);
+  /* Closing anticipation: the circular button nudges diagonally
+     (bottom-right) by this distance and settles back as the menu
+     collapses into it. */
+  --p20-close-anticip:      5px;
+  --p20-close-anticip-dur:  700ms;
+  --p20-close-anticip-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* P21 — Accordion expand/collapse with animated chevron.
+     The panel animates grid-template-rows 0fr ↔ 1fr (clean
+     height transition, no JS measuring) while the chevron path
+     morphs from a downward "v" to an upward "^". */
+  --p21-expand-dur:      250ms;
+  --p21-collapse-dur:    250ms;
+  --p21-chevron-dur:     250ms;
+  --p21-ease:            var(--ease-smooth-out);
+
+  /* P22 — Toast open / close. Open = panel open (--duration-slow),
+     close = toast close (--duration-medium); the toast rises from
+     below with fade + cross-blur + slight scale. */
+  --p22-open-dur:        350ms;
+  --p22-close-dur:       250ms;
+  --p22-distance:        16px;
+  --p22-blur:            2px;
+  --p22-scale:           0.97;
+  --p22-ease:            cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* P23 — Like button. Heart fills + colour pops with a spring
+     scale while tiny particles burst from the icon centre.
+     Heart red = Figma heart asset fill #F40051. */
+  --p23-color:           #f40051;
+  --p23-fill-dur:        150ms;
+  --p23-pop-dur:         350ms;
+  --p23-pop-ease:        cubic-bezier(0.34, 1.96, 0.64, 1);
+  --p23-particle-dur:    600ms;
+  --p23-particle-dist:   20px;
+  --p23-particle-size:   2.5px;
+  --p23-ease:            var(--ease-smooth-out);
+
+  /* P24 — "Learn more" hover. The chevron shifts right while its
+     two arms rotate apart (angle opens); hover-out matches. */
+  --p24-shift:           2px;
+  --p24-spread:          8deg;
+  --p24-in-dur:          350ms;
+  --p24-out-dur:         350ms;
+  --p24-ease:            var(--ease-smooth-out);
+
+  /* P25 — Checkbox check draw. Box fills quick; the check
+     stroke-draws (dasharray/dashoffset). Uncheck reverses. */
+  --p25-box-dur:         150ms;
+  --p25-draw-dur:        350ms;
+  --p25-draw-delay:      0ms;
+  --p25-uncheck-dur:     150ms;
+  --p25-ease:            var(--ease-smooth-out);
+
+  /* P26 — Spinning reel counter (slot-machine / odometer). Each
+     digit strip spins --p26-spins loops and decelerates onto the
+     target digit; a vertical motion blur fades out as each reel
+     settles, columns landing left-to-right (--p26-stagger). */
+  --p26-dur:             1400ms;
+  --p26-target:          100;
+  --p26-spins:           3;
+  --p26-cell:            30px;
+  --p26-rows:            1;
+  --p26-spin-blur:       3px;
+  --p26-stagger:         90ms;
+  --p26-ease:            cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* P27 — Toggle on/off. The thumb travels with a double bounce:
+     overshoot past the end (--p27-ov1), swing back through
+     (--p27-ov2), settle. Track colour cross-fades on its own
+     clock (--p27-track-dur). */
+  --p27-dur:             350ms;
+  --p27-travel:          14.66px;
+  --p27-ov1:             1px;
+  --p27-ov2:             0px;
+  --p27-track-dur:       0ms;
+  --p27-ease:            cubic-bezier(0.34, 1.35, 0.64, 1);
+
+  /* P28 — AI thinking states. One line of "what the agent is
+     doing" text: shimmer sweeps while a state holds, then the
+     line swaps to the next state with the text-swap motion and
+     keeps shimmering. --p28-hold is how long each state stays.
+     Outgoing and incoming lines run at the same time, so a swap
+     costs one --p28-swap-dur, not two; --p28-swap-gap holds the
+     incoming line back if the crossover should breathe. */
+  --p28-hold:            2000ms;
+  --p28-swap-dur:        150ms;
+  --p28-swap-gap:        50ms;
+  --p28-swap-distance:   8px;
+  --p28-swap-blur:       2px;
+  --p28-shimmer-dur:     2000ms;
+  --p28-base:            #7c7c7c;
+  --p28-highlight:       #0d0d0d;
+  --p28-band:            400%;
+  --p28-ease:            ease-in-out;
+
+  /* P29 — Agent reasoning stream. A small card is a viewport
+     onto a tall reasoning transcript that steps up --p29-lines
+     lines at a time on a loop, easing each step and holding
+     between steps; soft fades at the card's top and bottom
+     edges sell the "more above / more below". The content is
+     duplicated once so the wrap is seamless. */
+  --p29-hold:            840ms;
+  --p29-step-dur:        500ms;
+  --p29-lines:           2;
+  --p29-fade:            28px;
+  --p29-ease:            var(--ease-smooth-out);
+
+  /* P30 — Streaming text. Words materialise one after another
+     the way model output streams: each word fades in through a
+     small cross-blur, --p30-word-gap apart. */
+  --p30-word-gap:        60ms;
+  --p30-word-dur:        350ms;
+  --p30-blur:            1px;
+  --p30-ease:            var(--ease-smooth-out);
+
+  /* P33 — Matrix dot loaders. 4×4 grids of 2px dots (rounded
+     variants drop the corners), four motion characters: column
+     scan, random twinkle, perimeter orbit, centre pulse. Colour
+     pulses base → active per dot on a shared cycle with per-dot
+     delays. */
+  --p33-cycle:           1200ms;
+  --p33-base:            #d9d9d9;
+  --p33-active:          #85858f;
+  --p33-ease:            var(--ease-in-out);
+
+  /* P34 — Banner stacking (sonner-style). New banners rise in
+     with the toast motion (P22); existing ones push back —
+     smaller, higher, dimmer — instead of moving away. Max 3
+     visible; the oldest fades out when a fourth arrives. Depth
+     steps: −--p34-peek px, ×(1 − depth·scale), opacity
+     −depth·fade, plus a per-depth blur so the queue reads as
+     receding rather than merely dimmed. */
+  --p34-open-dur:        350ms;
+  --p34-close-dur:       250ms;
+  --p34-distance:        60px;
+  --p34-blur:            var(--blur-small);
+  --p34-scale-in:        0.97;
+  --p34-peek:            12px;
+  --p34-depth1-blur:     1px;   /* second banner in the stack */
+  --p34-depth2-blur:     2px;   /* third */
+  /* Hovering the stack fans the banners into a list: each one
+     climbs its own height plus --p34-spread-gap and drops the
+     depth scale and fade. */
+  --p34-spread-gap:      8px;
+  --p34-depth-scale:     0.06;
+  --p34-depth-fade:      0.4;
+  --p34-ease:            cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -2,7 +2,7 @@
 
 Design Systems collects reusable website styles as **DESIGN.md and Prompt**. Give either document to an Agent to apply the style to a new brief. A working preview makes the visual direction reviewable.
 
-The first study is [Fieldwork](../design-systems/pierre/DESIGN-preview.html), based on the live terminal-style website at pierre.computer as observed on 2026-10-22. It is independent research, not an official brand specification. Observed rules and adaptations are distinguished in the reference.
+The first study is [Fieldwork](https://6owen-ui.netlify.app/design-systems/pierre/DESIGN-preview.html), based on the live terminal-style website at pierre.computer as observed on 2026-10-22. It is independent research, not an official brand specification. Observed rules and adaptations are distinguished in the reference.
 
 ## Content ownership
 
@@ -10,8 +10,8 @@ The first study is [Fieldwork](../design-systems/pierre/DESIGN-preview.html), ba
 - `design-systems/catalog.json` owns style discovery, the source URL, two document filenames, and a separate preview path.
 - `design-systems/<id>/DESIGN.md` is the complete, self-contained design reference. `PROMPT.md` is a shorter standalone instruction with a replaceable brief. Neither depends on a Skill or accompanying implementation files.
 - `design-systems/<id>/preview/` contains the site's internal preview implementation. Its HTML and styling support the visual demonstration; they are not downloadable style deliverables in the collection.
-- `build/design-systems.mjs` generates the collection and each `DESIGN-preview.html`. The first study opens directly from `/design-systems.html`; individual study pages retain the complete list and active selection.
-- `assets/design-systems.css` and `assets/design-systems.js` own the browser shell: left style list, center Studio, and right About this style column. Details move below the Studio on smaller screens; the list becomes a horizontal strip on mobile.
+- `build/design-systems.mjs` generates `dist/design-systems.html` and each study’s `DESIGN-preview.html`. The first study opens directly from `/design-systems.html`; individual study pages retain the complete list and active selection.
+- The templates, CSS and TypeScript in [site/design-systems](../site/design-systems/) render the browser shell with a left style list, center Studio, and right About this style column. Details move below the Studio on smaller screens; the list becomes a horizontal strip on mobile.
 - The preview displays the example page directly in one iframe, without browser or phone mockups. Web fills the available width; Mobile uses up to 390px and adapts to narrower screens.
 
 ## Adding a style

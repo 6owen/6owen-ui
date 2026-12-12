@@ -4,7 +4,7 @@ import { StrictMode } from 'react'
 import { Mesh } from 'three'
 import { act, cleanup, render } from '@testing-library/react'
 import { MetalBadge } from '../components/ui/metal-badge'
-import { renderers } from './metal-badge-renderer.mock'
+import { renderers } from './mocks/metal-badge-renderer'
 
 Object.defineProperty(globalThis, 'DOMParser', { configurable: true, value: window.DOMParser })
 Object.defineProperty(globalThis, 'XMLSerializer', { configurable: true, value: window.XMLSerializer })

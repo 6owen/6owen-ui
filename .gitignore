@@ -1,9 +1,17 @@
 .DS_Store
 Thumbs.db
-
 node_modules/
 dist/
 .netlify/
 .wrangler/
+/.dist-*/
+/tests/.run-*/
+/build/.site-footer-*/
 
+# Local artifacts from builds made before previews moved to dist/.
 /assets/components/deckclip-media/
+
+# Optional upstream examples
+/transitions/
+/website-demo.html
+/sitemap.xml

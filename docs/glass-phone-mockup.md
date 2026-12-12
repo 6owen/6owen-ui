@@ -2,7 +2,7 @@
 
 A single transparent glass phone with a chromatic rim, Dynamic Island, widget grid and fading chat list. The layout was inspired by the `dcard` mockup on [wabi.ai](https://wabi.ai/) (reference checked 22 October 2026), while the default screen uses replacement Unsplash photos, original SVG cards and neutral branding. The preview canvas has no background fill.
 
-Preview: [`detail.html?t=glass-phone-mockup`](../detail.html?t=glass-phone-mockup). Install from [`r/glass-phone-mockup.json`](../r/glass-phone-mockup.json).
+Preview: [`detail.html?t=glass-phone-mockup`](https://6owen-ui.netlify.app/detail.html?t=glass-phone-mockup). Install from [`r/glass-phone-mockup.json`](https://6owen-ui.netlify.app/r/glass-phone-mockup.json).
 
 ```tsx
 import { GlassPhoneMockup, type GlassPhoneProfile } from "@/components/ui/glass-phone-mockup"

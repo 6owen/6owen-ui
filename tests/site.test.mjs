@@ -186,7 +186,8 @@ test('every local page link and asset reference resolves in the deployed directo
   for (const path of pages) {
     const { window } = new JSDOM(await read('dist/' + path), { url: origin + '/' + path })
     for (const el of window.document.querySelectorAll('[href], [src]')) {
-      const url = new URL(el.getAttribute('href') ?? el.getAttribute('src'), window.location.href)
+      const base = el.localName === 'base' ? window.location.href : window.document.baseURI
+      const url = new URL(el.getAttribute('href') ?? el.getAttribute('src'), base)
       if (url.origin === origin) paths.add(url.pathname)
     }
     window.close()

@@ -3,7 +3,7 @@ import { Scanner } from '@tailwindcss/oxide'
 import { build } from 'esbuild'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { extname, resolve, sep } from 'node:path'
+import { extname, relative, resolve, sep } from 'node:path'
 import { bundle, escape, hash, read } from './shared.mjs'
 
 const extensions = {
@@ -41,7 +41,7 @@ function previewMedia() {
 // Scan the local modules actually imported by each preview, including shared controls.
 // Standalone templates additionally declare their own @source paths.
 async function previewStyles(catalog) {
-  const entries = catalog.flatMap(item => item.previewDocument ? [item.preview, item.previewDocument.entry] : [item.preview])
+  const entries = catalog.flatMap(item => item.previewDocument?.entry ? [item.preview, item.previewDocument.entry] : [item.preview])
   const { metafile } = await build({
     entryPoints: entries, outdir: 'previews', write: false, metafile: true,
     bundle: true, packages: 'external', jsx: 'automatic', loader: { '.css': 'empty' },
@@ -101,8 +101,18 @@ export async function buildPreviews(output, catalog) {
     const prefix = `${directory}/${id}-document`
     const pack = page.assetPack
     if (pack) {
-      if (!resolve(output, pack.target).startsWith(resolve(directory) + sep)) throw new Error(`Invalid media destination: ${pack.target}`)
-      execFileSync(process.execPath, [pack.script, pack.source, resolve(output, pack.target)], { stdio: 'inherit' })
+      const target = resolve(output, pack.target)
+      if (!target.startsWith(resolve(directory) + sep)) throw new Error(`Invalid media destination: ${pack.target}`)
+      execFileSync(process.execPath, [pack.script, pack.source, target], { stdio: 'inherit' })
+      // A static template already contains its own document, styles and application bundle.
+      if (!page.entry) {
+        const html = await read(resolve(target, 'index.html'))
+        const base = relative(directory, target).split(sep).join('/')
+        await writeFile(`${directory}/${id}.html`, html.replace('<head>', `<head>
+    <base href="./${escape(base)}/">
+    <meta name="robots" content="noindex">`))
+        continue
+      }
     }
     const css = media.externalize(await styles(item, true))
     await writeFile(prefix + '.css', css)

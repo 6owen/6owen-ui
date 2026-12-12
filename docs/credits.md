@@ -93,3 +93,7 @@ Source links, dependencies and installation files are listed per component in `c
 The Hero film strip references `.laper-hero-film-track`. Its twelve composition stills come from Laper’s camera presets and are bundled in display-sized copies. The Footer references the final `.landing-draw-scope.laper-monologue-desk-floor` and uses the library’s existing OFL-licensed Montserrat font. [Laper](https://laper.ai/) · [Component notes](hero-film-track-and-draw-footer.md)
 
 The Studio Landing Template adapts the homepage layout into a fictional production workspace. The six harbor stills were generated for the mock film *The Last Ferry*. The template supplies these stills to Hero Film Track and the cinema preview. The manuscript uses the locally bundled Laper Paper texture. [Design reference](https://laper.ai/) · [Template notes](studio-landing-template.md)
+
+## 李志的 CD 机
+
+[李志的 CD 机](https://zhuang.bi/?astra) supplies the original B&B 1701 front-end build, player graphics, album artwork, catalog, sound effects and icons. The site credits [ventuss/nanjing-lizhi](https://huggingface.co/datasets/ventuss/nanjing-lizhi) for music. The [template](lizhi-cd-template.md) does not bundle song recordings or grant redistribution rights.

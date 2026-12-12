@@ -23,6 +23,7 @@ npm run dev
 | [components/preview](../components/preview/) | 演示控件、按需加载、Shadow DOM 和弹出层。整页预览在 [templates](../components/preview/templates/) |
 | [components/catalog.json](../components/catalog.json) | 组件 ID、旧链接别名、分类、示例、预览入口、依赖与安装文件清单 |
 | [templates/deckclip](../templates/deckclip/) | ZedLike 独立 Next.js 项目，包含自己的依赖与构建配置 |
+| [templates/lizhi-cd](../templates/lizhi-cd/) | [李志的 CD 机](lizhi-cd-template.md)的原站前端、媒体包和本地预览服务 |
 | [site](../site/) | `pages/` 放 HTML 模板，`scripts/` 和 `styles/` 放浏览器交互与样式，`footer/` 放共享页脚，`design-systems/` 放设计系统界面 |
 | [design-systems](../design-systems/) | [设计系统](design-systems.md)目录、DESIGN.md、PROMPT.md 和示例页面 |
 | [assets](../assets/) | 站点标识、字体与预览素材 |

@@ -1,12 +1,14 @@
 import { spawn } from 'node:child_process'
 import { watch } from 'node:fs'
 import express from 'express'
+import { streamTrack } from '../templates/lizhi-cd/server.mjs'
 
 const port = Number(process.env.PORT ?? 4173)
 const host = '127.0.0.1'
 const app = express()
 app.use('/.well-known', express.static('dist/.well-known'))
 app.use(express.static('dist'))
+app.get('/assets/components/lizhi-cd/api/audio/:file', streamTrack)
 
 // Use a fresh process for each build so edits to the build scripts also take effect.
 let building = false
@@ -37,6 +39,7 @@ function schedule() {
 const sources = [
   'assets', 'build', 'components', 'design-systems', 'docs', 'site', 'skills/6owen-ui',
   'templates/deckclip/app', 'templates/deckclip/components', 'templates/deckclip/content', 'templates/deckclip/scripts',
+  'templates/lizhi-cd/source',
 ]
 for (const path of sources) {
   watch(path, { recursive: true }, (_, file) => {
@@ -47,6 +50,9 @@ for (const path of sources) {
 // Include registry config files without recursing into Next.js output or installed dependencies.
 watch('templates/deckclip', (_, file) => {
   if (file === '.gitignore' || /\.(json|mjs)$/.test(file)) schedule()
+})
+watch('templates/lizhi-cd', (_, file) => {
+  if (/\.(json|mjs|tsx)$/.test(file)) schedule()
 })
 watch('.', (_, file) => {
   if (file === 'tsconfig.json') schedule()

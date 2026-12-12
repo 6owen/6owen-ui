@@ -19,7 +19,7 @@ const names = requested.length ? requested : [...suites.keys()]
 for (const name of names) if (!suites.has(name)) throw new Error(`Unknown test suite: ${name}`)
 
 // Artifact tests always exercise a fresh deployment, even in a clean checkout.
-const published = ['site', 'site-footer', 'design-systems', 'preview-loading', 'template-landing-page', 'winkfold', 'registry']
+const published = ['site', 'site-footer', 'design-systems', 'preview-loading', 'template-landing-page', 'winkfold', 'lizhi-cd', 'registry']
 if (names.some(name => published.includes(name))) await buildSite()
 
 const temp = await mkdtemp('tests/.run-')

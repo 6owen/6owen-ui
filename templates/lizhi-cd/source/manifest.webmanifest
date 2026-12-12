@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "李志的 CD 机",
+  "short_name": "zhuang.bi",
+  "description": "听李志的 21 张专辑、269 首歌。换碟、选曲，接着上次的进度听。",
+  "categories": ["music", "entertainment"],
+  "lang": "zh-Hans",
+  "start_url": "/",
+  "scope": "/",
+  "display_override": ["window-controls-overlay"],
+  "display": "standalone",
+  "theme_color": "#32221a",
+  "background_color": "#c49b75",
+  "icons": [
+    { "src": "/icons/blade-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/blade-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/blade-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/monochrome.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "monochrome"
+    }
+  ]
+}

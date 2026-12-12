@@ -5,7 +5,7 @@ interface Template {
   title: string
   background: string
   height: string
-  thumbnail: { width: number; height: number; crop: number; minScale?: number }
+  thumbnail: { width: number; height?: number; crop: number; minScale?: number }
   clipboard?: boolean
 }
 
@@ -18,6 +18,8 @@ export function createTemplatePreview({ id, title, background, height, thumbnail
       if (!compact || !page || !viewport) return
       const fit = () => {
         const scale = Math.max(thumbnail.minScale ?? 0, viewport.clientWidth / thumbnail.width)
+        // Single-screen templates need the entire viewport, including bottom controls.
+        if (!thumbnail.height && scale) page.style.height = `${viewport.clientHeight / scale}px`
         page.style.transform = `scale(${scale})`
       }
       fit()
@@ -26,6 +28,7 @@ export function createTemplatePreview({ id, title, background, height, thumbnail
       return () => {
         observer.disconnect()
         page.style.removeProperty('transform')
+        if (!thumbnail.height) page.style.removeProperty('height')
       }
     }, [compact])
 

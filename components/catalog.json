@@ -3982,5 +3982,142 @@
         "target": "~/components/ui/winkfold-template/lib/lru-cache.ts"
       }
     ]
+  },
+  {
+    "id": "lizhi-cd-template",
+    "title": "李志的 CD 机",
+    "category": "Template",
+    "subcategory": "Music Player",
+    "registryType": "registry:block",
+    "description": "B&B 1701 · 21 albums · 269 tracks",
+    "source": "docs/lizhi-cd-template.md",
+    "component": "templates/lizhi-cd/lizhi-cd-template.tsx",
+    "stylesheet": "templates/lizhi-cd/source/assets/index-Cp19RGpE.css",
+    "preview": "components/preview/templates/lizhi-cd-template.ts",
+    "previewStylesheet": "components/preview/templates/frame.css",
+    "previewDocument": {
+      "assetPack": {
+        "script": "templates/lizhi-cd/prepare.mjs",
+        "source": "templates/lizhi-cd/media.json",
+        "target": "assets/components/lizhi-cd"
+      }
+    },
+    "exportName": "LizhiCdTemplate",
+    "usage": "cd templates/lizhi-cd && npm install && npm run dev",
+    "setup": "Original front-end build from https://zhuang.bi/?astra. Run npm run build to restore the static files. The local server streams songs on demand using the original audio API. Visitor count is a snapshot. Feedback is not forwarded.",
+    "stack": "React · CSS · Web Audio · WebAssembly",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "templates/lizhi-cd/package.json",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/package.json"
+      },
+      {
+        "path": "templates/lizhi-cd/prepare.mjs",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/prepare.mjs"
+      },
+      {
+        "path": "templates/lizhi-cd/server.mjs",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/server.mjs"
+      },
+      {
+        "path": "templates/lizhi-cd/lizhi-cd-template.tsx",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/lizhi-cd-template.tsx"
+      },
+      {
+        "path": "templates/lizhi-cd/media.json",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/media.json"
+      },
+      {
+        "path": "templates/lizhi-cd/visitors.json",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/visitors.json"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/ContactDialog-Dh6qiaLC.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/ContactDialog-Dh6qiaLC.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/DiscShelf-B5-_l3Jm.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/DiscShelf-B5-_l3Jm.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/alac.worker-DwB9GLRk.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/alac.worker-DwB9GLRk.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/announce-DnIOo4t7.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/announce-DnIOo4t7.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/index-9ASE4ylj.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/index-9ASE4ylj.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/index-Cp19RGpE.css",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/index-Cp19RGpE.css"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/projection-EOx-7UlN.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/projection-EOx-7UlN.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/rolldown-runtime-BLXQ4ufn.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/rolldown-runtime-BLXQ4ufn.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/assets/sheet-presentation-kAOBDvmy.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/assets/sheet-presentation-kAOBDvmy.js"
+      },
+      {
+        "path": "templates/lizhi-cd/source/icons/favicon.svg",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/icons/favicon.svg"
+      },
+      {
+        "path": "templates/lizhi-cd/source/icons/monochrome.svg",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/icons/monochrome.svg"
+      },
+      {
+        "path": "templates/lizhi-cd/source/index.html",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/index.html"
+      },
+      {
+        "path": "templates/lizhi-cd/source/manifest.webmanifest",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/manifest.webmanifest"
+      },
+      {
+        "path": "templates/lizhi-cd/source/media/catalog.json",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/media/catalog.json"
+      },
+      {
+        "path": "templates/lizhi-cd/source/media/wechat-1701.svg",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/media/wechat-1701.svg"
+      },
+      {
+        "path": "templates/lizhi-cd/source/sw.js",
+        "type": "registry:file",
+        "target": "templates/lizhi-cd/source/sw.js"
+      }
+    ]
   }
 ]

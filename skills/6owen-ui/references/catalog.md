@@ -10,6 +10,7 @@ Each entry gives the registry ID, the named React export, and a short descriptio
 - `winkfold-template` → `WinkfoldTemplate` — Original Winkfold landing page · Draggable avatars · Light & dark · Three compact subpages
 - `boai-agent-template` → `BoaiAgentTemplate` — Soft application shell · Unified components · Light & dark
 - `tonal-workspace-template` → `TonalWorkspaceTemplate` — BoAI workspace layout with shadcn/ui controls and VS Code color tokens
+- `lizhi-cd-template` → `LizhiCdTemplate` — B&B 1701 · 21 albums · 269 tracks
 
 ## Page Sections
 

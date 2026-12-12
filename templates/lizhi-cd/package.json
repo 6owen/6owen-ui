@@ -1,0 +1,12 @@
+{
+  "name": "lizhi-cd-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node prepare.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}
